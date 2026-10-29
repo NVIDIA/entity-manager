@@ -33,6 +33,7 @@
                     "BF4_3"
                 ],
                 "Configuration": 1,
+                "IgnoreEIDs": "$IgnoreEIDs",
                 "InterfaceNum": 0,
                 "Name": "$Name",
                 "PollingInterval": "5",
