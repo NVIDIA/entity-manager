@@ -30,7 +30,7 @@
             }
         ],
         "Name": "IO_Board_0",
-        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 73, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE).?'})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 73, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE|900-9X9CE).?'})",
         "Type": "Board",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "$BOARD_MANUFACTURER",
@@ -70,7 +70,7 @@
     {
         "Board": "Board/IO_Board_$SlotNumber",
         "Name": "IO_Board_$SlotNumber",
-        "Probe": "xyz.openbmc_project.FruDevice({'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE).?'})",
+        "Probe": "xyz.openbmc_project.FruDevice({'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE|900-9X9CE).?'})",
         "Type": "Assembly"
     },
     {
@@ -104,7 +104,7 @@
             }
         ],
         "Name": "IO_Board_1",
-        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 74, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE).?'})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 74, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE|900-9X9CE).?'})",
         "Type": "Board",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "$BOARD_MANUFACTURER",
@@ -172,7 +172,7 @@
             }
         ],
         "Name": "IO_Board_2",
-        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 75, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE).?'})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 75, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE|900-9X9CE).?'})",
         "Type": "Board",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "$BOARD_MANUFACTURER",
@@ -240,7 +240,7 @@
             }
         ],
         "Name": "IO_Board_3",
-        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 76, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE).?'})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 76, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '(900-9X9BE|900-9X9CE).?'})",
         "Type": "Board",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "$BOARD_MANUFACTURER",
