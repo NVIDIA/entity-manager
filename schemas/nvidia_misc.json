@@ -36,6 +36,21 @@
             },
             "required": ["Name", "Type"]
         },
+        "TrustedComponent": {
+            "description": "Declares that the board carries a trusted component, such as a host TPM, so the BMC can publish its inventory object before the host reports it.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Name": {
+                    "type": "string"
+                },
+                "Type": {
+                    "type": "string",
+                    "const": "TrustedComponent"
+                }
+            },
+            "required": ["Name", "Type"]
+        },
         "ChassisIntrusionSensor": {
             "type": "object",
             "additionalProperties": false,

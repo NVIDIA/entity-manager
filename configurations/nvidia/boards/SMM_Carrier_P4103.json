@@ -275,6 +275,10 @@
                     "M1_HSC_Pwr"
                 ],
                 "Type": "SummationSensor"
+            },
+            {
+                "Name": "TPM",
+                "Type": "TrustedComponent"
             }
         ],
         "Name": "Chassis_0",

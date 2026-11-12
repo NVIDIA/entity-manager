@@ -239,6 +239,9 @@
                     "$ref": "nvidia_misc.json#/$defs/ADC"
                 },
                 {
+                    "$ref": "nvidia_misc.json#/$defs/TrustedComponent"
+                },
+                {
                     "$ref": "nvidia_misc.json#/$defs/ChassisIntrusionSensor"
                 },
                 {
