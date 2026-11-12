@@ -120,7 +120,7 @@
         ],
         "Name": "ProcessorModule 0",
         "Probe": [
-            "xyz.openbmc_project.FruDevice({'BUS': 90, 'ADDRESS': 80})",
+            "xyz.openbmc_project.FruDevice({'BUS': 90, 'ADDRESS': 80, 'BOARD_PRODUCT_NAME': '.?PG558.?'})",
             "OR",
             "xyz.openbmc_project.FruDevice({'BUS': 0, 'ADDRESS': 80})"
         ],
@@ -148,7 +148,7 @@
         ],
         "Name": "ProcessorModule 1",
         "Probe": [
-            "xyz.openbmc_project.FruDevice({'BUS': 90, 'ADDRESS': 81})",
+            "xyz.openbmc_project.FruDevice({'BUS': 90, 'ADDRESS': 81, 'BOARD_PRODUCT_NAME': '.?PG558.?'})",
             "OR",
             "xyz.openbmc_project.FruDevice({'BUS': 0, 'ADDRESS': 80})"
         ],
