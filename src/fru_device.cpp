@@ -529,6 +529,13 @@ int getBusFRUs(int file, int first, int last, int bus,
 
         // Scan for i2c eeproms loaded on this bus.
         std::set<size_t> skipList = findI2CEeproms(bus, devices);
+        int rootBus = getRootBus(bus);
+        if (rootBus >= 0)
+        {
+            // Insert the parent before taking a reference into the flat map.
+            fruAddresses.try_emplace(rootBus);
+        }
+
         std::set<size_t>& foundItems = fruAddresses[bus];
         foundItems.clear();
 
@@ -543,8 +550,6 @@ int getBusFRUs(int file, int first, int last, int bus,
                 }
             }
         }
-
-        int rootBus = getRootBus(bus);
 
         for (const auto& pair : addressBlacklist)
         {
