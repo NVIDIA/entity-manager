@@ -907,6 +907,10 @@
                 "Count": {
                     "type": "integer"
                 },
+                "DataRateUnit": {
+                    "type": "string",
+                    "enum": ["kbps", "KiBps"]
+                },
                 "DeviceType": {
                     "type": "string"
                 },
