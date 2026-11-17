@@ -360,6 +360,7 @@ configs = [
     'nvidia/boards/SMM_Carrier_P4103.json',
     'nvidia/boards/SMM_Carrier_P4327.json',
     'nvidia/boards/SMM_Interposer_P4176.json',
+    'nvidia/boards/SMM_Interposer_P4367.json',
     'nvidia/boards/SWB_QM4.json',
     'nvidia/boards/SWB_QM4_AST2700.json',
     'nvidia/boards/Storage_Backplane_P4546.json',
