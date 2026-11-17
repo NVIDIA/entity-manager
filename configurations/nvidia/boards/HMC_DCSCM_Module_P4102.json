@@ -244,7 +244,11 @@
             }
         ],
         "Name": "HGX_HMC_IRoT",
-        "Probe": "FOUND('Nvidia VR-NVL144 HMC AST2700')",
+        "Probe": [
+            "FOUND('Nvidia VR-NVL144 HMC AST2700')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 HMC')"
+        ],
         "Type": "NvDevice"
     },
     {
@@ -260,7 +264,9 @@
         "Probe": [
             "FOUND('Nvidia VR-NVL144 HMC AST2600')",
             "OR",
-            "FOUND('Nvidia VR-NVL144 HMC AST2700')"
+            "FOUND('Nvidia VR-NVL144 HMC AST2700')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 HMC')"
         ],
         "Type": "NvDevice"
     },
