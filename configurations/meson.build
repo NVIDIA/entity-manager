@@ -336,6 +336,7 @@ configs = [
     'nvidia/boards/BMC_DCSCM_Module_P3809.json',
     'nvidia/boards/BMC_DCSCM_Module_P4102.json',
     'nvidia/boards/BMC_DCSCM_VHMC_P4102.json',
+    'nvidia/boards/BMC_DCSCM_VHMC_SAT_P4102.json',
     'nvidia/boards/BMC_SW-BMC.json',
     'nvidia/boards/BMC_SW-BMC_AST2700.json',
     'nvidia/boards/CX_Card_MGX.json',
