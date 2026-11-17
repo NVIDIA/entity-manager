@@ -544,6 +544,7 @@
                         "HGX_OSFP_Board_HGXR",
                         "HPM_BMC_VRNVL",
                         "HPM_BMC_VRNVLMGX",
+                        "HPM_BMC_VRUNVL",
                         "HPM_HMC_VRNVL",
                         "IO_Board_CX9",
                         "SWB_QM4",

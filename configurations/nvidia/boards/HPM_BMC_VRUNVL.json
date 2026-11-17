@@ -1,0 +1,172 @@
+[
+    {
+        "Exposes": [
+            {
+                "ChipSelect": 0,
+                "Device": "ProcessorModule_SMA_0",
+                "MuxGpio": "OOB_MUX_CTRL0-O",
+                "Name": "BootSPI_0",
+                "TargetFirmware": "FW_CPU_0",
+                "Type": "SPI"
+            }
+        ],
+        "Name": "ProcessorModule_0_SBIOS_BootFlash_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRUNVL$', 'Instance': 0})",
+        "Type": "Module"
+    },
+    {
+        "Exposes": [
+            {
+                "ChipSelect": 0,
+                "Device": "ProcessorModule_SMA_1",
+                "MuxGpio": "SEC_OOB_MUX_CTRL0-O",
+                "Name": "BootSPI_1",
+                "TargetFirmware": "FW_CPU_1",
+                "Type": "SPI"
+            }
+        ],
+        "Name": "ProcessorModule_1_SBIOS_BootFlash_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRUNVL$', 'Instance': 1})",
+        "Type": "Module"
+    },
+    {
+        "Exposes": [
+            {
+                "ChipSelect": 1,
+                "Device": "ProcessorModule_SMA_0",
+                "MuxGpio": "OOB_MUX_CTRL1-O",
+                "Name": "RWSPI_0",
+                "Type": "SPI"
+            }
+        ],
+        "Name": "ProcessorModule_0_SBIOS_RWFlash_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRUNVL$', 'Instance': 0})",
+        "Type": "Chassis",
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Other"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ChipSelect": 1,
+                "Device": "ProcessorModule_SMA_1",
+                "MuxGpio": "SEC_OOB_MUX_CTRL1-O",
+                "Name": "RWSPI_1",
+                "Type": "SPI"
+            }
+        ],
+        "Name": "ProcessorModule_1_SBIOS_RWFlash_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRUNVL$', 'Instance': 1})",
+        "Type": "Chassis",
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Other"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "Address": "$address",
+                "Bus": "$bus",
+                "Name": "System_0",
+                "Type": "EEPROM_24C02"
+            }
+        ],
+        "Name": "System_0",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 15, 'ADDRESS': 80, 'CHASSIS_PART_NUMBER': '.?4309.?'})",
+        "Type": "System",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "ChassisPartNumber": "$CHASSIS_PART_NUMBER",
+            "ChassisSerial": "$CHASSIS_SERIAL_NUMBER",
+            "ChassisType": "$CHASSIS_TYPE",
+            "Manufacturer": "NVIDIA",
+            "Model": "VRU NVL",
+            "PartNumber": "$PRODUCT_PART_NUMBER",
+            "SerialNumber": "$PRODUCT_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "System_0"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "Address": "0x50",
+                "Bus": "90",
+                "Name": "ProcessorModule 0",
+                "Type": "EEPROM_24C64"
+            },
+            {
+                "GpioLine": "B0_M0_GLOBAL_WP_BMC-O",
+                "Name": "B0_M0_GLOBAL_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
+            }
+        ],
+        "Name": "ProcessorModule 0",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 90, 'ADDRESS': 80, 'BOARD_PRODUCT_NAME': '.?PG568.?'})",
+        "Type": "FRU_EEPROM",
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "0x50",
+            "Bus": "90",
+            "Name": "ProcMod_0"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "Address": "0x51",
+                "Bus": "90",
+                "Name": "ProcessorModule 1",
+                "Type": "EEPROM_24C64"
+            },
+            {
+                "GpioLine": "B1_M0_GLOBAL_WP_BMC-O",
+                "Name": "B1_M0_GLOBAL_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
+            }
+        ],
+        "Name": "ProcessorModule 1",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 90, 'ADDRESS': 81, 'BOARD_PRODUCT_NAME': '.?PG568.?'})",
+        "Type": "FRU_EEPROM",
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "0x51",
+            "Bus": "90",
+            "Name": "ProcMod_1"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "EID": "$SmaEid",
+                "Generation": "vr",
+                "Instance": "$Instance",
+                "Kind": "bmc_hpm_sma",
+                "Name": "ProcessorModule_SMA_$Instance",
+                "ParentChassis": "fru_eeprom/ProcessorModule_$Instance",
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolStartEID": "$SmaEid + 1",
+                    "Port": "$SmaPort",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            }
+        ],
+        "Name": "ProcessorModule_Devices_$Instance",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRUNVL$'})",
+        "Type": "NvDevice"
+    }
+]

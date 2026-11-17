@@ -352,6 +352,7 @@ configs = [
     'nvidia/boards/HMC_DCSCM_Module_SAT_P4102.json',
     'nvidia/boards/HPM_BMC_VRNVL.json',
     'nvidia/boards/HPM_BMC_VRNVLMGX.json',
+    'nvidia/boards/HPM_BMC_VRUNVL.json',
     'nvidia/boards/HPM_HMC_VRNVL.json',
     'nvidia/boards/IO_Board_CX9.json',
     'nvidia/boards/PDB_C2.json',
