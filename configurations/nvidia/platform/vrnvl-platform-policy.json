@@ -61,6 +61,8 @@
         "Probe": [
             "FOUND('Nvidia VR-NVL72 BMC AST2600')",
             "OR",
+            "FOUND('Nvidia VR-NVL72 BMC AST2600 vHMC host')",
+            "OR",
             "FOUND('Nvidia VR-NVL72 BMC AST2700')"
         ],
         "Type": "Platform"
