@@ -63,7 +63,9 @@
             "OR",
             "FOUND('Nvidia VR-NVL72 BMC AST2600 vHMC host')",
             "OR",
-            "FOUND('Nvidia VR-NVL72 BMC AST2700')"
+            "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 BMC')"
         ],
         "Type": "Platform"
     },
@@ -126,7 +128,9 @@
             "OR",
             "FOUND('Nvidia VR-NVL144 HMC AST2700')",
             "OR",
-            "FOUND('Nvidia VR-NVL72 vHMC on VR NVL BMC')"
+            "FOUND('Nvidia VR-NVL72 vHMC on VR NVL BMC')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 HMC')"
         ],
         "Type": "Platform"
     }
