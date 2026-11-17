@@ -563,7 +563,11 @@
             }
         ],
         "Name": "BMC_IRoT",
-        "Probe": "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+        "Probe": [
+            "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 BMC')"
+        ],
         "Type": "NvDevice"
     },
     {
@@ -586,7 +590,9 @@
         "Probe": [
             "FOUND('Nvidia VR-NVL72 BMC AST2600')",
             "OR",
-            "FOUND('Nvidia VR-NVL72 BMC AST2700')"
+            "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 BMC')"
         ],
         "Type": "NvDevice"
     },
@@ -622,7 +628,11 @@
             }
         ],
         "Name": "BMC_HMC_Mailbox_AST2700",
-        "Probe": "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+        "Probe": [
+            "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 BMC')"
+        ],
         "Type": "NvDevice"
     },
     {
@@ -665,7 +675,11 @@
             }
         ],
         "Name": "BMC_VROT",
-        "Probe": "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+        "Probe": [
+            "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 BMC')"
+        ],
         "Type": "NvDevice"
     },
     {
@@ -673,6 +687,8 @@
         "Name": "HMC_BRIDGE_GPU_SMA_0",
         "Probe": [
             "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 BMC')",
             "AND",
             "xyz.openbmc_project.State.FeatureReady({'FeatureType': 'xyz.openbmc_project.State.FeatureReady.FeatureTypes.MC', 'State': 'xyz.openbmc_project.State.FeatureReady.States.Enabled'})",
             "AND",
