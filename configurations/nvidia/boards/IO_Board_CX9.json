@@ -74,6 +74,31 @@
         "Type": "Assembly"
     },
     {
+        "Exposes": [
+            {
+                "ConnectXPackageUUID": "C248ACFF10EA43C28793989C5C0FE840",
+                "MCUCX9PackageUUID": "8F6B4D3E2C2B4B39BC929C6C4DF7B8E1",
+                "Name": "RecoveryPackages",
+                "Type": "RecoveryPackages"
+            }
+        ],
+        "Name": "IO_Board_CX9_MCU_Recovery_$SlotNumber",
+        "Probe": "xyz.openbmc_project.FruDevice({'ADDRESS': 80, 'BOARD_PART_NUMBER': '900-9X9BE.?'})",
+        "Type": "FRU_EEPROM"
+    },
+    {
+        "Exposes": [
+            {
+                "MCUCX9PackageUUID": "BDB369E0FF7147F9832B663C0F666AB2",
+                "Name": "RecoveryPackages",
+                "Type": "RecoveryPackages"
+            }
+        ],
+        "Name": "IO_Board_CX9_MCU_Recovery_$SlotNumber",
+        "Probe": "xyz.openbmc_project.FruDevice({'ADDRESS': 80, 'BOARD_PART_NUMBER': '900-9X9CE.?'})",
+        "Type": "FRU_EEPROM"
+    },
+    {
         "Associations": {
             "parent_chassis": "chassis/Chassis_0"
         },
@@ -378,12 +403,6 @@
                     "PoolIndex": 4
                 },
                 "Type": "NvDevice"
-            },
-            {
-                "ConnectXPackageUUID": "C248ACFF10EA43C28793989C5C0FE840",
-                "MCUCX9PackageUUID": "8F6B4D3E2C2B4B39BC929C6C4DF7B8E1",
-                "Name": "RecoveryPackages",
-                "Type": "RecoveryPackages"
             }
         ],
         "Name": "IO_Board_Devices_$Instance",
