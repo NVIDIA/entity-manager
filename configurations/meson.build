@@ -395,6 +395,7 @@ configs = [
     'nvidia/platform/vrnvl-spc6-sw-bmc-platform-policy.json',
     'nvidia/platform/vrnvl-spc6-sw-bmc-platform-topology.json',
     'nvidia/platform/vrnvl-vhmc-platform-topology.json',
+    'nvidia/platform/vrunvl-bmc-platform-topology.json',
     'nvidia/rtx6000_pro.json',
     'nvidia/vera-cpu.json',
     'nvidia/vr-bmc-bluefield.json',
