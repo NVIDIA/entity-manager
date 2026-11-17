@@ -537,6 +537,7 @@
                 "Board": {
                     "description": "Board file that instantiates this board.",
                     "enum": [
+                        "BF4",
                         "BF4_Lily_PD4C8",
                         "CX_Card_MGX",
                         "GPU_PG153",

@@ -1,0 +1,157 @@
+[
+    {
+        "Associations": {
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Address": "$address",
+                "Bus": "$bus",
+                "Name": "$bus BlueField_FRU",
+                "Type": "EEPROM_24C128"
+            },
+            {
+                "EID": 56,
+                "Name": "BlueField_0",
+                "Type": "MctpEndpointAssociation"
+            }
+        ],
+        "Name": "BlueField_0",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 72, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '.?900-9D4AB.?'})",
+        "Type": "Board",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "primary_temperature_sensor",
+                    "chassis",
+                    "/xyz/openbmc_project/sensors/temperature/BlueField_0_Temp_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SKU": "$BOARD_SKU",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "BlueField_FRU"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Board": "Board/BlueField_0",
+        "Exposes": [],
+        "Name": "BlueField",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 72, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '.?900-9D4AB.?'})",
+        "Type": "Assembly"
+    },
+    {
+        "Associations": {
+            "parent_chassis": "board/BlueField_0",
+            "parent_device": "board/BlueField_0"
+        },
+        "Exposes": [],
+        "Name": "BlueField_NIC_0",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 72, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '.?900-9D4AB.?'})",
+        "Type": "NetworkAdapter",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Item.NetworkInterface": {}
+    },
+    {
+        "Exposes": [
+            {
+                "MCUBF4PackageUUID": "76FF3D2D4E8E41A5898A6CAB75F758B1",
+                "Name": "RecoveryPackages",
+                "Type": "RecoveryPackages"
+            }
+        ],
+        "Name": "BlueField_4_9D4AB_FRU",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 72, 'ADDRESS': 80, 'BOARD_PART_NUMBER': '.?900-9D4AB.?'})",
+        "Type": "FRU_EEPROM"
+    },
+    {
+        "Exposes": [
+            {
+                "EID": 56,
+                "Generation": "vr",
+                "IdentityInstance": 0,
+                "Instance": 0,
+                "Kind": "bluefield",
+                "LocationCode": "Bay-C-Middle",
+                "Name": "BlueField_0",
+                "Transport": {
+                    "Bridge": "Bay_C_SMA_0",
+                    "BridgeEID": 55,
+                    "Medium": "bridge",
+                    "PoolIndex": 0
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": 55,
+                "Generation": "vr",
+                "IgnoreEIDs": "58",
+                "Instance": 0,
+                "Kind": "bluefield_sma",
+                "LeakDetectorChassis": "BlueField_0",
+                "LocationContext": "Chassis_0/Bay-C-Middle",
+                "Name": "Bay_C_SMA_0",
+                "ParentChassis": "chassis/BlueField_0",
+                "Recovery": {
+                    "RecoveryGpio": "BF4_MCU_RECOVERY_L-O",
+                    "RecoveryType": "MCU",
+                    "ResetGpio": "BF4_MCU_RST_L-O",
+                    "Target": "BF4"
+                },
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolEndEID": "59",
+                    "PoolStartEID": "56",
+                    "Port": "$UsbHubPath.3",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": 59,
+                "Kind": "bf4_erot",
+                "Name": "BF4_ERoT_BMC_0",
+                "Recovery": {
+                    "ApName": "FW_BF4_BMC_0",
+                    "FatalErrorGpio": "BF4_S_BMC_EROT_FATAL_ERROR_L-I",
+                    "FatalErrorPolarity": "ActiveLow",
+                    "I2CAddress": 82,
+                    "I2CBus": 77,
+                    "RecoveryType": "GPIOERoT"
+                },
+                "Transport": {
+                    "Bridge": "Bay_C_SMA_0",
+                    "BridgeEID": 55,
+                    "Medium": "bridge",
+                    "PoolIndex": 3
+                },
+                "Type": "NvDevice"
+            }
+        ],
+        "Name": "BF4_BayC",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^BF4$'})",
+        "Type": "NvDevice"
+    }
+]

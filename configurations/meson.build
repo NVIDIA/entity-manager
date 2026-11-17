@@ -333,6 +333,7 @@ configs = [
     'nvidia/bmc_p3809.json',
     'nvidia/boards/BF3_PCIe_Cards.json',
     'nvidia/boards/BF4_Lily_PD4C8.json',
+    'nvidia/boards/BF4_VRUNVL.json',
     'nvidia/boards/BMC_DCSCM_Module_P3809.json',
     'nvidia/boards/BMC_DCSCM_Module_P4102.json',
     'nvidia/boards/BMC_DCSCM_VHMC_P4102.json',
