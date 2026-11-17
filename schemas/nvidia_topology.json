@@ -547,6 +547,7 @@
                         "HPM_BMC_VRNVLMGX",
                         "HPM_BMC_VRUNVL",
                         "HPM_HMC_VRNVL",
+                        "HPM_HMC_VRUNVL",
                         "IO_Board_CX9",
                         "SWB_QM4",
                         "SWB_QM4_AST2700",
