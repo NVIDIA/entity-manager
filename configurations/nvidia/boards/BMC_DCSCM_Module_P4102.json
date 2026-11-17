@@ -597,6 +597,13 @@
                 "DeviceType": "BMC",
                 "Name": "BMC_0",
                 "Type": "PlatformDevice"
+            },
+            {
+                "AuthType": "None",
+                "Hostname": "172.31.13.251",
+                "Name": "sat0",
+                "Port": "80",
+                "Type": "SatelliteController"
             }
         ],
         "Name": "BMC_Device_vHMC",
