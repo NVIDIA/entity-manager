@@ -321,7 +321,7 @@
                 "Kind": "hmc_hpm_sma",
                 "LeakDetectorChassis": "HGX_ProcessorModule_$Instance",
                 "LocationCode": "HPM_SMA_0",
-                "LocationContext": "HGX_Chassis_0/ProcessorModule_$Instance",
+                "LocationContext": "HGX_Chassis_0/ProcessorModule_$Instance-$Side",
                 "Name": "HGX_ProcessorModule_SMA_$Instance",
                 "ParentChassis": "board/HGX_ProcessorModule_$Instance",
                 "Recovery": {
