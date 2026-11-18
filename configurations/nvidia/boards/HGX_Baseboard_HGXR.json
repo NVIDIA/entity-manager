@@ -175,6 +175,11 @@
         "xyz.openbmc_project.Association.Definitions": {
             "Associations": [
                 [
+                    "primary_temperature_sensor",
+                    "",
+                    "/xyz/openbmc_project/inventory/system/chassis/HGX_Chassis_0"
+                ],
+                [
                     "all_chassis",
                     "chassis",
                     "/xyz/openbmc_project/inventory/system/chassis/HGX_ERoT_BMC_0"
