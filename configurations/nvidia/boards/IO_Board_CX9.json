@@ -9,10 +9,24 @@
                 "Type": "Backplane0Port"
             },
             {
+                "Name": "IO_Board_0_WriteProtect",
+                "Sources": [
+                    "IO_Board_0_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
                 "GpioLine": "IOB0_GLOBAL_WP-O",
                 "Name": "IOB0_GLOBAL_WP",
                 "Polarity": "active_high",
                 "Type": "WriteProtect"
+            },
+            {
+                "ActiveLow": true,
+                "LineName": "IOB0_GLOBAL_WP-I",
+                "Name": "IO_Board_0_Global_WriteProtect",
+                "PollInterval": 1000,
+                "Type": "WriteProtectInput"
             }
         ],
         "Name": "IO_Board_0",
@@ -69,10 +83,24 @@
                 "Type": "Backplane1Port"
             },
             {
+                "Name": "IO_Board_1_WriteProtect",
+                "Sources": [
+                    "IO_Board_1_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
                 "GpioLine": "IOB1_GLOBAL_WP-O",
                 "Name": "IOB1_GLOBAL_WP",
                 "Polarity": "active_high",
                 "Type": "WriteProtect"
+            },
+            {
+                "ActiveLow": true,
+                "LineName": "IOB1_GLOBAL_WP-I",
+                "Name": "IO_Board_1_Global_WriteProtect",
+                "PollInterval": 1000,
+                "Type": "WriteProtectInput"
             }
         ],
         "Name": "IO_Board_1",
@@ -123,10 +151,24 @@
                 "Type": "Backplane2Port"
             },
             {
+                "Name": "IO_Board_2_WriteProtect",
+                "Sources": [
+                    "IO_Board_2_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
                 "GpioLine": "IOB2_GLOBAL_WP-O",
                 "Name": "IOB2_GLOBAL_WP",
                 "Polarity": "active_high",
                 "Type": "WriteProtect"
+            },
+            {
+                "ActiveLow": true,
+                "LineName": "IOB2_GLOBAL_WP-I",
+                "Name": "IO_Board_2_Global_WriteProtect",
+                "PollInterval": 1000,
+                "Type": "WriteProtectInput"
             }
         ],
         "Name": "IO_Board_2",
@@ -177,10 +219,24 @@
                 "Type": "Backplane3Port"
             },
             {
+                "Name": "IO_Board_3_WriteProtect",
+                "Sources": [
+                    "IO_Board_3_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
                 "GpioLine": "IOB3_GLOBAL_WP-O",
                 "Name": "IOB3_GLOBAL_WP",
                 "Polarity": "active_high",
                 "Type": "WriteProtect"
+            },
+            {
+                "ActiveLow": true,
+                "LineName": "IOB3_GLOBAL_WP-I",
+                "Name": "IO_Board_3_Global_WriteProtect",
+                "PollInterval": 1000,
+                "Type": "WriteProtectInput"
             }
         ],
         "Name": "IO_Board_3",

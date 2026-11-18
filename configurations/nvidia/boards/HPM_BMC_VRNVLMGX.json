@@ -98,10 +98,24 @@
                 "Type": "EEPROM_24C64"
             },
             {
+                "Name": "ProcessorModule_0_WriteProtect",
+                "Sources": [
+                    "ProcessorModule_0_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
                 "GpioLine": "B0_M0_GLOBAL_WP-O",
                 "Name": "B0_M0_GLOBAL_WP",
                 "Polarity": "active_high",
                 "Type": "WriteProtect"
+            },
+            {
+                "ActiveLow": false,
+                "LineName": "GLOBAL_WP_1V8-I",
+                "Name": "ProcessorModule_0_Global_WriteProtect",
+                "PollInterval": 1000,
+                "Type": "WriteProtectInput"
             }
         ],
         "Name": "ProcessorModule 0",
