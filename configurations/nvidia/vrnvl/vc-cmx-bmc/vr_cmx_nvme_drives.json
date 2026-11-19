@@ -1,0 +1,434 @@
+[
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD0",
+        "Probe": "FOUND('StorageBackplane_SMA_0')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 91
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD1",
+        "Probe": "FOUND('StorageBackplane_SMA_0')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 1"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 92
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD2",
+        "Probe": "FOUND('StorageBackplane_SMA_0')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 2"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 93
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD3",
+        "Probe": "FOUND('StorageBackplane_SMA_0')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 3"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 94
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD4",
+        "Probe": "FOUND('StorageBackplane_SMA_0')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 4"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 95
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD5",
+        "Probe": "FOUND('StorageBackplane_SMA_0')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 5"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 96
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD6",
+        "Probe": "FOUND('StorageBackplane_SMA_0')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 6"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 97
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD7",
+        "Probe": "FOUND('StorageBackplane_SMA_0')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 7"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 98
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD8",
+        "Probe": "FOUND('StorageBackplane_SMA_1')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 8"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 111
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD9",
+        "Probe": "FOUND('StorageBackplane_SMA_1')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 9"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 112
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD10",
+        "Probe": "FOUND('StorageBackplane_SMA_1')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 10"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 113
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToType": "Backplane0Port",
+                "Name": "BPNPort0",
+                "Type": "DownstreamPort"
+            }
+        ],
+        "Name": "NVMe_E3S_SSD11",
+        "Probe": "FOUND('StorageBackplane_SMA_1')",
+        "Type": "NVMe",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "containing",
+                    "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "NVMe E3.S Slot 11"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/StorageBackplane_0"
+        },
+        "xyz.openbmc_project.Inventory.Item.Drive": {
+            "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.EDSFF_E3_Short"
+        },
+        "xyz.openbmc_project.MCTP.Endpoint": {
+            "EID": 114
+        }
+    }
+]

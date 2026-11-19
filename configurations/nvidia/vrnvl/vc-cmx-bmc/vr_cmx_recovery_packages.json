@@ -1,0 +1,12 @@
+{
+    "Exposes": [
+        {
+            "ConnectXPackageUUID": "C248ACFF10EA43C28793989C5C0FE840",
+            "Name": "RecoveryPackages",
+            "Type": "RecoveryPackages"
+        }
+    ],
+    "Name": "CMX_Recovery_Packages",
+    "Probe": "TRUE",
+    "Type": "RecoveryPackages"
+}

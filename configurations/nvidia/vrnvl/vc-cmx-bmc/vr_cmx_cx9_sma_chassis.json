@@ -1,0 +1,75 @@
+[
+    {
+        "Exposes": [
+            {
+                "Associations": [
+                    {
+                        "AbsolutePath": "/xyz/openbmc_project/inventory/system/board/OSFP_Board_0",
+                        "Backward": "chassis",
+                        "Forward": "parent_chassis"
+                    },
+                    {
+                        "AbsolutePath": "/xyz/openbmc_project/inventory/system/chassis/IRoT_OSFP_SMA_$INSTANCE_NUMBER",
+                        "Backward": "chassis",
+                        "Forward": "all_chassis"
+                    },
+                    {
+                        "AbsolutePath": "/xyz/openbmc_project/inventory/system/chassis/CX_$INSTANCE_NUMBER * 2",
+                        "Backward": "bridged_Chassis",
+                        "Forward": "bridging_chassis"
+                    },
+                    {
+                        "AbsolutePath": "/xyz/openbmc_project/inventory/system/chassis/CX_$INSTANCE_NUMBER * 2 + 1",
+                        "Backward": "bridged_Chassis",
+                        "Forward": "bridging_chassis"
+                    }
+                ],
+                "Chassis": {
+                    "Type": "NSM_Chassis"
+                },
+                "ChassisAttributes": {
+                    "AssetInformationAvailable": true,
+                    "ChassisType": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component",
+                    "DeviceDiagnosticsSupported": true,
+                    "ErrorInjectionSupported": true,
+                    "FieldReplaceable": false,
+                    "LocationCode": "SMA_0",
+                    "LocationContext": "$LOCATION_CONTEXT",
+                    "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded",
+                    "ResetMetricsSupported": true,
+                    "Type": "NSM_Chassis_Attributes"
+                },
+                "DeviceType": "$DEVICE_TYPE",
+                "Name": "OSFP_SMA_$INSTANCE_NUMBER",
+                "Type": "NSM_Chassis",
+                "UUID": "$UUID"
+            },
+            {
+                "Aggregated": true,
+                "Associations": [
+                    {
+                        "AbsolutePath": "/xyz/openbmc_project/inventory/system/chassis/OSFP_SMA_$INSTANCE_NUMBER",
+                        "Backward": "all_sensors",
+                        "Forward": "chassis"
+                    }
+                ],
+                "Description": "Internal SMA temperature values",
+                "MaxValue": 125.0,
+                "MinValue": -40.0,
+                "Name": "OSFP_SMA_$INSTANCE_NUMBER_Temp_0",
+                "PhysicalContext": "Board",
+                "Priority": true,
+                "SensorId": 17,
+                "Type": "NSM_Temp",
+                "UUID": "$UUID"
+            }
+        ],
+        "Name": "OSFP_SMA_$INSTANCE_NUMBER",
+        "Parent_Chassis": "/xyz/openbmc_project/inventory/system/board/OSFP_Board_0",
+        "Probe": "xyz.openbmc_project.NsmDevice({'DEVICE_TYPE': 5, 'DEVICE_ROLE': 'CXSMA'})",
+        "Type": "chassis",
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "$LOCATION_CONTEXT"
+        }
+    }
+]

@@ -1,0 +1,302 @@
+{
+    "Name": "NVIDIA CMX Platform",
+    "PlatformExposes": [
+        {
+            "DeviceType": "CPU_0",
+            "Name": "CPU_0",
+            "SupportedDumps": [
+                "CPUDiag"
+            ],
+            "Type": "Dump"
+        },
+        {
+            "Name": "OSFP_SMA_0",
+            "SupportedDumps": [
+                "RoT",
+                "SMA"
+            ],
+            "Type": "Dump"
+        },
+        {
+            "Name": "ProcessorModule_SMA_0",
+            "Pages": [
+                {
+                    "Bus": 2,
+                    "Idx": "Page1",
+                    "SlaveAddr": 11
+                },
+                {
+                    "Bus": 2,
+                    "Idx": "Page1",
+                    "Page": 0,
+                    "RegAddr": 0,
+                    "SlaveAddr": 17
+                }
+            ],
+            "SupportedDumps": [
+                "RoT",
+                "SMA",
+                "FwAttrs",
+                "HwCheckout",
+                "CPLD"
+            ],
+            "Type": "Dump"
+        },
+        {
+            "Name": "StorageBackplane_SMA_0",
+            "SupportedDumps": [
+                "RoT",
+                "SMA"
+            ],
+            "Type": "Dump"
+        },
+        {
+            "Name": "StorageBackplane_SMA_1",
+            "SupportedDumps": [
+                "RoT",
+                "SMA"
+            ],
+            "Type": "Dump"
+        },
+        {
+            "BridgeName": "OSFP_SMA_0",
+            "Name": "CX_0",
+            "PoolIndex": 0,
+            "Type": "MCTPBridgePoolDevice"
+        },
+        {
+            "BridgeName": "OSFP_SMA_0",
+            "Name": "CX_1",
+            "PoolIndex": 2,
+            "Type": "MCTPBridgePoolDevice"
+        },
+        {
+            "CreateInventoryPath": "/xyz/openbmc_project/inventory/system/chassis/IRoT_OSFP_SMA_0",
+            "MCTPTargetName": "OSFP_SMA_0",
+            "Manufacturer": "NVIDIA",
+            "Name": "OSFP_SMA_0_DevInv",
+            "Type": "PLDMDeviceInventory",
+            "UpdateInventoryPath": "/xyz/openbmc_project/inventory/system/chassis/OSFP_SMA_0"
+        },
+        {
+            "MCTPTargetName": "CX_0",
+            "Manufacturer": "NVIDIA",
+            "Name": "CX_0_DevInv",
+            "Type": "PLDMDeviceInventory",
+            "UpdateInventoryPath": "/xyz/openbmc_project/inventory/system/chassis/CX_0"
+        },
+        {
+            "MCTPTargetName": "CX_1",
+            "Manufacturer": "NVIDIA",
+            "Name": "CX_1_DevInv",
+            "Type": "PLDMDeviceInventory",
+            "UpdateInventoryPath": "/xyz/openbmc_project/inventory/system/chassis/CX_1"
+        },
+        {
+            "CreateInventoryPath": "/xyz/openbmc_project/inventory/system/chassis/IRoT_StorageBackplane_SMA_0",
+            "MCTPTargetName": "StorageBackplane_SMA_0",
+            "Manufacturer": "NVIDIA",
+            "Name": "StorageBackplane_SMA_0_DevInv",
+            "Type": "PLDMDeviceInventory",
+            "UpdateInventoryPath": "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_SMA_0"
+        },
+        {
+            "CreateInventoryPath": "/xyz/openbmc_project/inventory/system/chassis/IRoT_StorageBackplane_SMA_1",
+            "MCTPTargetName": "StorageBackplane_SMA_1",
+            "Manufacturer": "NVIDIA",
+            "Name": "StorageBackplane_SMA_1_DevInv",
+            "Type": "PLDMDeviceInventory",
+            "UpdateInventoryPath": "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_SMA_1"
+        },
+        {
+            "Components": [
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/chassis/OSFP_SMA_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 65282,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "FW_OSFP_SMA_0"
+                }
+            ],
+            "MCTPTargetName": "OSFP_SMA_0",
+            "Name": "OSFP_SMA_0_PLDM",
+            "StaticEID": 50,
+            "Type": "PLDMFirmwareDevice"
+        },
+        {
+            "Components": [
+                {
+                    "AssociationBackward": [
+                        "activation",
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/chassis/CX_0/NetworkAdapters/NIC_0",
+                        "/xyz/openbmc_project/inventory/system/chassis/CX_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory",
+                        "inventory_chassis"
+                    ],
+                    "ComponentIdentifier": 1,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "FW_CX_0"
+                }
+            ],
+            "MCTPTargetName": "CX_0",
+            "Name": "CX_0_PLDM",
+            "StaticEID": 51,
+            "Type": "PLDMFirmwareDevice"
+        },
+        {
+            "Components": [
+                {
+                    "AssociationBackward": [
+                        "activation",
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/chassis/CX_1/NetworkAdapters/NIC_0",
+                        "/xyz/openbmc_project/inventory/system/chassis/CX_1"
+                    ],
+                    "AssociationForward": [
+                        "inventory",
+                        "inventory_chassis"
+                    ],
+                    "ComponentIdentifier": 1,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "FW_CX_1"
+                }
+            ],
+            "MCTPTargetName": "CX_1",
+            "Name": "CX_1_PLDM",
+            "StaticEID": 53,
+            "Type": "PLDMFirmwareDevice"
+        },
+        {
+            "Components": [
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/chassis/ProcessorModule_SMA_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 65282,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "FW_ProcessorModule_SMA_0"
+                },
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/component/CPLD_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 65283,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "FW_CPLD_0"
+                }
+            ],
+            "MCTPTargetName": "ProcessorModule_SMA_0",
+            "Name": "ProcessorModule_SMA_0_PLDM",
+            "StaticEID": 20,
+            "Type": "PLDMFirmwareDevice"
+        },
+        {
+            "Components": [
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/component/CPU_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 2,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "SBIOS_FMC_0"
+                },
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/component/CPU_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 513,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "SBIOS_FW_0"
+                }
+            ],
+            "MCTPTargetName": "CPU_0",
+            "Name": "CPU_0_PLDM",
+            "StaticEID": 16,
+            "Type": "PLDMFirmwareDevice"
+        },
+        {
+            "Components": [
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 65282,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "FW_StorageBackplane_SMA_0"
+                }
+            ],
+            "MCTPTargetName": "StorageBackplane_SMA_0",
+            "Name": "StorageBackplane_SMA_0_PLDM",
+            "StaticEID": 90,
+            "Type": "PLDMFirmwareDevice"
+        },
+        {
+            "Components": [
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/chassis/StorageBackplane_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 65282,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "FW_StorageBackplane_SMA_1"
+                }
+            ],
+            "MCTPTargetName": "StorageBackplane_SMA_1",
+            "Name": "StorageBackplane_SMA_1_PLDM",
+            "StaticEID": 110,
+            "Type": "PLDMFirmwareDevice"
+        }
+    ],
+    "Probe": "TRUE",
+    "Type": "Platform"
+}

@@ -1,0 +1,81 @@
+[
+    {
+        "Exposes": [
+            {
+                "BridgePoolEndEID": "54",
+                "BridgePoolStartEID": "51",
+                "Interface": "$Interface",
+                "Name": "OSFP_SMA_0",
+                "StaticEndpointID": "50",
+                "Type": "MCTPUSBDevice",
+                "USBPath": "1-1-2-2"
+            }
+        ],
+        "Name": "MCTP_USB_DEV_MCU_CX9_01",
+        "Probe": "au.com.codeconstruct.MCTP.Interface1({'Interface': 'musb1_1_2_2'})",
+        "Type": "MCTPInterface"
+    },
+    {
+        "Exposes": [
+            {
+                "BridgePoolEndEID": "23",
+                "BridgePoolStartEID": "21",
+                "Interface": "$Interface",
+                "Name": "ProcessorModule_SMA_0",
+                "StaticEndpointID": "20",
+                "Type": "MCTPUSBDevice",
+                "USBPath": "1-1-3-1"
+            }
+        ],
+        "Name": "MCTP_USB_DEV_MCU_HPM_0",
+        "Probe": "au.com.codeconstruct.MCTP.Interface1({'Interface': 'musb1_1_3_1'})",
+        "Type": "MCTPInterface"
+    },
+    {
+        "Exposes": [
+            {
+                "BridgePoolEndEID": "98",
+                "BridgePoolStartEID": "91",
+                "Interface": "$Interface",
+                "Name": "StorageBackplane_SMA_0",
+                "StaticEndpointID": "90",
+                "Type": "MCTPUSBDevice",
+                "USBPath": "1-1-1-2"
+            }
+        ],
+        "Name": "MCTP_USB_DEV_MCU_MIDP_0",
+        "Probe": "au.com.codeconstruct.MCTP.Interface1({'Interface': 'musb1_1_1_2'})",
+        "Type": "MCTPInterface"
+    },
+    {
+        "Exposes": [
+            {
+                "BridgePoolEndEID": "114",
+                "BridgePoolStartEID": "111",
+                "Interface": "$Interface",
+                "Name": "StorageBackplane_SMA_1",
+                "StaticEndpointID": "110",
+                "Type": "MCTPUSBDevice",
+                "USBPath": "1-1-1-3"
+            }
+        ],
+        "Name": "MCTP_USB_DEV_MCU_MIDP_1",
+        "Probe": "au.com.codeconstruct.MCTP.Interface1({'Interface': 'musb1_1_1_3'})",
+        "Type": "MCTPInterface"
+    },
+    {
+        "Exposes": [
+            {
+                "Interface": "$Interface",
+                "Name": "CPU_0",
+                "RecoveryThreshold": "5",
+                "StaticEndpointID": "16",
+                "Type": "MCTPUSBDevice",
+                "USBPath": "1-1-3-3"
+            }
+        ],
+        "Name": "MCTP_USB_DEV_VERA_0",
+        "Probe": "au.com.codeconstruct.MCTP.Interface1({'Interface': 'musb1_1_3_3'})",
+        "Type": "MCTPInterface"
+    }
+]

@@ -1,0 +1,27 @@
+{
+    "Exposes": [
+        {
+            "ChassisName": "OSFP_SMA_0",
+            "ForceRecoveryChassisObject": "OSFP_SMA_0",
+            "Interface": "USB",
+            "MctpEID": 50,
+            "Name": "FW_OSFP_SMA_0",
+            "ProductId": "0xCF11",
+            "RecoveryGpioName": "CX9_MCU_RECOVERY_L-O",
+            "ResetGpioName": "CX9_MCU_RESET_L-O",
+            "Target": "CX9",
+            "Type": "MCURecovery",
+            "USBPort": "1-1.2.2",
+            "VendorId": "0x0955",
+            "hasChassisPowerSource": false
+        }
+    ],
+    "Name": "CX9_SMA_Recovery_Devices",
+    "Probe": [
+        "xyz.openbmc_project.FruDevice({'BUS': 132, 'ADDRESS': 87})",
+        "OR",
+        "xyz.openbmc_project.FruDevice({'BUS': 132, 'ADDRESS': 83})",
+        "MATCH_ONE"
+    ],
+    "Type": "Recovery_Config"
+}

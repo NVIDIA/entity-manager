@@ -1,0 +1,106 @@
+[
+    {
+        "Exposes": [],
+        "Name": "NSM_ERoT_BMC_0",
+        "Probe": "TRUE",
+        "Type": "NSM_Configs",
+        "xyz.openbmc_project.NsmDevice": {
+            "DEVICE_TYPE": 4,
+            "INSTANCE_NUMBER": 0,
+            "UUID": "STATIC:4:0:MCTP_EID:10"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "NSM_IRoT_CPU_0",
+        "Probe": "TRUE",
+        "Type": "NSM_Configs",
+        "xyz.openbmc_project.NsmDevice": {
+            "DEVICE_TYPE": 6,
+            "INSTANCE_NUMBER": 0,
+            "UUID": "STATIC:6:0:MCTP_EID:16"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "NSM_ProcessorModule_SMA_0",
+        "Probe": "TRUE",
+        "Type": "NSM_Configs",
+        "xyz.openbmc_project.NsmDevice": {
+            "DEVICE_ROLE": "HPMSMA",
+            "DEVICE_TYPE": 5,
+            "INSTANCE_NUMBER": 0,
+            "UUID": "STATIC:773:0:MCTP_EID:20"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "NSM_StorageBackplane_SMA_0",
+        "Probe": "TRUE",
+        "Type": "NSM_Configs",
+        "xyz.openbmc_project.NsmDevice": {
+            "DEVICE_ROLE": "BPSMA",
+            "DEVICE_TYPE": 5,
+            "INSTANCE_NUMBER": 0,
+            "UUID": "STATIC:5:1:MCTP_EID:90"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "NSM_StorageBackplane_SMA_1",
+        "Probe": "TRUE",
+        "Type": "NSM_Configs",
+        "xyz.openbmc_project.NsmDevice": {
+            "DEVICE_ROLE": "BPSMA",
+            "DEVICE_TYPE": 5,
+            "INSTANCE_NUMBER": 1,
+            "UUID": "STATIC:5:2:MCTP_EID:110"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "NSM_OSFP_SMA_0",
+        "Probe": "TRUE",
+        "Type": "NSM_Configs",
+        "xyz.openbmc_project.NsmDevice": {
+            "DEVICE_ROLE": "CXSMA",
+            "DEVICE_TYPE": 5,
+            "INSTANCE_NUMBER": 0,
+            "LEAK_DETECTION": false,
+            "LOCATION_CONTEXT": "Chassis_0/OSFP_Board_0",
+            "UUID": "STATIC:517:0:MCTP_EID:50"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "NSM_CX_0",
+        "Probe": "TRUE",
+        "Type": "NSM_Configs",
+        "xyz.openbmc_project.NsmDevice": {
+            "DEVICE_ROLE": "CX9",
+            "DEVICE_TYPE": 2,
+            "EID": 51,
+            "INSTANCE_NUMBER": 0,
+            "LOCATION_CONTEXT": "Chassis_0/OSFP_Board_0",
+            "PORT_NAME_0": "Port_0",
+            "PORT_NAME_1": "Port_1",
+            "UUID": "STATIC:770:0:MCTP_EID:51"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "NSM_CX_1",
+        "Probe": "TRUE",
+        "Type": "NSM_Configs",
+        "xyz.openbmc_project.NsmDevice": {
+            "DEVICE_ROLE": "CX9",
+            "DEVICE_TYPE": 2,
+            "EID": 53,
+            "INSTANCE_NUMBER": 1,
+            "LOCATION_CONTEXT": "Chassis_0/OSFP_Board_0",
+            "PORT_NAME_0": "Port_0",
+            "PORT_NAME_1": "Port_1",
+            "UUID": "STATIC:770:1:MCTP_EID:53"
+        }
+    }
+]
