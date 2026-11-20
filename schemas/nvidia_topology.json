@@ -305,10 +305,17 @@
                     "$ref": "#/$defs/UnsignedOrTemplate"
                 },
                 "I2CAddress": {
-                    "description": "I2C address of the recovery interface.",
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 127
+                    "description": "7-bit I2C device address of the recovery interface.",
+                    "oneOf": [
+                        {
+                            "type": "integer",
+                            "minimum": 8,
+                            "maximum": 119
+                        },
+                        {
+                            "$ref": "#/$defs/Template"
+                        }
+                    ]
                 },
                 "ForceRecoveryOnIRoT": {
                     "description": "ConnectX: publish the force-recovery action on the IRoT chassis instead of the device.",
@@ -578,6 +585,28 @@
                 },
                 "CxNumber": {
                     "description": "Number of the board's ConnectX device in GPIO line names.",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "Cx0RecoveryI2cAddress": {
+                    "description": "7-bit recovery I2C device address of the first ConnectX device on the IO board.",
+                    "type": "integer",
+                    "minimum": 8,
+                    "maximum": 119
+                },
+                "Cx0RecoveryI2cBus": {
+                    "description": "Recovery I2C bus of the first ConnectX device on the IO board.",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "Cx1RecoveryI2cAddress": {
+                    "description": "7-bit recovery I2C device address of the second ConnectX device on the IO board.",
+                    "type": "integer",
+                    "minimum": 8,
+                    "maximum": 119
+                },
+                "Cx1RecoveryI2cBus": {
+                    "description": "Recovery I2C bus of the second ConnectX device on the IO board.",
                     "type": "integer",
                     "minimum": 0
                 },
