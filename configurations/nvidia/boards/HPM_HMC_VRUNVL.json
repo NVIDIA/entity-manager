@@ -316,7 +316,7 @@
             },
             {
                 "EID": "$Instance * 10 + 13",
-                "Generation": "vr",
+                "Generation": "vru",
                 "Instance": "$Instance",
                 "Kind": "hmc_hpm_sma",
                 "LeakDetectorChassis": "HGX_ProcessorModule_$Instance",

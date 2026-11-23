@@ -1,0 +1,57 @@
+[
+    {
+        "Exposes": [
+            {
+                "Name": "$Name",
+                "SupportedDumps": [
+                    "RoT",
+                    "SMA",
+                    "CPLD"
+                ],
+                "Type": "Dump"
+            },
+            {
+                "Configuration": 1,
+                "InterfaceNum": 0,
+                "Name": "$Name",
+                "PollingInterval": "1",
+                "Port": "$Port",
+                "RootHubPath": "$RootHubPath",
+                "StaticEndpointID": "$EID",
+                "Type": "MCTPUSBDevice"
+            },
+            {
+                "EID": "$EID",
+                "InstanceNumber": "$Instance",
+                "Kind": "hmc_hpm_sma",
+                "LocationCode": "$LocationCode",
+                "LocationContext": "$LocationContext",
+                "Name": "NSM_Telemetry",
+                "ParameterOverrides": {},
+                "ParentChassis": "$ParentChassis",
+                "PlatformPrefix": "$Platform.NamePrefix",
+                "ProcessorModuleName": "$ParentChassis",
+                "Type": "NSM_Telemetry",
+                "ZoneChassisName": "$ZoneChassis"
+            },
+            {
+                "Name": "$Name_PLDM",
+                "Type": "PLDMDevice",
+                "UpdateableComponents": {
+                    "$Platform.NamePrefixFW_CPLD_$Instance": 65283,
+                    "$Platform.NamePrefixFW_ProcessorModule_SMA_$Instance": 65282
+                }
+            },
+            {
+                "ConnectsToName": "$Platform.BmcName",
+                "DeviceAddress": "MCTP:$EID",
+                "DeviceType": "MCTPBridge",
+                "Name": "$Name",
+                "Type": "PlatformDevice"
+            }
+        ],
+        "Name": "$Name",
+        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^hmc_hpm_sma$', 'Generation': '^vru$'})",
+        "Type": "NvDevice"
+    }
+]

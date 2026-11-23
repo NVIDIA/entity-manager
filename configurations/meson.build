@@ -418,6 +418,7 @@ configs = [
     'nvidia/vr-hmc-nvswitch.json',
     'nvidia/vr-hmc-nvswitch_sma.json',
     'nvidia/vr-rot.json',
+    'nvidia/vru-hmc-hpm_sma.json',
     'ocp/cx7_ocp.json',
     'ocp/cx8_ocp.json',
     'samsung/pm9d3a.json',

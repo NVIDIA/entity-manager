@@ -449,7 +449,7 @@
                 },
                 "Generation": {
                     "description": "Product generation; entity files probe on it.",
-                    "enum": ["vr"]
+                    "enum": ["vr", "vru"]
                 },
                 "Instance": {
                     "description": "Index of the device among the devices of its kind.",
