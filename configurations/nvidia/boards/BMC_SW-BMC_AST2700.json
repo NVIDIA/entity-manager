@@ -41,7 +41,70 @@
             }
         ],
         "Name": "BMC_0",
-        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80})",
+        "Probe": [
+            "FOUND('Nvidia NVL144 AST2700 Switch BMC')",
+            "OR",
+            "FOUND('Nvidia SPC6 AST2700 Switch BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80})"
+        ],
+        "Type": "BMC",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "Name": "Baseboard",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SKU": "",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Associations": {
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Address": "0x48",
+                "Bus": 4,
+                "Name": "BMC_TEMP",
+                "Thresholds": [
+                    {
+                        "Direction": "greater than",
+                        "Name": "upper critical",
+                        "Severity": 1,
+                        "Value": 108.0
+                    },
+                    {
+                        "Direction": "greater than",
+                        "Name": "upper non critical",
+                        "Severity": 0,
+                        "Value": 105.0
+                    },
+                    {
+                        "Direction": "less than",
+                        "Name": "lower non critical",
+                        "Severity": 0,
+                        "Value": 5
+                    }
+                ],
+                "Type": "TMP75"
+            }
+        ],
+        "Name": "BMC_0",
+        "Probe": [
+            "FOUND('Nvidia SPC6 AC AST2700 Switch BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80})"
+        ],
         "Type": "BMC",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "$BOARD_MANUFACTURER",
@@ -117,6 +180,19 @@
                 "Type": "NvDevice"
             },
             {
+                "DeviceAddress": "MCTP:9",
+                "DeviceType": "BMC",
+                "Name": "BMC_0",
+                "Type": "PlatformDevice"
+            }
+        ],
+        "Name": "BMC_SW_AST2700_Devices",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80})",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
                 "EID": 16,
                 "Generation": "vr",
                 "Instance": 2,
@@ -133,15 +209,9 @@
                     "Medium": "i2c"
                 },
                 "Type": "NvDevice"
-            },
-            {
-                "DeviceAddress": "MCTP:9",
-                "DeviceType": "BMC",
-                "Name": "BMC_0",
-                "Type": "PlatformDevice"
             }
         ],
-        "Name": "BMC_SW_AST2700_Devices",
+        "Name": "NVL144_AST2700_Tray_Devices",
         "Probe": "FOUND('Nvidia NVL144 AST2700 Switch BMC')",
         "Type": "NvDevice"
     }

@@ -1,0 +1,36 @@
+[
+    {
+        "BmcName": "MGX_BMC_0",
+        "Name": "Nvidia SPC6 AST2600 Switch BMC",
+        "NamePrefix": "MGX_",
+        "PlatformExposes": [
+            {
+                "Name": "DevicePrefix",
+                "Prefix": "MGX_",
+                "Type": "DevicePrefix"
+            }
+        ],
+        "Probe": "TRUE",
+        "Type": "Platform"
+    },
+    {
+        "Exposes": [],
+        "Name": "MGX_EthLinkFabric_0",
+        "Probe": "FOUND('Nvidia SPC6 AST2600 Switch BMC')",
+        "Type": "fabrics",
+        "xyz.openbmc_project.Inventory.Item.Fabric": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Fabric.FabricType.Ethernet"
+        }
+    },
+    {
+        "Custom_Name": true,
+        "Exposes": [],
+        "Name": "MGX_EthLinkFabric_0/zones/0",
+        "Probe": "FOUND('Nvidia SPC6 AST2600 Switch BMC')",
+        "Type": "fabrics",
+        "xyz.openbmc_project.Inventory.Item.Zone": {
+            "RoutingEnabled": true,
+            "Type": "xyz.openbmc_project.Inventory.Item.Zone.ZoneType.Default"
+        }
+    }
+]

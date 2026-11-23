@@ -135,6 +135,19 @@
                 "Type": "NvDevice"
             },
             {
+                "DeviceAddress": "MCTP:9",
+                "DeviceType": "BMC",
+                "Name": "MGX_BMC_0",
+                "Type": "PlatformDevice"
+            }
+        ],
+        "Name": "BMC_SW_Devices",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
                 "EID": 16,
                 "Generation": "vr",
                 "Instance": 2,
@@ -151,15 +164,9 @@
                     "Medium": "spi"
                 },
                 "Type": "NvDevice"
-            },
-            {
-                "DeviceAddress": "MCTP:9",
-                "DeviceType": "BMC",
-                "Name": "MGX_BMC_0",
-                "Type": "PlatformDevice"
             }
         ],
-        "Name": "BMC_SW_Devices",
+        "Name": "NVL144_Tray_Devices",
         "Probe": "FOUND('Nvidia VR-NVL144 Switch BMC')",
         "Type": "NvDevice"
     }
