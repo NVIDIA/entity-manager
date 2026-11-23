@@ -184,7 +184,7 @@
             "parent_chassis": "board/HGX_ProcessorModule_$SlotNumber"
         },
         "Name": "HGX_CPU_$SlotNumber",
-        "Probe": "xyz.openbmc_project.FruDevice({'BOARD_PRODUCT_NAME': '.?E5580.?|.?PG558.?'})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BOARD_PRODUCT_NAME': '.?E5580.?|.?PG558.?|.?PG568.?'})",
         "Type": "Component",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "NVIDIA",
@@ -217,7 +217,7 @@
             "chassis": "component/HGX_CPU_$SlotNumber"
         },
         "Name": "CPU_$SlotNumber",
-        "Probe": "xyz.openbmc_project.FruDevice({'BOARD_PRODUCT_NAME': '.?E5580.?|.?PG558.?'})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BOARD_PRODUCT_NAME': '.?E5580.?|.?PG558.?|.?PG568.?'})",
         "Type": "Cpu",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "NVIDIA",
