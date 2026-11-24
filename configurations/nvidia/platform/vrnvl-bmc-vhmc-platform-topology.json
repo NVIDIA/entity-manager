@@ -2,6 +2,7 @@
     {
         "BmcName": "BMC_0",
         "CxPoolBase": 0,
+        "HmcSatelliteBus": 3,
         "Name": "Nvidia VR-NVL72 BMC AST2600 vHMC host",
         "NamePrefix": "",
         "PlatformExposes": [

@@ -2,6 +2,7 @@
     {
         "BmcName": "BMC_0",
         "CxPoolBase": 1,
+        "HmcSatelliteBus": 12,
         "Name": "Nvidia VR-NVL72 BMC AST2700",
         "NamePrefix": "",
         "PlatformExposes": [

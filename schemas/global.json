@@ -373,6 +373,11 @@
                     "type": "integer",
                     "minimum": 0
                 },
+                "HmcSatelliteBus": {
+                    "description": "$Platform.HmcSatelliteBus: I2C bus of the BMC's SMBus link to the HMC satellite sensors.",
+                    "type": "integer",
+                    "minimum": 0
+                },
                 "NamePrefix": {
                     "description": "$Platform.NamePrefix: prefix of the platform's device and firmware names (e.g. HGX_).",
                     "type": "string",

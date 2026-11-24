@@ -351,7 +351,7 @@ configs = [
     'nvidia/boards/HGX_OSFP_Board_HGXR.json',
     'nvidia/boards/HMC_DCSCM_Module_P3809.json',
     'nvidia/boards/HMC_DCSCM_Module_P4102.json',
-    'nvidia/boards/HMC_DCSCM_Module_SAT_P4102.json',
+    'nvidia/boards/HMC_Satellite_VRNVL.json',
     'nvidia/boards/HPM_BMC_VRNVL.json',
     'nvidia/boards/HPM_BMC_VRNVLMGX.json',
     'nvidia/boards/HPM_BMC_VRUNVL.json',

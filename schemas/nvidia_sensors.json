@@ -279,8 +279,7 @@
                 },
                 "Bus": {
                     "description": "I2C bus number.",
-                    "type": "integer",
-                    "minimum": 0
+                    "$ref": "nvidia_topology.json#/$defs/UnsignedOrTemplate"
                 },
                 "Name": {
                     "type": "string"

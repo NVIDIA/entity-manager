@@ -344,7 +344,7 @@
             },
             {
                 "Address": "0x4f",
-                "Bus": 3,
+                "Bus": "$Platform.HmcSatelliteBus",
                 "Name": "HMC_0_SMBus",
                 "Type": "SatelliteBus"
             },
