@@ -11,13 +11,13 @@
         "Exposes": [
             {
                 "Address": "0x50",
-                "Bus": "0x09",
+                "Bus": "$bus",
                 "Name": "PDB_0",
                 "Type": "EEPROM_24C02"
             },
             {
                 "Address": "0x10",
-                "Bus": 9,
+                "Bus": "$bus",
                 "Labels": [
                     "iin",
                     "pin",
@@ -60,7 +60,7 @@
             },
             {
                 "Address": "0x12",
-                "Bus": 9,
+                "Bus": "$bus",
                 "Labels": [
                     "iin",
                     "pin",
@@ -103,7 +103,7 @@
             },
             {
                 "Address": "0x14",
-                "Bus": 9,
+                "Bus": "$bus",
                 "Labels": [
                     "iin",
                     "pin",
@@ -146,7 +146,7 @@
             },
             {
                 "Address": "0x16",
-                "Bus": 9,
+                "Bus": "$bus",
                 "Labels": [
                     "iin",
                     "pin",
@@ -205,7 +205,7 @@
             },
             {
                 "Address": "0x4e",
-                "Bus": 9,
+                "Bus": "$bus",
                 "Name": "PDB_0_Temp_0",
                 "Thresholds": [
                     {
@@ -260,7 +260,7 @@
         },
         "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
             "Address": "0x50",
-            "Bus": "0x09",
+            "Bus": "$bus",
             "Name": "PDB_0"
         },
         "xyz.openbmc_project.Inventory.Decorator.Location": {

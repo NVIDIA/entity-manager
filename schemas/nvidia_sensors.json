@@ -81,7 +81,7 @@
                     "type": "string"
                 },
                 "Bus": {
-                    "type": "integer"
+                    "$ref": "nvidia_topology.json#/$defs/UnsignedOrTemplate"
                 },
                 "Labels": {
                     "type": "array"
@@ -475,7 +475,7 @@
                     "type": "string"
                 },
                 "Bus": {
-                    "type": "integer"
+                    "$ref": "nvidia_topology.json#/$defs/UnsignedOrTemplate"
                 },
                 "Name": {
                     "type": "string"
