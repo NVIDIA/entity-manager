@@ -1,0 +1,75 @@
+{
+    "Associations": {
+        "chassis": "board/ProcessorModule_0"
+    },
+    "Exposes": [
+        {
+            "BridgeName": "ProcessorModule_SMA_0",
+            "Name": "NVMe_M2_SSD0",
+            "PoolIndex": 1,
+            "Type": "MCTPBridgePoolDevice"
+        },
+        {
+            "Address": "22",
+            "Name": "NVMe_M2_SSD0_Temp_0",
+            "PowerState": "On",
+            "Thresholds": [
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non recoverable",
+                    "Severity": 4,
+                    "Value": 82
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "soft shutdown",
+                    "Severity": 3,
+                    "Value": 80
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper critical",
+                    "Severity": 1,
+                    "Value": 80
+                },
+                {
+                    "Direction": "greater than",
+                    "Name": "upper non critical",
+                    "Severity": 0,
+                    "Value": 77.5
+                }
+            ],
+            "Type": "NVME1000"
+        },
+        {
+            "Address": "22",
+            "EntityId": 4,
+            "EntityInstance": 1,
+            "Name": "NVMe_M2_SSD0_Status",
+            "PollRate": 1,
+            "PowerState": "On",
+            "Type": "Nvmem2"
+        }
+    ],
+    "Name": "NVMe_M2_SSD0",
+    "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Name': '^NVMe_M2_SSD0$', 'Generation': 'vr'})",
+    "Type": "NVMe",
+    "xyz.openbmc_project.Inventory.Decorator.Location": {
+        "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Slot"
+    },
+    "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+        "LocationCode": "NVMe M.2 Slot 0"
+    },
+    "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+        "LocationContext": "Chassis_0/ProcessorModule_0"
+    },
+    "xyz.openbmc_project.Inventory.Item.Drive": {
+        "FormFactor": "xyz.openbmc_project.Inventory.Item.Drive.DriveFormFactor.M2_2280"
+    },
+    "xyz.openbmc_project.Inventory.Item.NVMe": {
+        "Name": "NVMe_M2_SSD0"
+    },
+    "xyz.openbmc_project.MCTP.Endpoint": {
+        "EID": 22
+    }
+}

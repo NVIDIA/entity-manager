@@ -1,0 +1,54 @@
+{
+    "Exposes": [
+        {
+            "Name": "$Name",
+            "SupportedDumps": [
+                "RoT",
+                "SMA"
+            ],
+            "Type": "Dump"
+        },
+        {
+            "BridgePoolEndEID": "$PoolEndEID",
+            "BridgePoolStartEID": "$PoolStartEID",
+            "Configuration": 1,
+            "InterfaceNum": 0,
+            "Name": "$Name",
+            "PollingInterval": "5",
+            "Port": "$Port",
+            "RootHubPath": "$RootHubPath",
+            "StaticEndpointID": "$EID",
+            "Type": "MCTPUSBDevice"
+        },
+        {
+            "EID": "$EID",
+            "InstanceNumber": "$Instance",
+            "Kind": "cx_sma",
+            "LocationContext": "$LocationContext",
+            "Name": "NSM_Telemetry",
+            "ParameterOverrides": {},
+            "ParentChassis": "$ParentChassis",
+            "PlatformPrefix": "$Platform.NamePrefix",
+            "Type": "NSM_Telemetry"
+        },
+        {
+            "Name": "$Name_PLDM",
+            "Type": "PLDMDevice",
+            "UpdateableComponents": {
+                "FW_$Name": 65282
+            }
+        },
+        {
+            "ConnectsToName": "$Platform.BmcName",
+            "DeviceAddress": "MCTP:$EID",
+            "DeviceType": "MCTPBridge",
+            "Name": "$Name",
+            "PhysicalInterface": "usb1:0x0955:0xcf11:$Port",
+            "Type": "PlatformDevice",
+            "poweredInStandby": false
+        }
+    ],
+    "Name": "$Name",
+    "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^cmx_cx_sma$', 'Generation': 'vr'})",
+    "Type": "NvDevice"
+}

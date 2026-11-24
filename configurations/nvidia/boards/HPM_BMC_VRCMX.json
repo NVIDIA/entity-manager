@@ -1,0 +1,406 @@
+[
+    {
+        "Associations": {
+            "activation": "/xyz/openbmc_project/software/UEFI",
+            "computer_system": "system/System_0"
+        },
+        "Exposes": [
+            {
+                "CriticalReactionType": "None",
+                "LeakDetectorName": "Chassis_0_LeakDetector_0",
+                "Name": "Chassis_0_LeakDetector_0_Policy",
+                "ReactionDelaySeconds": 0,
+                "Type": "LeakDetectionPolicy"
+            },
+            {
+                "CriticalReactionType": "None",
+                "LeakDetectorName": "Chassis_0_LeakDetector_1",
+                "Name": "Chassis_0_LeakDetector_1_Policy",
+                "ReactionDelaySeconds": 0,
+                "Type": "LeakDetectionPolicy"
+            }
+        ],
+        "Name": "Chassis_0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 132, 'ADDRESS': 87})",
+            "OR",
+            "xyz.openbmc_project.FruDevice({'BUS': 132, 'ADDRESS': 83})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')",
+            "MATCH_ONE"
+        ],
+        "Type": "Chassis",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "ChassisPartNumber": "$CHASSIS_PART_NUMBER",
+            "ChassisSerial": "$CHASSIS_SERIAL_NUMBER",
+            "ChassisType": "$CHASSIS_TYPE",
+            "Manufacturer": "NVIDIA",
+            "Model": "MGX CMX",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Backplane"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": ""
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Shelf"
+        },
+        "xyz.openbmc_project.Inventory.Item.System": {}
+    },
+    {
+        "Associations": {
+            "assembly": [
+                "assembly/ProcMod_0_Board_FRU_Assembly0",
+                "assembly/ProcMod_0_Product_FRU_Assembly1"
+            ],
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Address": "$address",
+                "Bus": "$bus",
+                "Name": "ProcMod_0",
+                "Type": "EEPROM_24C64"
+            },
+            {
+                "GpioLine": "B0_HPM_WP-O",
+                "Name": "B0_HPM_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
+            }
+        ],
+        "Name": "ProcessorModule 0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 2, 'ADDRESS': 80})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Board",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "ProcMod_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 0
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Module"
+        },
+        "xyz.openbmc_project.Inventory.Item.ProcessorModule": {},
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "ProcMod_0 Board FRU Assembly0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 2, 'ADDRESS': 80})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Assembly",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "BuildDate": "$BOARD_MANUFACTURE_DATE",
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "ProcMod_0 Product FRU Assembly1",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 2, 'ADDRESS': 80})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Assembly",
+        "xyz.openbmc_project.Inventory.Decorator.Area": {
+            "PhysicalContext": "xyz.openbmc_project.Inventory.Decorator.Area.PhysicalContextType.Board"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$PRODUCT_MANUFACTURER",
+            "Model": "$PRODUCT_PRODUCT_NAME",
+            "PartNumber": "$PRODUCT_PART_NUMBER",
+            "SerialNumber": "$PRODUCT_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Revision": {
+            "Version": "$PRODUCT_VERSION"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ChipSelect": 1,
+                "Gpio": [
+                    {
+                        "ActiveValue": "low",
+                        "DeactiveValue": "low",
+                        "GpioLine": "OOB_MUX_CTRL0"
+                    },
+                    {
+                        "ActiveValue": "high",
+                        "DeactiveValue": "low",
+                        "GpioLine": "OOB_MUX_CTRL1"
+                    },
+                    {
+                        "ActiveValue": "high",
+                        "DeactiveValue": "low",
+                        "GpioLine": "OOB_MUX_CTRL2"
+                    }
+                ],
+                "InventoryObjPath": "/xyz/openbmc_project/inventory/system",
+                "Name": "RWSPI_0",
+                "Programmer": "nv_sma_spi",
+                "Type": "SPI",
+                "USBPort": "1-1.3.1"
+            }
+        ],
+        "Name": "ProcessorModule_0_SBIOS_RWFlash_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRCMX$'})",
+        "Type": "Chassis",
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Other"
+        }
+    },
+    {
+        "Associations": {
+            "parent_chassis": "board/ProcessorModule_0"
+        },
+        "Exposes": [],
+        "Name": "CPU_0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 2, 'ADDRESS': 80})",
+            "AND",
+            "FOUND('ProcessorModule 0')",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Component",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "chassis",
+                    "",
+                    "/xyz/openbmc_project/inventory/system/component/CPU_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "NVIDIA",
+            "PartNumber": "$BOARD_PART_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 0
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/ProcessorModule_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Decorator.SKU": {
+            "SKU": ""
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        },
+        "xyz.openbmc_project.Inventory.Item.Cpu": {}
+    },
+    {
+        "Associations": {
+            "chassis": "component/CPU_0"
+        },
+        "Exposes": [],
+        "Name": "CPU_0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 2, 'ADDRESS': 80})",
+            "AND",
+            "FOUND('ProcessorModule 0')",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Cpu",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "NVIDIA",
+            "PartNumber": "$BOARD_PART_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 0
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "G1:0.0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0/ProcessorModule_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "EID": 16,
+                "Generation": "vr",
+                "Instance": 0,
+                "Kind": "cpu",
+                "LocationCode": "CPU_0",
+                "LocationContext": "Chassis_0",
+                "Name": "CPU_0",
+                "ParentChassis": "board/ProcessorModule_0",
+                "Recovery": {
+                    "ActionRedfishChassis": "BMC_0",
+                    "BootDevSel0Gpio": "B0_CPU_BOOT_DEV_SEL0-O",
+                    "BootDevSel1Gpio": "B0_CPU_BOOT_DEV_SEL1-O",
+                    "BootDevSel2Gpio": "B0_CPU_BOOT_DEV_SEL2-O",
+                    "FMCComponentName": "SBIOS_FMC_0",
+                    "FWSComponentName": "SBIOS_FW_0",
+                    "ForcedRecoveryGpio": "B0_CPU_FORCED_RECOVERY_L-O",
+                    "RecoveryType": "USBRCM",
+                    "RecoveryType0Gpio": "B0_CPU_RECOVERY_TYPE0-O",
+                    "RecoveryType1Gpio": "B0_CPU_RECOVERY_TYPE1-O",
+                    "SystemResetGpio": "B0_PRE_SYS_RST_L-O"
+                },
+                "Transport": {
+                    "Medium": "usb",
+                    "Port": "$Cpu0Port",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": 20,
+                "Generation": "vr",
+                "Instance": 0,
+                "Kind": "cmx_hpm_sma",
+                "LeakDetectorChassis": "Chassis_0",
+                "LocationContext": "Chassis_0",
+                "Name": "ProcessorModule_SMA_0",
+                "ParentChassis": "board/ProcessorModule_0",
+                "Recovery": {
+                    "ChassisName": "ProcessorModule_SMA_0",
+                    "RecoveryGpio": "B0_HPM_MCU_REC_L-O",
+                    "RecoveryType": "MCU",
+                    "ResetGpio": "B0_HPM_MCU_RESET_L-O",
+                    "SoftwareName": "FW_ProcessorModule_SMA_0",
+                    "Target": "HPM"
+                },
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolEndEID": "23",
+                    "PoolStartEID": "21",
+                    "Port": "$SmaPort",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": 22,
+                "Generation": "vr",
+                "Instance": 12,
+                "Kind": "nvme_smm",
+                "LocationContext": "Chassis_0",
+                "Name": "NVMe_M2_SSD0",
+                "ParentChassis": "board/ProcessorModule_0",
+                "Transport": {
+                    "Bridge": "ProcessorModule_SMA_0",
+                    "BridgeEID": 20,
+                    "Medium": "bridge",
+                    "PoolIndex": 1
+                },
+                "Type": "NvDevice"
+            }
+        ],
+        "Name": "CMX_ProcessorModule_Devices_$Instance",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRCMX$'})",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
+                "Address": "$address",
+                "Bus": "$bus",
+                "Name": "System_0",
+                "Type": "EEPROM_24C128"
+            }
+        ],
+        "Name": "System_0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 132, 'ADDRESS': 87})",
+            "OR",
+            "xyz.openbmc_project.FruDevice({'BUS': 132, 'ADDRESS': 83})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')",
+            "MATCH_ONE"
+        ],
+        "Type": "System",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "ChassisPartNumber": "$CHASSIS_PART_NUMBER",
+            "ChassisSerial": "$CHASSIS_SERIAL_NUMBER",
+            "ChassisType": "$CHASSIS_TYPE",
+            "Manufacturer": "NVIDIA",
+            "Model": "MGX CMX",
+            "PartNumber": "$PRODUCT_PART_NUMBER",
+            "SerialNumber": "$PRODUCT_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "System_0"
+        }
+    }
+]

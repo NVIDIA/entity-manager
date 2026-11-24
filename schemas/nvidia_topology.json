@@ -101,6 +101,9 @@
                 "bluefield_lily",
                 "bluefield_sma",
                 "bmc_hpm_sma",
+                "cmx_cx_sma",
+                "cmx_hpm_sma",
+                "cmx_storage_backplane_sma",
                 "cpu",
                 "cpu_erot",
                 "cpu_erot_i2c",
@@ -123,6 +126,7 @@
                 "nvlink_mgmt_nic",
                 "nvme_e1s",
                 "nvme_e1s_backplane",
+                "nvme_e3s",
                 "nvme_m2",
                 "nvme_smm",
                 "nvswitch",
@@ -542,6 +546,14 @@
                     "type": "string",
                     "pattern": "^xyz\\.openbmc_project\\.Inventory\\.Decorator\\.LocationReference\\.ReferenceAreas\\."
                 },
+                "BackplaneInstance": {
+                    "description": "Index of the containing NVMe backplane used in downstream port names; separate from the drive Instance.",
+                    "$ref": "#/$defs/UnsignedOrTemplate"
+                },
+                "SensorNamePrefix": {
+                    "description": "Prefix used with the drive Instance for NVMe temperature and status sensor names.",
+                    "type": "string"
+                },
                 "SsdIndex": {
                     "description": "Index of the drive in its NVMe slot numbering.",
                     "$ref": "#/$defs/UnsignedOrTemplate"
@@ -574,6 +586,10 @@
                         "BF4_Lily_PD4C8",
                         "Baseboard_PG556",
                         "CX_Card_MGX",
+                        "HPM_BMC_VRCMX",
+                        "PDB_VRCMX",
+                        "OSFP_Board_VRCMX",
+                        "Storage_Backplane_VRCMX",
                         "GPU_PG153",
                         "HGX_Baseboard_HGXR",
                         "HGX_OSFP_Board_HGXR",

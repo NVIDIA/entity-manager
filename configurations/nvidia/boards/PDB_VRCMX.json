@@ -1,0 +1,225 @@
+[
+    {
+        "Associations": {
+            "assembly": [
+                "assembly/PDB_Board_FRU_Assembly0",
+                "assembly/PDB_Product_FRU_Assembly1"
+            ],
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Address": "0x41",
+                "Bus": 9,
+                "Labels": [
+                    "vin",
+                    "vout1",
+                    "iin",
+                    "pin",
+                    "temp1"
+                ],
+                "Name": "PDB_0_Standby_HSC_0",
+                "Name1": "PDB_0_Standby_HSC_0_Volt_In_0",
+                "Name2": "PDB_0_Standby_HSC_0_Volt_Out_0",
+                "Name3": "PDB_0_Standby_HSC_0_Cur_0",
+                "Name4": "PDB_0_Standby_HSC_0_Pwr_0",
+                "Name5": "PDB_0_Standby_HSC_0_Temp_0",
+                "Type": "LM5066H",
+                "iin_Max": 6,
+                "iin_Name": "PDB_0_Standby_HSC_0_Cur_0",
+                "iin_Scale": 10000,
+                "pin_Max": 300,
+                "pin_Name": "PDB_0_Standby_HSC_0_Pwr_0",
+                "pin_Scale": 10000000,
+                "temp1_Max": 145,
+                "temp1_Min": -128,
+                "temp1_Name": "PDB_0_Standby_HSC_0_Temp_0",
+                "vin_Max": 100,
+                "vin_Name": "PDB_0_Standby_HSC_0_Volt_In_0",
+                "vout1_Max": 100,
+                "vout1_Name": "PDB_0_Standby_HSC_0_Volt_Out_0"
+            },
+            {
+                "Address": "0x42",
+                "Bus": 9,
+                "Labels": [
+                    "vin",
+                    "vout1",
+                    "iin",
+                    "pin",
+                    "temp1"
+                ],
+                "Name": "PDB_0_HPM_HSC_0",
+                "Name1": "PDB_0_HPM_HSC_0_Volt_In_0",
+                "Name2": "PDB_0_HPM_HSC_0_Volt_Out_0",
+                "Name3": "PDB_0_HPM_HSC_0_Cur_In_0",
+                "Name4": "PDB_0_HPM_HSC_0_Pwr_0",
+                "Name5": "PDB_0_HPM_HSC_0_Temp_0",
+                "Type": "LM5066H",
+                "iin_Max": 20,
+                "iin_Name": "PDB_0_HPM_HSC_0_Cur_In_0",
+                "pin_Max": 1100,
+                "pin_Name": "PDB_0_HPM_HSC_0_Pwr_0",
+                "temp1_Max": 145,
+                "temp1_Min": -128,
+                "temp1_Name": "PDB_0_HPM_HSC_0_Temp_0",
+                "vin_Max": 100,
+                "vin_Name": "PDB_0_HPM_HSC_0_Volt_In_0",
+                "vout1_Max": 100,
+                "vout1_Name": "PDB_0_HPM_HSC_0_Volt_Out_0"
+            },
+            {
+                "Address": "0x4C",
+                "Bus": 9,
+                "Name": "PDB_0_Ext_Ambient_Temp_0",
+                "Type": "TMP411"
+            },
+            {
+                "Address": "0x4A",
+                "Bus": 9,
+                "Name": "PDB_0_Temp_0",
+                "Type": "TMP75"
+            },
+            {
+                "Address": "0x40",
+                "Bus": 9,
+                "Labels": [
+                    "vin",
+                    "vout1",
+                    "iin",
+                    "pin",
+                    "temp1"
+                ],
+                "Name": "PDB_0_OSFP_HSC_0",
+                "Name1": "PDB_0_OSFP_HSC_0_Volt_In_0",
+                "Name2": "PDB_0_OSFP_HSC_0_Volt_Out_0",
+                "Name3": "PDB_0_OSFP_HSC_0_Cur_In_0",
+                "Name4": "PDB_0_OSFP_HSC_0_Pwr_0",
+                "Name5": "PDB_0_OSFP_HSC_0_Temp_0",
+                "Type": "TPS1689",
+                "iin_Max": 10,
+                "iin_Name": "PDB_0_OSFP_HSC_0_Cur_In_0",
+                "iin_Scale": 6810,
+                "pin_Max": 550,
+                "pin_Name": "PDB_0_OSFP_HSC_0_Pwr_0",
+                "pin_Scale": 6810000,
+                "temp1_Max": 145,
+                "temp1_Min": -128,
+                "temp1_Name": "PDB_0_OSFP_HSC_0_Temp_0",
+                "vin_Max": 100,
+                "vin_Name": "PDB_0_OSFP_HSC_0_Volt_In_0",
+                "vout1_Max": 100,
+                "vout1_Name": "PDB_0_OSFP_HSC_0_Volt_Out_0"
+            },
+            {
+                "GpioLine": "PDB_GLB_WP-O",
+                "Name": "PDB_GLB_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
+            },
+            {
+                "Address": "0x20",
+                "Bus": 9,
+                "Labels": [
+                    "vin1",
+                    "vout1",
+                    "iin1",
+                    "iout1",
+                    "pin1",
+                    "pout1",
+                    "temp1"
+                ],
+                "Name": "PDB_0_HV_Buck_0",
+                "Name1": "PDB_0_HV_Buck_0_Volt_In_0",
+                "Name2": "PDB_0_HV_Buck_0_Volt_Out_0",
+                "Name3": "PDB_0_HV_Buck_0_Cur_In_0",
+                "Name4": "PDB_0_HV_Buck_0_Cur_Out_0",
+                "Name5": "PDB_0_HV_Buck_0_Pwr_In_0",
+                "Name6": "PDB_0_HV_Buck_0_Pwr_Out_0",
+                "Name7": "PDB_0_HV_Buck_0_Temp_0",
+                "Type": "XDPE1A2G7C",
+                "iin1_Max": 20,
+                "iin1_Name": "PDB_0_HV_Buck_0_Cur_In_0",
+                "iout1_Max": 100,
+                "iout1_Name": "PDB_0_HV_Buck_0_Cur_Out_0",
+                "pin1_Max": 1100,
+                "pin1_Name": "PDB_0_HV_Buck_0_Pwr_In_0",
+                "pout1_Max": 1100,
+                "pout1_Name": "PDB_0_HV_Buck_0_Pwr_Out_0",
+                "temp1_Max": 145,
+                "temp1_Min": -128,
+                "temp1_Name": "PDB_0_HV_Buck_0_Temp_0",
+                "vin1_Max": 100,
+                "vin1_Name": "PDB_0_HV_Buck_0_Volt_In_0",
+                "vout1_Max": 100,
+                "vout1_Name": "PDB_0_HV_Buck_0_Volt_Out_0"
+            }
+        ],
+        "Name": "PDB_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^PDB_VRCMX$'})",
+        "Type": "Board",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "NVIDIA"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Module"
+        },
+        "xyz.openbmc_project.Inventory.Item.ManagementService": {},
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "PDB Board FRU Assembly0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 9, 'ADDRESS': 80})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Assembly",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "BuildDate": "$BOARD_MANUFACTURE_DATE",
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Item.Assembly": {},
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "PDB Product FRU Assembly1",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 9, 'ADDRESS': 80})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Assembly",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$PRODUCT_MANUFACTURER",
+            "Model": "$PRODUCT_PRODUCT_NAME",
+            "PartNumber": "$PRODUCT_PART_NUMBER",
+            "SerialNumber": "$PRODUCT_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Revision": {
+            "Version": "$PRODUCT_VERSION"
+        },
+        "xyz.openbmc_project.Inventory.Item.Assembly": {},
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    }
+]

@@ -1,0 +1,359 @@
+[
+    {
+        "Associations": {
+            "assembly": [
+                "assembly/StorageBackplane_Board_FRU_Assembly0",
+                "assembly/StorageBackplane_Product_FRU_Assembly1"
+            ],
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Name": "BPNPort0",
+                "Type": "Backplane0Port"
+            },
+            {
+                "Address": "$address",
+                "Bus": "$bus",
+                "Name": "$bus StorageBackplane_FRU",
+                "Type": "EEPROM_24C128"
+            }
+        ],
+        "Name": "StorageBackplane_0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 135, 'ADDRESS': 84})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Board",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SKU": "$BOARD_SKU",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "StorageBackplane_FRU"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Module"
+        },
+        "xyz.openbmc_project.Inventory.Item.ManagementService": {},
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "StorageBackplane Board FRU Assembly0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 135, 'ADDRESS': 84})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Assembly",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "BuildDate": "$BOARD_MANUFACTURE_DATE",
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Item.Assembly": {},
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "StorageBackplane Product FRU Assembly1",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 135, 'ADDRESS': 84})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Assembly",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$PRODUCT_MANUFACTURER",
+            "Model": "$PRODUCT_PRODUCT_NAME",
+            "PartNumber": "$PRODUCT_PART_NUMBER",
+            "SerialNumber": "$PRODUCT_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Revision": {
+            "Version": "$PRODUCT_VERSION"
+        },
+        "xyz.openbmc_project.Inventory.Item.Assembly": {},
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "EID": 90,
+                "Generation": "vr",
+                "Instance": 0,
+                "Kind": "cmx_storage_backplane_sma",
+                "LocationContext": "Chassis_0",
+                "Name": "StorageBackplane_SMA_0",
+                "ParentChassis": "board/StorageBackplane_0",
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolEndEID": "98",
+                    "PoolStartEID": "91",
+                    "Port": "$UsbHubPath.2",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": 110,
+                "Generation": "vr",
+                "Instance": 1,
+                "Kind": "cmx_storage_backplane_sma",
+                "LocationContext": "Chassis_0",
+                "Name": "StorageBackplane_SMA_1",
+                "ParentChassis": "board/StorageBackplane_0",
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolEndEID": "114",
+                    "PoolStartEID": "111",
+                    "Port": "$UsbHubPath.3",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 91,
+                "Generation": "vr",
+                "Instance": 0,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD0",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_0",
+                    "BridgeEID": 90,
+                    "Medium": "bridge",
+                    "PoolIndex": 0
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 92,
+                "Generation": "vr",
+                "Instance": 1,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD1",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_0",
+                    "BridgeEID": 90,
+                    "Medium": "bridge",
+                    "PoolIndex": 1
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 93,
+                "Generation": "vr",
+                "Instance": 2,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD2",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_0",
+                    "BridgeEID": 90,
+                    "Medium": "bridge",
+                    "PoolIndex": 2
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 94,
+                "Generation": "vr",
+                "Instance": 3,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD3",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_0",
+                    "BridgeEID": 90,
+                    "Medium": "bridge",
+                    "PoolIndex": 3
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 95,
+                "Generation": "vr",
+                "Instance": 4,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD4",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_0",
+                    "BridgeEID": 90,
+                    "Medium": "bridge",
+                    "PoolIndex": 4
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 96,
+                "Generation": "vr",
+                "Instance": 5,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD5",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_0",
+                    "BridgeEID": 90,
+                    "Medium": "bridge",
+                    "PoolIndex": 5
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 97,
+                "Generation": "vr",
+                "Instance": 6,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD6",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_0",
+                    "BridgeEID": 90,
+                    "Medium": "bridge",
+                    "PoolIndex": 6
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 98,
+                "Generation": "vr",
+                "Instance": 7,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD7",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_0",
+                    "BridgeEID": 90,
+                    "Medium": "bridge",
+                    "PoolIndex": 7
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 111,
+                "Generation": "vr",
+                "Instance": 8,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD8",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_1",
+                    "BridgeEID": 110,
+                    "Medium": "bridge",
+                    "PoolIndex": 0
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 112,
+                "Generation": "vr",
+                "Instance": 9,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD9",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_1",
+                    "BridgeEID": 110,
+                    "Medium": "bridge",
+                    "PoolIndex": 1
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 113,
+                "Generation": "vr",
+                "Instance": 10,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD10",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_1",
+                    "BridgeEID": 110,
+                    "Medium": "bridge",
+                    "PoolIndex": 2
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "BackplaneInstance": "$Instance",
+                "EID": 114,
+                "Generation": "vr",
+                "Instance": 11,
+                "Kind": "nvme_e3s",
+                "LocationContext": "$Platform.TopChassis/StorageBackplane_$Instance",
+                "Name": "NVMe_E3S_SSD11",
+                "ParentChassis": "board/StorageBackplane_0",
+                "SensorNamePrefix": "StorageBackplane_$Instance_SSD",
+                "Transport": {
+                    "Bridge": "StorageBackplane_SMA_1",
+                    "BridgeEID": 110,
+                    "Medium": "bridge",
+                    "PoolIndex": 3
+                },
+                "Type": "NvDevice"
+            }
+        ],
+        "Name": "CMX_StorageBackplane_Devices_$Instance",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Storage_Backplane_VRCMX$'})",
+        "Type": "NvDevice"
+    }
+]

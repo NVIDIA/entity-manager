@@ -1,0 +1,77 @@
+{
+    "Exposes": [
+        {
+            "Name": "$Name",
+            "Pages": [
+                {
+                    "Bus": 2,
+                    "Idx": "Page1",
+                    "RegAddr": 0,
+                    "Size": 256,
+                    "SlaveAddr": 11
+                },
+                {
+                    "Bus": 2,
+                    "Idx": "Page1",
+                    "Page": 0,
+                    "RegAddr": 0,
+                    "Size": 256,
+                    "SlaveAddr": 17
+                }
+            ],
+            "SupportedDumps": [
+                "RoT",
+                "SMA",
+                "FwAttrs",
+                "HwCheckout",
+                "CPLD"
+            ],
+            "Type": "Dump"
+        },
+        {
+            "BridgePoolEndEID": "$PoolEndEID",
+            "BridgePoolStartEID": "$PoolStartEID",
+            "Configuration": 1,
+            "InterfaceNum": 0,
+            "Name": "$Name",
+            "PollingInterval": "5",
+            "Port": "$Port",
+            "RootHubPath": "$RootHubPath",
+            "StaticEndpointID": "$EID",
+            "Type": "MCTPUSBDevice"
+        },
+        {
+            "EID": "$EID",
+            "InstanceNumber": "$Instance",
+            "Kind": "cmx_hpm_sma",
+            "LeakDetectorChassis": "Chassis_0",
+            "LocationContext": "$LocationContext",
+            "Name": "NSM_Telemetry",
+            "ParameterOverrides": {},
+            "ParentChassis": "$ParentChassis",
+            "PlatformPrefix": "$Platform.NamePrefix",
+            "ProcessorModuleName": "$ParentChassis",
+            "Type": "NSM_Telemetry"
+        },
+        {
+            "Name": "$Name_PLDM",
+            "Type": "PLDMDevice",
+            "UpdateableComponents": {
+                "FW_$Name": 65282,
+                "FW_CPLD_0": 65283
+            }
+        },
+        {
+            "ConnectsToName": "$Platform.BmcName",
+            "DeviceAddress": "MCTP:$EID",
+            "DeviceType": "MCTPBridge",
+            "Name": "$Name",
+            "PhysicalInterface": "usb1:0x0955:0xcf11:$Port",
+            "Type": "PlatformDevice",
+            "poweredInStandby": false
+        }
+    ],
+    "Name": "$Name",
+    "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^cmx_hpm_sma$', 'Generation': 'vr'})",
+    "Type": "NvDevice"
+}

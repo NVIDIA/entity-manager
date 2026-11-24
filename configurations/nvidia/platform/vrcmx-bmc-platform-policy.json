@@ -1,0 +1,49 @@
+{
+    "Name": "NVIDIA CMX Policy",
+    "PlatformExposes": [
+        {
+            "DeviceType": "ConnectX",
+            "HealthyEvent": false,
+            "I2CForce": true,
+            "Name": "ConnectX_MST_Recovery_Policy",
+            "RecoveryFlow": "Mst",
+            "RecoveryGroups": [
+                "FW_CX_0",
+                "FW_CX_1"
+            ],
+            "SMAPresenceCheck": false,
+            "Type": "MSTRecoveryPolicy"
+        },
+        {
+            "Kind": "cx9_io",
+            "Name": "CMX_CX_Telemetry_Policy",
+            "Policy": [
+                {
+                    "Devices": [],
+                    "TemplateValues": {
+                        "NetworkAdapterName": "NIC_0",
+                        "PortCount": 2
+                    }
+                }
+            ],
+            "Type": "NSM_Policy"
+        },
+        {
+            "Kind": "cx_sma",
+            "Name": "CMX_OSFP_SMA_Policy",
+            "Policy": [
+                {
+                    "Devices": [
+                        "OSFP_SMA_0"
+                    ],
+                    "LeakDetection": {
+                        "Enabled": false
+                    }
+                }
+            ],
+            "Type": "NSM_Policy"
+        }
+    ],
+    "Probe": "FOUND('NVIDIA CMX Platform')",
+    "Type": "Platform"
+}

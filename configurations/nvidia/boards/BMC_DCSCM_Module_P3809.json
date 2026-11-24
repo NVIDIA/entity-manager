@@ -62,6 +62,8 @@
             "FOUND('Nvidia VR-C2 BMC')",
             "OR",
             "FOUND('Nvidia VR-C1 BMC')",
+            "OR",
+            "FOUND('NVIDIA CMX Platform')",
             "AND",
             "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
         ],
@@ -249,7 +251,9 @@
         "Probe": [
             "FOUND('Nvidia VR-C2 BMC')",
             "OR",
-            "FOUND('Nvidia VR-C1 BMC')"
+            "FOUND('Nvidia VR-C1 BMC')",
+            "OR",
+            "FOUND('NVIDIA CMX Platform')"
         ],
         "Type": "NvDevice"
     },
@@ -680,7 +684,9 @@
         "Probe": [
             "FOUND('Nvidia VR-C2 BMC')",
             "OR",
-            "FOUND('Nvidia VR-C1 BMC')"
+            "FOUND('Nvidia VR-C1 BMC')",
+            "OR",
+            "FOUND('NVIDIA CMX Platform')"
         ],
         "Type": "NvDevice"
     },
@@ -736,7 +742,9 @@
         "Probe": [
             "FOUND('Nvidia VR-C2 BMC')",
             "OR",
-            "FOUND('Nvidia VR-C1 BMC')"
+            "FOUND('Nvidia VR-C1 BMC')",
+            "OR",
+            "FOUND('NVIDIA CMX Platform')"
         ],
         "Type": "NvDevice"
     },

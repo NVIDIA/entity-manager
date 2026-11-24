@@ -1939,6 +1939,7 @@
                 "bluefield_sma",
                 "bmc_erot",
                 "bmc_hpm_sma",
+                "cmx_hpm_sma",
                 "bmc_irot",
                 "cpu",
                 "cx7",
