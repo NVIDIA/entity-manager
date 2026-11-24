@@ -597,7 +597,8 @@ void EntityManager::postExposesRecordsToDBus(
 
     for (const auto& [name, config] : item.items())
     {
-        const std::string childPath = jsonPointerPath + "/" + name;
+        std::string childPath = jsonPointerPath;
+        childPath.append("/").append(name);
 
         if (!postConfigurationRecord(name, config, configNameOrig, itemType,
                                      childPath, ifacePath))
