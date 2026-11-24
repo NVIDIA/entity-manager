@@ -5,11 +5,7 @@
             "computer_system": "system/HGX_Baseboard_0"
         },
         "Name": "HGX_Chassis_0",
-        "Probe": [
-            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
-            "OR",
-            "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})"
-        ],
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
         "Type": "Chassis",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "NVIDIA",
@@ -42,11 +38,7 @@
             "parent_chassis": "chassis/HGX_Chassis_0"
         },
         "Name": "HGX_SMM_0",
-        "Probe": [
-            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
-            "OR",
-            "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})"
-        ],
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
         "Type": "Module",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "NVIDIA",
@@ -136,11 +128,7 @@
             }
         ],
         "Name": "HGX_BMC_0",
-        "Probe": [
-            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
-            "OR",
-            "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})"
-        ],
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
         "Type": "BMC",
         "xyz.openbmc_project.Control.Power.Mode": {
             "AllowedPowerModes": [
@@ -191,39 +179,8 @@
         "LocationType": "Slot",
         "Name": "HMC",
         "PhysicalContext": "GPUSubsystem",
-        "Probe": [
-            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
-            "OR",
-            "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})"
-        ],
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
         "Type": "Assembly"
-    },
-    {
-        "Exposes": [
-            {
-                "EID": 9,
-                "Generation": "vr",
-                "Instance": 0,
-                "Kind": "erot",
-                "LocationCode": "ERoT_HMC_0",
-                "LocationContext": "HGX_Chassis_0/SMM_0/HMC_0",
-                "Name": "HGX_ERoT_BMC_0",
-                "ParentChassis": "bmc/HGX_BMC_0",
-                "Recovery": {
-                    "RecoveryType": "GlacierCrisis",
-                    "SoftwareName": "HGX_FW_ERoT_BMC_0"
-                },
-                "Transport": {
-                    "Bus": 0,
-                    "ChipSelect": 2,
-                    "Medium": "spi"
-                },
-                "Type": "NvDevice"
-            }
-        ],
-        "Name": "HGX_HMC_ERoT",
-        "Probe": "FOUND('Nvidia VR-NVL144 HMC AST2600')",
-        "Type": "NvDevice"
     },
     {
         "Exposes": [
@@ -262,8 +219,6 @@
         ],
         "Name": "HGX_HMC_USB_Gadget",
         "Probe": [
-            "FOUND('Nvidia VR-NVL144 HMC AST2600')",
-            "OR",
             "FOUND('Nvidia VR-NVL144 HMC AST2700')",
             "OR",
             "FOUND('Nvidia VRU-NVL72 HMC')"
@@ -280,11 +235,7 @@
             }
         ],
         "Name": "HGX_HMC_BMC_Device",
-        "Probe": [
-            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
-            "OR",
-            "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})"
-        ],
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80, 'PRODUCT_PRODUCT_NAME': '.?HMC.?'})",
         "Type": "NvDevice"
     }
 ]
