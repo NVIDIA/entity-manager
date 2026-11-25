@@ -22,6 +22,57 @@
                 "Name": "SWB2_LeakDetector_0_Policy",
                 "ReactionDelaySeconds": 0,
                 "Type": "LeakDetectionPolicy"
+            },
+            {
+                "Kind": "nvswitch_sma",
+                "Name": "NSM_Policy_NVSwitch_SMA",
+                "Policy": [
+                    {
+                        "Devices": [
+                            "SMA_0"
+                        ],
+                        "LeakDetection": {
+                            "Enabled": true,
+                            "MaxThresholdsmV": [
+                                2800
+                            ],
+                            "SensorIdMap": [
+                                6
+                            ]
+                        }
+                    },
+                    {
+                        "Devices": [
+                            "SMA_1"
+                        ],
+                        "LeakDetection": {
+                            "Enabled": true,
+                            "MaxThresholdsmV": [
+                                2800
+                            ],
+                            "Name": "SWB1_LeakDetector_0",
+                            "SensorNameMap": [
+                                "SWB1_LeakDetector_0"
+                            ]
+                        }
+                    },
+                    {
+                        "Devices": [
+                            "SMA_2"
+                        ],
+                        "LeakDetection": {
+                            "Enabled": true,
+                            "MaxThresholdsmV": [
+                                2800
+                            ],
+                            "Name": "SWB2_LeakDetector_0",
+                            "SensorNameMap": [
+                                "SWB2_LeakDetector_0"
+                            ]
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
             }
         ],
         "Probe": "FOUND('Nvidia VRU AST2700 Switch BMC')",

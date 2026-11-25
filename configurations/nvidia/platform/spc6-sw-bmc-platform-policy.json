@@ -71,6 +71,21 @@
                 "Name": "leakage_aggr_Policy",
                 "ReactionDelaySeconds": 0,
                 "Type": "LeakDetectionPolicy"
+            },
+            {
+                "Kind": "nvswitch_sma",
+                "Name": "NSM_Policy_NVSwitch_SMA",
+                "Policy": [
+                    {
+                        "Devices": [
+                            "SMA_0"
+                        ],
+                        "LeakDetection": {
+                            "Enabled": true
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
             }
         ],
         "Probe": [

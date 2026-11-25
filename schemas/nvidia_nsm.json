@@ -1952,7 +1952,8 @@
                 "gpu_sxm",
                 "hmc_erot",
                 "hmc_hpm_sma",
-                "nvswitch"
+                "nvswitch",
+                "nvswitch_sma"
             ]
         },
         "NsmKindPending": {
@@ -1961,7 +1962,6 @@
                 "cpu_erot",
                 "cpu_erot_i2c",
                 "nvlink_mgmt_nic",
-                "nvswitch_sma",
                 "storage_backplane_sma"
             ]
         },

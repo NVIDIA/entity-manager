@@ -2165,6 +2165,25 @@
                             "params": ["LogicalPortNumberMap:uint64[]"]
                         }
                     }
+                },
+                "nvswitch_sma": {
+                    "features": {
+                        "LeakDetection": {
+                            "does": "Publishes a leak detector read through the switch SMA under a chassis in Redfish, and sets its thresholds on the SMA. Off by default; turn it on for each SMA that reads a detector.",
+                            "params": [
+                                "ChassisName:string",
+                                "CriticalThresholdsmV:uint64[]",
+                                "MaxThresholdsmV:uint64[]",
+                                "MaxValue:double",
+                                "MinThresholdsmV:uint64[]",
+                                "MinValue:double",
+                                "Name:string",
+                                "SensorIdMap:uint64[]",
+                                "SensorNameMap:string[]"
+                            ]
+                        }
+                    },
+                    "offByDefault": ["LeakDetection"]
                 }
             }
         }
