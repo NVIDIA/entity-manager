@@ -6,8 +6,7 @@
                 "Name": "$Name",
                 "SupportedDumps": [
                     "RoT",
-                    "SMA",
-                    "GPUDiag"
+                    "SMA"
                 ],
                 "Type": "Dump"
             },

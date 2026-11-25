@@ -7,8 +7,7 @@
                 "SupportedDumps": [
                     "RoT",
                     "SMA",
-                    "CPLD",
-                    "GPUDiag"
+                    "CPLD"
                 ],
                 "Type": "Dump"
             },
