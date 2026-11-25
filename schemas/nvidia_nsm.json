@@ -2040,6 +2040,18 @@
                     "description": "Template variable: name of the MCTP bridge in front of the device.",
                     "type": "string"
                 },
+                "FabricName": {
+                    "description": "Template variable: name of the fabric the device's switch belongs to.",
+                    "type": "string"
+                },
+                "InterswitchPortCount": {
+                    "description": "Template variable: number of interswitch ports of the device.",
+                    "$ref": "nvidia_topology.json#/$defs/UnsignedOrTemplate"
+                },
+                "NVLinkManagementPortCount": {
+                    "description": "Template variable: number of NVLink management ports of the device.",
+                    "$ref": "nvidia_topology.json#/$defs/UnsignedOrTemplate"
+                },
                 "LeakDetectorChassis": {
                     "description": "Template variable: chassis that owns the device's leak detectors.",
                     "type": "string"

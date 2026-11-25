@@ -16,12 +16,19 @@
                 "Type": "MCTPBridgePoolDevice"
             },
             {
+                "BridgeName": "chassis/$Bridge",
                 "Disable": [],
                 "EID": "$EID",
+                "FabricName": "$Platform.NamePrefixNVLinkFabric_0",
                 "InstanceNumber": "$Instance",
+                "InterswitchPortCount": "$InterswitchPortCount",
                 "Kind": "nvswitch",
+                "NVLinkManagementPortCount": "$NVLinkManagementPortCount",
                 "Name": "NSM_Telemetry",
+                "NvLinkCount": 72,
                 "ParameterOverrides": {},
+                "ParentChassis": "$ParentChassis",
+                "PlatformPrefix": "$Platform.NamePrefix",
                 "Type": "NSM_Telemetry"
             },
             {

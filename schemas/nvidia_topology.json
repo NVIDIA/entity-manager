@@ -520,6 +520,16 @@
                     "description": "Name of the device's second network port.",
                     "type": "string"
                 },
+                "InterswitchPortCount": {
+                    "description": "Number of interswitch ports of an NVSwitch.",
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "NVLinkManagementPortCount": {
+                    "description": "Number of NVLink management ports of an NVSwitch.",
+                    "type": "integer",
+                    "minimum": 0
+                },
                 "PortMaxSpeedMBps": {
                     "description": "Maximum port speed in megabytes per second.",
                     "$ref": "#/$defs/UnsignedOrTemplate"

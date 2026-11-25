@@ -85,6 +85,55 @@
                 "Type": "NSM_Policy"
             },
             {
+                "Kind": "nvswitch",
+                "Name": "NSM_Policy_NVSwitch",
+                "Policy": [
+                    {
+                        "Devices": [
+                            "HGX_NVSwitch_0",
+                            "HGX_NVSwitch_1"
+                        ],
+                        "InterswitchPort": {
+                            "LogicalPortNumberMap": [
+                                73,
+                                74
+                            ]
+                        }
+                    },
+                    {
+                        "Devices": [
+                            "HGX_NVSwitch_2"
+                        ],
+                        "InterswitchPort": {
+                            "LogicalPortNumberMap": [
+                                73
+                            ]
+                        },
+                        "NVLinkManagementPort": {
+                            "LogicalPortNumberMap": [
+                                74
+                            ]
+                        }
+                    },
+                    {
+                        "Devices": [
+                            "HGX_NVSwitch_3"
+                        ],
+                        "InterswitchPort": {
+                            "LogicalPortNumberMap": [
+                                74
+                            ]
+                        },
+                        "NVLinkManagementPort": {
+                            "LogicalPortNumberMap": [
+                                73
+                            ]
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
+            },
+            {
                 "Devices": [],
                 "Kind": "cx9_io",
                 "LinkStateOnNetworkAdapter": true,

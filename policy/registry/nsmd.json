@@ -2153,6 +2153,18 @@
                             ]
                         }
                     }
+                },
+                "nvswitch": {
+                    "features": {
+                        "InterswitchPort": {
+                            "does": "Publishes the NVSwitch's interswitch NVLink ports under its fabric switch. LogicalPortNumberMap gives the NSM port number of each port, which differs per switch, so a platform sets it per device in its policy.",
+                            "params": ["LogicalPortNumberMap:uint64[]"]
+                        },
+                        "NVLinkManagementPort": {
+                            "does": "Publishes the NVSwitch's NVLink management ports under its fabric switch. LogicalPortNumberMap gives the NSM port number of each port, which differs per switch, so a platform sets it per device in its policy.",
+                            "params": ["LogicalPortNumberMap:uint64[]"]
+                        }
+                    }
                 }
             }
         }
