@@ -1,7 +1,7 @@
 [
     {
         "Associations": {
-            "all_chassis": "chassis/ERoT_BMC_0",
+            "all_chassis": "chassis/IRoT_BMC_0",
             "all_managers": "bmc/BMC_0",
             "parent_chassis": "board/SMM_0"
         },

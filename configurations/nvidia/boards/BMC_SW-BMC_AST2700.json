@@ -172,7 +172,7 @@
                 "Instance": 0,
                 "Kind": "irot",
                 "Name": "IRoT_BMC_0",
-                "ParentChassis": "BMC_0",
+                "ParentChassis": "bmc/BMC_0",
                 "Recovery": {
                     "RecoveryType": "GlacierCrisis",
                     "SoftwareName": "FW_IRoT_BMC_0"

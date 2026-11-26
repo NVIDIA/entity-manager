@@ -233,7 +233,7 @@
                 "Instance": 0,
                 "Kind": "erot",
                 "Name": "ERoT_BMC_0",
-                "ParentChassis": "BMC_0",
+                "ParentChassis": "bmc/BMC_0",
                 "Recovery": {
                     "RecoveryType": "GlacierCrisis"
                 },
