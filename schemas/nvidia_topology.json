@@ -545,6 +545,7 @@
                     "enum": [
                         "BF4",
                         "BF4_Lily_PD4C8",
+                        "Baseboard_PG556",
                         "CX_Card_MGX",
                         "GPU_PG153",
                         "HGX_Baseboard_HGXR",
@@ -562,7 +563,13 @@
                 },
                 "Site": {
                     "description": "Which part of a multi-site board this record instantiates.",
-                    "enum": ["Baseboard", "ConnectX_SMA", "SXM"]
+                    "enum": [
+                        "Baseboard",
+                        "ConnectX_SMA",
+                        "IO",
+                        "ProcessorModule",
+                        "SXM"
+                    ]
                 },
                 "Instance": {
                     "description": "Index of the board among the boards of its type.",

@@ -1,0 +1,1105 @@
+[
+    {
+        "Associations": {
+            "all_chassis": "chassis/IRoT_BMC_0",
+            "all_managers": "bmc/BMC_0",
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Address": "0x48",
+                "Bus": 14,
+                "Name": "BMC_0_Temp_0",
+                "Thresholds": [
+                    {
+                        "Direction": "greater than",
+                        "Name": "upper non recoverable",
+                        "Severity": 4,
+                        "Value": 95.0
+                    },
+                    {
+                        "Direction": "greater than",
+                        "Name": "soft shutdown",
+                        "Severity": 3,
+                        "Value": 93.0
+                    },
+                    {
+                        "Direction": "greater than",
+                        "Name": "upper critical",
+                        "Severity": 1,
+                        "Value": 93.0
+                    },
+                    {
+                        "Direction": "greater than",
+                        "Name": "upper non critical",
+                        "Severity": 0,
+                        "Value": 90.0
+                    },
+                    {
+                        "Direction": "less than",
+                        "Name": "lower non critical",
+                        "Severity": 0,
+                        "Value": 5
+                    }
+                ],
+                "Type": "TMP1075"
+            }
+        ],
+        "Name": "BMC_0",
+        "Probe": [
+            "FOUND('Nvidia PG556 BMC AST2700')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "BMC",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "NVIDIA",
+            "Model": "PG556",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "BMC_FRU"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "BMC_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Decorator.SKU": {
+            "SKU": ""
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Module"
+        },
+        "xyz.openbmc_project.Inventory.Item.ManagementService": {},
+        "xyz.openbmc_project.Inventory.Item.NetworkInterface": {
+            "MACAddress": "$MAC_BOARD_INFO_AM3"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Board": "Chassis/Chassis_0",
+        "Name": "Baseboard",
+        "Probe": [
+            "FOUND('Nvidia PG556 BMC AST2700')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Assembly"
+    },
+    {
+        "Associations": {
+            "activation": "/xyz/openbmc_project/software/UEFI",
+            "computer_system": "system/System_0"
+        },
+        "Exposes": [],
+        "Name": "Chassis_0",
+        "Probe": [
+            "FOUND('Nvidia PG556 BMC AST2700')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Chassis",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "ChassisPartNumber": "$CHASSIS_PART_NUMBER",
+            "ChassisSerial": "$CHASSIS_SERIAL_NUMBER",
+            "ChassisType": "$CHASSIS_TYPE",
+            "Manufacturer": "NVIDIA",
+            "Model": "PG556",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Backplane"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": ""
+        },
+        "xyz.openbmc_project.Inventory.Item.System": {}
+    },
+    {
+        "Exposes": [],
+        "Name": "System_0",
+        "Probe": [
+            "FOUND('Nvidia PG556 BMC AST2700')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "System",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "ChassisPartNumber": "$CHASSIS_PART_NUMBER",
+            "ChassisSerial": "$CHASSIS_SERIAL_NUMBER",
+            "ChassisType": "$CHASSIS_TYPE",
+            "Manufacturer": "NVIDIA",
+            "Model": "PG556",
+            "PartNumber": "$PRODUCT_PART_NUMBER",
+            "SerialNumber": "$PRODUCT_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "System_0"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "GpioLine": "B0_M0_GLOBAL_WP-O",
+                "Name": "B0_M0_GLOBAL_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
+            }
+        ],
+        "Name": "ProcessorModule 0",
+        "Probe": [
+            "FOUND('Nvidia PG556 BMC AST2700')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "FRU_EEPROM",
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "ProcMod_0"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "GpioLine": "B1_M0_GLOBAL_WP-O",
+                "Name": "B1_M0_GLOBAL_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
+            }
+        ],
+        "Name": "ProcessorModule 1",
+        "Probe": [
+            "FOUND('Nvidia PG556 BMC AST2700')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "FRU_EEPROM",
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "ProcMod_1"
+        }
+    },
+    {
+        "Name": "HGX_Baseboard_0",
+        "Probe": [
+            "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "System",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "VR NVL",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "HGX_Baseboard_0"
+        }
+    },
+    {
+        "Associations": {
+            "parent_chassis": "chassis/HGX_Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Address": "$address",
+                "Bus": "$bus",
+                "Name": "ProcMod_0",
+                "Type": "EEPROM_24C64"
+            },
+            {
+                "FlashProtectedComponents": [
+                    "HGX_FW_GPU_0",
+                    "HGX_FW_GPU_1",
+                    "HGX_SBIOS_FMC_0",
+                    "HGX_SBIOS_FW_0"
+                ],
+                "Name": "HPM_0_WriteProtect",
+                "Sources": [
+                    "BRD0_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
+                "FlashProtectedComponents": [
+                    "HGX_FW_GPU_2",
+                    "HGX_FW_GPU_3",
+                    "HGX_SBIOS_FMC_1",
+                    "HGX_SBIOS_FW_1"
+                ],
+                "Name": "HPM_1_WriteProtect",
+                "Sources": [
+                    "BRD1_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
+                "ActiveLow": false,
+                "LineName": "BRD0_GLOBAL_WP-I",
+                "Name": "BRD0_Global_WriteProtect",
+                "PollInterval": 5000,
+                "Type": "WriteProtectInput"
+            },
+            {
+                "ActiveLow": false,
+                "LineName": "BRD1_GLOBAL_WP-I",
+                "Name": "BRD1_Global_WriteProtect",
+                "PollInterval": 5000,
+                "Type": "WriteProtectInput"
+            }
+        ],
+        "Name": "HGX ProcessorModule 0",
+        "Probe": [
+            "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Board",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "ProcMod_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 0
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Backplane"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "ProcessorModule_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "HGX_Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": true
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Module"
+        },
+        "xyz.openbmc_project.Inventory.Item.ProcessorModule": {}
+    },
+    {
+        "Board": "Board/HGX ProcessorModule 0",
+        "LocationCode": "ProcessorModule_0",
+        "LocationContext": "HGX_Chassis_0",
+        "LocationType": "Backplane",
+        "Name": "ProcMod_0",
+        "PhysicalContext": "GPUSubsystem",
+        "Probe": [
+            "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Assembly"
+    },
+    {
+        "Associations": {
+            "parent_chassis": "board/HGX_ProcessorModule_0"
+        },
+        "Name": "HGX_CPLD_0",
+        "Probe": [
+            "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Component",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "Lattice",
+            "Model": "LCMX02",
+            "PartNumber": "115-4525-000"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "CPLD_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "HGX_Chassis_0/ProcessorModule_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        }
+    },
+    {
+        "Associations": {
+            "parent_chassis": "board/HGX_ProcessorModule_0"
+        },
+        "Name": "HGX_CPLD_1",
+        "Probe": [
+            "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Component",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "Lattice",
+            "Model": "LCMX02",
+            "PartNumber": "115-4525-000"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "CPLD_1"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "HGX_Chassis_0/ProcessorModule_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        }
+    },
+    {
+        "Associations": {
+            "parent_chassis": "board/HGX_ProcessorModule_0"
+        },
+        "Name": "HGX_CPU_0",
+        "Probe": [
+            "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Component",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "NVIDIA",
+            "PartNumber": "$BOARD_PART_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 0
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "G1:0.0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "HGX_Chassis_0/ProcessorModule_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        }
+    },
+    {
+        "Associations": {
+            "parent_chassis": "board/HGX_ProcessorModule_0"
+        },
+        "Name": "HGX_CPU_1",
+        "Probe": [
+            "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Component",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "NVIDIA",
+            "PartNumber": "$BOARD_PART_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 1
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "G1:1.0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "HGX_Chassis_0/ProcessorModule_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        }
+    },
+    {
+        "Associations": {
+            "chassis": "component/HGX_CPU_0"
+        },
+        "Name": "CPU_0",
+        "Probe": [
+            "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Cpu",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "NVIDIA",
+            "PartNumber": "$BOARD_PART_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 0
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "G1:0.0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "HGX_Chassis_0/ProcessorModule_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        }
+    },
+    {
+        "Associations": {
+            "chassis": "component/HGX_CPU_1"
+        },
+        "Name": "CPU_1",
+        "Probe": [
+            "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
+        ],
+        "Type": "Cpu",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "NVIDIA",
+            "PartNumber": "$BOARD_PART_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.AssetTag": {
+            "AssetTag": "$PRODUCT_ASSET_TAG"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 1
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "G1:1.0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "HGX_Chassis_0/ProcessorModule_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "BootGpio": "BRD$Instance_CPU_IST_BOOT_HMC-O",
+                "Cpus": [
+                    "$Instance"
+                ],
+                "Detect": true,
+                "Index": "$Instance",
+                "Name": "BRD$Instance",
+                "PreResetGpio": "BRD$Instance_HMC_IST_PRE_RST_L-O",
+                "ShutdownOkGpio": "BRD$Instance_CPU0_SHDN_OK_L_3V3-I",
+                "SysResetGpio": "BRD$Instance_IST_SYS_RST_L-O",
+                "Type": "ISTDomain"
+            },
+            {
+                "BridgedProcessors": [
+                    "HGX_GPU_$Instance * 2",
+                    "HGX_GPU_$Instance * 2 + 1"
+                ],
+                "EID": "$Instance * 10 + 10",
+                "Generation": "vr",
+                "Instance": "$Instance",
+                "Kind": "gpu_sma",
+                "LocationCode": "GPU_SMA_0",
+                "LocationContext": "HGX_Chassis_0/ProcessorModule_0-$Side",
+                "Name": "HGX_GPU_SMA_$Instance",
+                "ParentChassis": "board/HGX_ProcessorModule_0",
+                "Recovery": {
+                    "RecoveryGpio": "BRD$Instance_GPU_MCU_RECOVERY_L_3V3-O",
+                    "RecoveryType": "MCU",
+                    "ResetGpio": "BRD$Instance_GPU_MCU_RESET_L_3V3-O",
+                    "SoftwareName": "HGX_FW_GPU_SMA_$Instance",
+                    "Target": "GPU"
+                },
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolEndEID": "$Instance * 10 + 12",
+                    "PoolStartEID": "$Instance * 10 + 11",
+                    "Port": "$SmaPort",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": "$Instance * 10 + 11",
+                "Generation": "vr",
+                "Instance": "$Instance * 2",
+                "Kind": "gpu",
+                "LocationCode": "GPU_$Instance * 2",
+                "LocationContext": "HGX_Chassis_0/ProcessorModule_0",
+                "Name": "HGX_GPU_$Instance * 2",
+                "ParentChassis": "board/HGX_ProcessorModule_0",
+                "Recovery": {
+                    "ChassisName": "HGX_IRoT_GPU_$Instance * 2",
+                    "InfoRomName": "HGX_InfoROM_GPU_$Instance * 2",
+                    "OcpRecoveryI2cAddress": 105,
+                    "RecoveryType": "OCP",
+                    "SoftwareName": "HGX_FW_GPU_$Instance * 2"
+                },
+                "Transport": {
+                    "Bridge": "HGX_GPU_SMA_$Instance",
+                    "BridgeEID": "$Instance * 10 + 10",
+                    "BridgePort": "$SmaPort",
+                    "Medium": "bridge",
+                    "PoolIndex": 0
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": "$Instance * 10 + 12",
+                "Generation": "vr",
+                "Instance": "$Instance * 2 + 1",
+                "Kind": "gpu",
+                "LocationCode": "GPU_$Instance * 2 + 1",
+                "LocationContext": "HGX_Chassis_0/ProcessorModule_0",
+                "Name": "HGX_GPU_$Instance * 2 + 1",
+                "ParentChassis": "board/HGX_ProcessorModule_0",
+                "Recovery": {
+                    "ChassisName": "HGX_IRoT_GPU_$Instance * 2 + 1",
+                    "InfoRomName": "HGX_InfoROM_GPU_$Instance * 2 + 1",
+                    "OcpRecoveryI2cAddress": 106,
+                    "RecoveryType": "OCP",
+                    "SoftwareName": "HGX_FW_GPU_$Instance * 2 + 1"
+                },
+                "Transport": {
+                    "Bridge": "HGX_GPU_SMA_$Instance",
+                    "BridgeEID": "$Instance * 10 + 10",
+                    "BridgePort": "$SmaPort",
+                    "Medium": "bridge",
+                    "PoolIndex": 1
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": "$Instance * 10 + 14",
+                "Generation": "vr",
+                "Instance": "$Instance",
+                "Kind": "cpu",
+                "LocationContext": "HGX_Chassis_0/ProcessorModule_0",
+                "Name": "HGX_CPU_$Instance",
+                "ParentChassis": "board/HGX_ProcessorModule_0",
+                "Recovery": {
+                    "ActionRedfishChassis": "HGX_Chassis_0",
+                    "BootDevSel0Gpio": "BRD$Instance_CPU_BOOT_DEV_SEL0-O",
+                    "BootDevSel1Gpio": "BRD$Instance_CPU_BOOT_DEV_SEL1-O",
+                    "BootDevSel2Gpio": "BRD$Instance_CPU_BOOT_DEV_SEL2-O",
+                    "FMCComponentName": "HGX_SBIOS_FMC_$Instance",
+                    "FWSComponentName": "HGX_SBIOS_FW_$Instance",
+                    "ForcedRecoveryGpio": "BRD$Instance_CPU_FORCED_RECOVERY_L-O",
+                    "RecoveryType": "USBRCM",
+                    "RecoveryType0Gpio": "BRD$Instance_CPU_RECOVERY_TYPE0-O",
+                    "RecoveryType1Gpio": "BRD$Instance_CPU_RECOVERY_TYPE1-O",
+                    "SoftwareName": "HGX_FW_CPU_$Instance",
+                    "SystemResetGpio": "BRD$Instance_IST_SYS_RST_L-O"
+                },
+                "Transport": {
+                    "Medium": "usb",
+                    "Port": "$Cpu0Port",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": "$Instance * 10 + 13",
+                "Generation": "vr",
+                "Instance": "$Instance",
+                "Kind": "hmc_hpm_sma",
+                "LeakDetectorChassis": "HGX_ProcessorModule_0",
+                "LocationCode": "HPM_SMA_0",
+                "LocationContext": "HGX_Chassis_0/ProcessorModule_0",
+                "Name": "HGX_ProcessorModule_SMA_$Instance",
+                "ParentChassis": "board/HGX_ProcessorModule_0",
+                "Recovery": {
+                    "RecoveryGpio": "BRD$Instance_MCU_RECOVERY_L-O",
+                    "RecoveryType": "MCU",
+                    "ResetGpio": "BRD$Instance_MCU_RESET_L-O",
+                    "SoftwareName": "HGX_FW_ProcessorModule_SMA_$Instance",
+                    "Target": "HPM"
+                },
+                "Transport": {
+                    "Address": 82,
+                    "Bus": "$SmaI2cBus",
+                    "Medium": "i2c"
+                },
+                "Type": "NvDevice",
+                "ZoneChassis": "$ZoneChassis"
+            },
+            {
+                "MCUGPUPackageUUID": "8F3A1C76B24E9D50C7AD93E1F42BC689",
+                "MCUHPMPackageUUID": "3E9B47D2A5F18C0E6BD9314FA72C58DE",
+                "Name": "RecoveryPackages",
+                "Type": "RecoveryPackages"
+            }
+        ],
+        "Name": "HGX_ProcessorModule_Devices_$Instance",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^ProcessorModule$'})",
+        "Type": "NvDevice"
+    },
+    {
+        "Associations": {
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Name": "BPNPort0",
+                "Type": "Backplane0Port"
+            },
+            {
+                "Name": "IO_Board_0_WriteProtect",
+                "Sources": [
+                    "IO_Board_0_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
+                "ActiveLow": true,
+                "LineName": "IOB0_GLOBAL_WP-I",
+                "Name": "IO_Board_0_Global_WriteProtect",
+                "PollInterval": 1000,
+                "Type": "WriteProtectInput"
+            }
+        ],
+        "Name": "IO_Board_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^IO$', 'Instance': 0})",
+        "Type": "Board",
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 1
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "Bay-B-Left-Bottom"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal": {
+            "LocationOrdinalValue": 0,
+            "Orientation": "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal.Orientations.BottomToTop"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationReference": {
+            "LocationReference": "xyz.openbmc_project.Inventory.Decorator.LocationReference.ReferenceAreas.Left"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Associations": {
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Name": "BPNPort1",
+                "Type": "Backplane1Port"
+            },
+            {
+                "Name": "IO_Board_1_WriteProtect",
+                "Sources": [
+                    "IO_Board_1_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
+                "ActiveLow": true,
+                "LineName": "IOB1_GLOBAL_WP-I",
+                "Name": "IO_Board_1_Global_WriteProtect",
+                "PollInterval": 1000,
+                "Type": "WriteProtectInput"
+            }
+        ],
+        "Name": "IO_Board_1",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^IO$', 'Instance': 1})",
+        "Type": "Board",
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 1
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "Bay-B-Left-Top"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal": {
+            "LocationOrdinalValue": 1,
+            "Orientation": "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal.Orientations.BottomToTop"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationReference": {
+            "LocationReference": "xyz.openbmc_project.Inventory.Decorator.LocationReference.ReferenceAreas.Left"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Associations": {
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Name": "BPNPort2",
+                "Type": "Backplane2Port"
+            },
+            {
+                "Name": "IO_Board_2_WriteProtect",
+                "Sources": [
+                    "IO_Board_2_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
+                "ActiveLow": true,
+                "LineName": "IOB2_GLOBAL_WP-I",
+                "Name": "IO_Board_2_Global_WriteProtect",
+                "PollInterval": 1000,
+                "Type": "WriteProtectInput"
+            }
+        ],
+        "Name": "IO_Board_2",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^IO$', 'Instance': 2})",
+        "Type": "Board",
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 1
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "Bay-B-Right-Bottom"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal": {
+            "LocationOrdinalValue": 0,
+            "Orientation": "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal.Orientations.BottomToTop"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationReference": {
+            "LocationReference": "xyz.openbmc_project.Inventory.Decorator.LocationReference.ReferenceAreas.Right"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Associations": {
+            "parent_chassis": "chassis/Chassis_0"
+        },
+        "Exposes": [
+            {
+                "Name": "BPNPort3",
+                "Type": "Backplane3Port"
+            },
+            {
+                "Name": "IO_Board_3_WriteProtect",
+                "Sources": [
+                    "IO_Board_3_Global_WriteProtect"
+                ],
+                "Type": "HardwareWriteProtectedControl"
+            },
+            {
+                "ActiveLow": true,
+                "LineName": "IOB3_GLOBAL_WP-I",
+                "Name": "IO_Board_3_Global_WriteProtect",
+                "PollInterval": 1000,
+                "Type": "WriteProtectInput"
+            }
+        ],
+        "Name": "IO_Board_3",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^IO$', 'Instance': 3})",
+        "Type": "Board",
+        "xyz.openbmc_project.Inventory.Decorator.Instance": {
+            "InstanceNumber": 1
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationCode": {
+            "LocationCode": "Bay-B-Right-Top"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
+            "LocationContext": "Chassis_0"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal": {
+            "LocationOrdinalValue": 1,
+            "Orientation": "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal.Orientations.BottomToTop"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.LocationReference": {
+            "LocationReference": "xyz.openbmc_project.Inventory.Decorator.LocationReference.ReferenceAreas.Right"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "EID": "$Instance * 10 + 60",
+                "Generation": "vr",
+                "IgnoreEIDs": "$IgnoreEIDs",
+                "Instance": "$Instance",
+                "Kind": "cx_sma",
+                "LeakDetectorChassis": "IO_Board_$Instance",
+                "LocationContext": "Chassis_0/Bay-B-$Bay",
+                "Name": "IO_Board_SMA_$Instance",
+                "ParentChassis": "board/IO_Board_$Instance",
+                "Recovery": {
+                    "RecoveryGpio": "IOB$Instance_MCU_RECOVERY_L-O",
+                    "RecoveryType": "MCU",
+                    "ResetGpio": "IOB$Instance_MCU_RST_L-O",
+                    "Target": "CX9"
+                },
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolEndEID": "$Instance * 10 + 65",
+                    "PoolStartEID": "$Instance * 10 + 61",
+                    "Port": "$SmaPort",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": "$Instance * 10 + 61",
+                "Generation": "vr",
+                "Instance": "$Instance * 2",
+                "Kind": "cx9_io",
+                "LocationContext": "Chassis_0/Bay-B-$Bay",
+                "Name": "CX_$Instance * 2",
+                "NetworkAdapterName": "NIC_0",
+                "ParentChassis": "board/IO_Board_$Instance",
+                "PortLocationReference": "xyz.openbmc_project.Inventory.Decorator.LocationReference.ReferenceAreas.$Side",
+                "PortMaxSpeedMBps": 100000,
+                "PortName0": "$CxPortA_1",
+                "PortName1": "$CxPortB_2",
+                "Recovery": {
+                    "FlashNotPresentGpio": "IOB$Instance_CX0_FNP_L-O",
+                    "I2CAddress": 72,
+                    "I2CBus": "$Instance + 78",
+                    "RecoveryType": "ConnectX",
+                    "ResetGpio": "IOB$Instance_CX0_RST_L-O"
+                },
+                "SwitchName": "CX_Switch_$Instance * 2",
+                "Transport": {
+                    "Bridge": "IO_Board_SMA_$Instance",
+                    "BridgeEID": "$Instance * 10 + 60",
+                    "Medium": "bridge",
+                    "PoolIndex": "$Platform.CxPoolBase"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": "$Instance * 10 + 63",
+                "Generation": "vr",
+                "Instance": "$Instance * 2 + 1",
+                "Kind": "cx9_io",
+                "LocationContext": "Chassis_0/Bay-B-$Bay",
+                "Name": "CX_$Instance * 2 + 1",
+                "NetworkAdapterName": "NIC_0",
+                "ParentChassis": "board/IO_Board_$Instance",
+                "PortLocationReference": "xyz.openbmc_project.Inventory.Decorator.LocationReference.ReferenceAreas.$Side",
+                "PortMaxSpeedMBps": 100000,
+                "PortName0": "$CxPortA_2",
+                "PortName1": "$CxPortB_1",
+                "Recovery": {
+                    "FlashNotPresentGpio": "IOB$Instance_CX1_FNP_L-O",
+                    "I2CAddress": 74,
+                    "I2CBus": "$Instance + 78",
+                    "RecoveryType": "ConnectX",
+                    "ResetGpio": "IOB$Instance_CX1_RST_L-O"
+                },
+                "SwitchName": "CX_Switch_$Instance * 2 + 1",
+                "Transport": {
+                    "Bridge": "IO_Board_SMA_$Instance",
+                    "BridgeEID": "$Instance * 10 + 60",
+                    "Medium": "bridge",
+                    "PoolIndex": "$Platform.CxPoolBase + 2"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": "$Instance * 10 + 65",
+                "Generation": "vr",
+                "Instance": "$Instance",
+                "Kind": "nvme_e1s",
+                "LocationCode": "NVMe E1.S Slot $Instance + 1",
+                "LocationContext": "Chassis_0/Bay-B-$Bay",
+                "Name": "NVMe_E1S_IO$Instance",
+                "SsdIndex": "$SsdIndex",
+                "Transport": {
+                    "Bridge": "IO_Board_SMA_$Instance",
+                    "BridgeEID": "$Instance * 10 + 60",
+                    "Medium": "bridge",
+                    "PoolIndex": 4
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "ConnectXPackageUUID": "C248ACFF10EA43C28793989C5C0FE840",
+                "MCUCX9PackageUUID": "8F6B4D3E2C2B4B39BC929C6C4DF7B8E1",
+                "Name": "RecoveryPackages",
+                "Type": "RecoveryPackages"
+            }
+        ],
+        "Name": "IO_Board_Devices_$Instance",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^IO$'})",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
+                "EID": 9,
+                "Generation": "vr",
+                "Instance": 0,
+                "Kind": "irot",
+                "Name": "IRoT_BMC_0",
+                "ParentChassis": "bmc/BMC_0",
+                "Transport": {
+                    "Interface": "mctpirot0",
+                    "Medium": "xrot"
+                },
+                "Type": "NvDevice"
+            }
+        ],
+        "Name": "BMC_IRoT",
+        "Probe": "FOUND('Nvidia PG556 BMC AST2700')",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
+                "DeviceAddress": "MCTP:30",
+                "DeviceType": "BMC",
+                "Name": "BMC_0",
+                "Type": "PlatformDevice"
+            },
+            {
+                "AuthType": "None",
+                "Hostname": "172.31.13.251",
+                "Name": "sat0",
+                "Port": "80",
+                "Type": "SatelliteController"
+            }
+        ],
+        "Name": "BMC_Device",
+        "Probe": "FOUND('Nvidia PG556 BMC AST2700')",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
+                "Interface": "mctpvrot0",
+                "Name": "MCTPVROT_0",
+                "StaticEndpointID": "100",
+                "Type": "MCTPXROTTarget"
+            }
+        ],
+        "Name": "BMC_VROT",
+        "Probe": "FOUND('Nvidia PG556 BMC AST2700')",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
+                "GlacierPackageUUID": "F70650A20D174C8F8A9E7CFA5CE5BD94",
+                "Name": "RecoveryPackages",
+                "Type": "RecoveryPackages"
+            }
+        ],
+        "Name": "BMC_RecoveryPackages",
+        "Probe": "FOUND('Nvidia PG556 BMC AST2700')",
+        "Type": "NvDevice"
+    }
+]

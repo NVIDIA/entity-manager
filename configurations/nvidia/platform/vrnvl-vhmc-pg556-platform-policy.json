@@ -1,0 +1,79 @@
+[
+    {
+        "Name": "Nvidia PG556 vHMC Policy",
+        "PlatformExposes": [
+            {
+                "Kind": "gpu",
+                "Name": "NSM_Policy_GPU",
+                "Policy": [
+                    {
+                        "ChassisPCIeDeviceLTSSMState": {
+                            "Enabled": false
+                        },
+                        "Devices": []
+                    }
+                ],
+                "Type": "NSM_Policy"
+            },
+            {
+                "Kind": "gpu_sma",
+                "Name": "NSM_Policy_GPU_SMA",
+                "Policy": [
+                    {
+                        "Devices": [],
+                        "HSCC_0_InputVoltage_0": {
+                            "Enabled": false
+                        },
+                        "HSCC_0_OutputVoltage_0": {
+                            "Enabled": false
+                        },
+                        "HSCC_0_Power_0": {
+                            "Enabled": false
+                        },
+                        "HSCC_0_Temp_0": {
+                            "Enabled": false
+                        },
+                        "HSC_0_InputVoltage_0": {
+                            "Enabled": false
+                        },
+                        "HSC_0_OutputVoltage_0": {
+                            "Enabled": false
+                        },
+                        "HSC_0_Power_0": {
+                            "Enabled": false
+                        },
+                        "HSC_0_Temp_0": {
+                            "Enabled": false
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
+            },
+            {
+                "Kind": "hmc_hpm_sma",
+                "Name": "NSM_Policy_HPM_SMA",
+                "Policy": [
+                    {
+                        "BusBarTemp_0": {
+                            "Enabled": false
+                        },
+                        "Devices": [
+                            "HGX_ProcessorModule_SMA_0"
+                        ]
+                    },
+                    {
+                        "Devices": [
+                            "HGX_ProcessorModule_SMA_1"
+                        ],
+                        "TotalGpuPower": {
+                            "Enabled": false
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
+            }
+        ],
+        "Probe": "FOUND('Nvidia PG556 vHMC on PG556 BMC')",
+        "Type": "PlatformPolicy"
+    }
+]

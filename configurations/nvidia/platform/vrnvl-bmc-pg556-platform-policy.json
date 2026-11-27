@@ -1,0 +1,66 @@
+[
+    {
+        "Name": "Nvidia PG556 BMC AST2700 Policy",
+        "PlatformExposes": [
+            {
+                "Kind": "cx_sma",
+                "Name": "NSM_Policy_CX_SMA",
+                "Policy": [
+                    {
+                        "Devices": [],
+                        "LeakDetection": {
+                            "Enabled": false
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
+            },
+            {
+                "Kind": "cx9_io",
+                "Name": "NSM_Policy_CX9_IO",
+                "Policy": [
+                    {
+                        "Devices": [],
+                        "OpticalModuleReset": {
+                            "Enabled": false
+                        },
+                        "TemplateValues": {
+                            "NetworkAdapterName": "NIC_0",
+                            "PortCount": 2
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
+            },
+            {
+                "Kind": "bmc_hpm_sma",
+                "Name": "NSM_Policy_HPM_SMA",
+                "Policy": [
+                    {
+                        "Devices": [],
+                        "LeakDetection": {
+                            "Enabled": false
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
+            }
+        ],
+        "Probe": "FOUND('Nvidia PG556 BMC AST2700')",
+        "Type": "PlatformPolicy"
+    },
+    {
+        "Name": "Nvidia PG556 CX9 MST Recovery Policy",
+        "PlatformExposes": [
+            {
+                "DeviceType": "ConnectX",
+                "HealthyEvent": false,
+                "Name": "ConnectX_MST_Recovery_Policy",
+                "SMAPresenceCheck": false,
+                "Type": "MSTRecoveryPolicy"
+            }
+        ],
+        "Probe": "FOUND('Nvidia PG556 BMC AST2700')",
+        "Type": "PlatformPolicy"
+    }
+]
