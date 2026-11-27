@@ -404,6 +404,7 @@ configs = [
     'nvidia/platform/vrnvl-vhmc-platform-topology.json',
     'nvidia/platform/vrunvl-bmc-platform-topology.json',
     'nvidia/platform/vrunvl-hmc-platform-topology.json',
+    'nvidia/recovery_erot.json',
     'nvidia/rtx6000_pro.json',
     'nvidia/vera-cpu.json',
     'nvidia/vr-bmc-bluefield.json',

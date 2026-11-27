@@ -131,7 +131,7 @@
             },
             {
                 "EID": 59,
-                "Kind": "bf4_erot",
+                "Kind": "recovery_erot",
                 "Name": "BF4_ERoT_BMC_0",
                 "Recovery": {
                     "ApName": "FW_BF4_BMC_0",

@@ -96,7 +96,6 @@
         "NvDeviceKind": {
             "description": "Device kind; entity files select the devices of a kind by it, and pldmd, nsmd and nvidia-code-mgmt map it to their device tables.",
             "enum": [
-                "bf4_erot",
                 "bluefield",
                 "bluefield_lily",
                 "bluefield_sma",
@@ -116,7 +115,6 @@
                 "hmc_bridge_gpu",
                 "hmc_bridge_gpu_sma",
                 "hmc_bridge_hpm_sma",
-                "hmc_erot",
                 "hmc_hpm_sma",
                 "irot",
                 "nvlink_mgmt_nic",
@@ -125,6 +123,7 @@
                 "nvme_smm",
                 "nvswitch",
                 "nvswitch_sma",
+                "recovery_erot",
                 "storage_backplane_sma"
             ]
         },

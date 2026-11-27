@@ -1,0 +1,8 @@
+[
+    {
+        "Exposes": [],
+        "Name": "$Name",
+        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^recovery_erot$'})",
+        "Type": "NvDevice"
+    }
+]
