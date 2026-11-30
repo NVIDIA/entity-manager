@@ -19,9 +19,14 @@
                     "type": "string"
                 },
                 "PhysicalInterface": {
+                    "description": "How the device is attached, for the physical-interface check of phosphor-health-monitor. USB: usb[<bus>]:<vendor id>:<product id>:<port path>; without a bus number the bus is that of the root hubs under RootHubPath.",
                     "type": "string"
                 },
                 "RecoveryLayers": {
+                    "type": "string"
+                },
+                "RootHubPath": {
+                    "description": "sysfs path of the USB controller the device is on (the device's Transport.RootHubPath).",
                     "type": "string"
                 },
                 "ResetGPIO": {

@@ -54,7 +54,8 @@
                 "DeviceAddress": "MCTP:$EID",
                 "DeviceType": "MCTPBridge",
                 "Name": "$Name",
-                "PhysicalInterface": "usb1:0x0955:0xcf11:$Port",
+                "PhysicalInterface": "usb:0x0955:0xcf11:$Port",
+                "RootHubPath": "$RootHubPath",
                 "Type": "PlatformDevice"
             }
         ],

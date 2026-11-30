@@ -50,7 +50,8 @@
                 "DeviceAddress": "MCTP:$EID",
                 "DeviceType": "CPU",
                 "Name": "$Name",
-                "PhysicalInterface": "usb1:0x0955:0x7410:$Port",
+                "PhysicalInterface": "usb:0x0955:0x7410:$Port",
+                "RootHubPath": "$RootHubPath",
                 "Type": "PlatformDevice",
                 "poweredInStandby": false
             }
