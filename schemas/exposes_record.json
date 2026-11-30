@@ -224,6 +224,21 @@
                     "$ref": "nvidia_m2nvme0_port.json#/$defs/M2NVME0Port"
                 },
                 {
+                    "$ref": "nvidia_nvlink_fabric.json#/$defs/NVLinkFabric"
+                },
+                {
+                    "$ref": "nvidia_nvlink_fabric.json#/$defs/NVLinkLinks"
+                },
+                {
+                    "$ref": "nvidia_nvlink_fabric.json#/$defs/NVLinkPorts"
+                },
+                {
+                    "$ref": "nvidia_pcie_topology.json#/$defs/PCIeExternalFabric"
+                },
+                {
+                    "$ref": "nvidia_pcie_topology.json#/$defs/PCIeLinks"
+                },
+                {
                     "$ref": "nvidia_nvlink_topology.json#/$defs/NVLinkTopology"
                 },
                 {

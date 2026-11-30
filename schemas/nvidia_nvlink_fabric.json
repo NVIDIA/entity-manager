@@ -1,0 +1,118 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "NVIDIA NVLink fabric topology schema",
+    "description": "Exposes of an NVLink fabric topology file. Devices are named by their EM NvDevice Name; ports by their physical port number. See configurations/nvidia/device-topology-and-associations.md.",
+    "$defs": {
+        "DeviceName": {
+            "description": "EM NvDevice Name of the device, as written in the board or topology file.",
+            "type": "string",
+            "minLength": 1
+        },
+        "PhysicalPorts": {
+            "description": "Physical port numbers of the device.",
+            "type": "array",
+            "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 254
+            },
+            "uniqueItems": true
+        },
+        "NVLinkFabric": {
+            "description": "An NVLink fabric and its member switches.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "FabricManager": {
+                    "description": "Name of the fabric manager object (managers/<FabricManager>); nsmd links the fabric to it.",
+                    "type": "string",
+                    "minLength": 1
+                },
+                "Name": {
+                    "description": "Fabric name; the fabric object is fabrics/<Name>.",
+                    "type": "string"
+                },
+                "Switches": {
+                    "description": "NVSwitches of the fabric; their switch objects go under fabrics/<Name>/Switches/.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/$defs/DeviceName"
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                },
+                "Type": {
+                    "const": "NVLinkFabric"
+                },
+                "Zone": {
+                    "description": "Name of the fabric's default zone (fabrics/<Name>/zones/<Zone>); every endpoint of the fabric belongs to it.",
+                    "type": "string",
+                    "minLength": 1
+                }
+            },
+            "required": ["Name", "Switches", "Type"]
+        },
+        "NVLinkPorts": {
+            "description": "Physical ports of a device that are not NVLink ports to an endpoint. A port not listed has the device kind's default role (NVLink).",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Device": {
+                    "$ref": "#/$defs/DeviceName"
+                },
+                "InterswitchPort": {
+                    "$ref": "#/$defs/PhysicalPorts"
+                },
+                "NVLinkManagement": {
+                    "$ref": "#/$defs/PhysicalPorts"
+                },
+                "Name": {
+                    "type": "string"
+                },
+                "Type": {
+                    "const": "NVLinkPorts"
+                }
+            },
+            "required": ["Device", "Name", "Type"]
+        },
+        "NVLinkLinks": {
+            "description": "The NVLink links a device owns, grouped by peer device. Each link is written once, on one of its two ends.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Device": {
+                    "$ref": "#/$defs/DeviceName"
+                },
+                "Links": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "PeerDevice": {
+                                "$ref": "#/$defs/DeviceName"
+                            },
+                            "Port": {
+                                "description": "Physical ports of Device; element i links to PeerPort[i].",
+                                "$ref": "#/$defs/PhysicalPorts"
+                            },
+                            "PeerPort": {
+                                "description": "Physical ports of PeerDevice, in the order of Port.",
+                                "$ref": "#/$defs/PhysicalPorts"
+                            }
+                        },
+                        "required": ["PeerDevice", "Port", "PeerPort"]
+                    }
+                },
+                "Name": {
+                    "type": "string"
+                },
+                "Type": {
+                    "const": "NVLinkLinks"
+                }
+            },
+            "required": ["Device", "Links", "Name", "Type"]
+        }
+    }
+}

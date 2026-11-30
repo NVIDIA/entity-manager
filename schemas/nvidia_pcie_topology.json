@@ -1,0 +1,92 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "NVIDIA PCIe link topology schema",
+    "description": "Exposes of a PCIe link topology file: PCIe links between devices on different boards. Devices are named by their EM NvDevice Name, ports by their port object name. See configurations/nvidia/device-topology-and-associations.md.",
+    "$defs": {
+        "DeviceName": {
+            "description": "EM NvDevice Name of the device, as written in the board or topology file.",
+            "type": "string",
+            "minLength": 1
+        },
+        "PortName": {
+            "description": "Port object name of the device (PCIe_0, DOWN_0, ...).",
+            "type": "string",
+            "minLength": 1
+        },
+        "PCIeLinks": {
+            "description": "The PCIe links a device owns. Each link is written once, on one of its two ends.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Device": {
+                    "$ref": "#/$defs/DeviceName"
+                },
+                "Links": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "Port": {
+                                "$ref": "#/$defs/PortName"
+                            },
+                            "PeerDevice": {
+                                "$ref": "#/$defs/DeviceName"
+                            },
+                            "PeerPort": {
+                                "$ref": "#/$defs/PortName"
+                            }
+                        },
+                        "required": ["Port", "PeerDevice", "PeerPort"]
+                    }
+                },
+                "Name": {
+                    "type": "string"
+                },
+                "Type": {
+                    "const": "PCIeLinks"
+                }
+            },
+            "required": ["Device", "Links", "Name", "Type"]
+        },
+        "PCIeExternalFabric": {
+            "description": "A PCIe fabric formed by the external switch function of one device, and the devices reached through its downstream ports.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Endpoints": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "Port": {
+                                "description": "Downstream port of the switch.",
+                                "$ref": "#/$defs/PortName"
+                            },
+                            "PeerDevice": {
+                                "description": "Device reached through Port; it becomes an endpoint of the fabric.",
+                                "$ref": "#/$defs/DeviceName"
+                            }
+                        },
+                        "required": ["Port", "PeerDevice"]
+                    }
+                },
+                "Name": {
+                    "description": "Fabric name; the fabric object is fabrics/<Name>.",
+                    "type": "string"
+                },
+                "Switch": {
+                    "description": "Device whose external switch function forms the fabric.",
+                    "$ref": "#/$defs/DeviceName"
+                },
+                "Type": {
+                    "const": "PCIeExternalFabric"
+                }
+            },
+            "required": ["Endpoints", "Name", "Switch", "Type"]
+        }
+    }
+}

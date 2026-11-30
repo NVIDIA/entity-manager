@@ -1,0 +1,143 @@
+[
+    {
+        "Exposes": [
+            {
+                "Endpoints": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_0",
+                        "Port": "DOWN_1"
+                    },
+                    {
+                        "PeerDevice": "HGX_ConnectX_2",
+                        "Port": "DOWN_2"
+                    },
+                    {
+                        "PeerDevice": "HGX_ConnectX_3",
+                        "Port": "DOWN_3"
+                    }
+                ],
+                "Name": "HGX_PCIeTopology_8",
+                "Switch": "HGX_ConnectX_1",
+                "Type": "PCIeExternalFabric"
+            },
+            {
+                "Endpoints": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_5",
+                        "Port": "DOWN_1"
+                    },
+                    {
+                        "PeerDevice": "HGX_ConnectX_4",
+                        "Port": "DOWN_2"
+                    },
+                    {
+                        "PeerDevice": "HGX_ConnectX_6",
+                        "Port": "DOWN_3"
+                    }
+                ],
+                "Name": "HGX_PCIeTopology_9",
+                "Switch": "HGX_ConnectX_7",
+                "Type": "PCIeExternalFabric"
+            },
+            {
+                "Device": "HGX_GPU_0",
+                "Links": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_0",
+                        "PeerPort": "DOWN_0",
+                        "Port": "PCIe_0"
+                    }
+                ],
+                "Name": "HGX_GPU_0_PCIeLinks",
+                "Type": "PCIeLinks"
+            },
+            {
+                "Device": "HGX_GPU_1",
+                "Links": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_1",
+                        "PeerPort": "DOWN_0",
+                        "Port": "PCIe_0"
+                    }
+                ],
+                "Name": "HGX_GPU_1_PCIeLinks",
+                "Type": "PCIeLinks"
+            },
+            {
+                "Device": "HGX_GPU_2",
+                "Links": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_3",
+                        "PeerPort": "DOWN_0",
+                        "Port": "PCIe_0"
+                    }
+                ],
+                "Name": "HGX_GPU_2_PCIeLinks",
+                "Type": "PCIeLinks"
+            },
+            {
+                "Device": "HGX_GPU_3",
+                "Links": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_2",
+                        "PeerPort": "DOWN_0",
+                        "Port": "PCIe_0"
+                    }
+                ],
+                "Name": "HGX_GPU_3_PCIeLinks",
+                "Type": "PCIeLinks"
+            },
+            {
+                "Device": "HGX_GPU_4",
+                "Links": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_4",
+                        "PeerPort": "DOWN_0",
+                        "Port": "PCIe_0"
+                    }
+                ],
+                "Name": "HGX_GPU_4_PCIeLinks",
+                "Type": "PCIeLinks"
+            },
+            {
+                "Device": "HGX_GPU_5",
+                "Links": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_5",
+                        "PeerPort": "DOWN_0",
+                        "Port": "PCIe_0"
+                    }
+                ],
+                "Name": "HGX_GPU_5_PCIeLinks",
+                "Type": "PCIeLinks"
+            },
+            {
+                "Device": "HGX_GPU_6",
+                "Links": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_6",
+                        "PeerPort": "DOWN_0",
+                        "Port": "PCIe_0"
+                    }
+                ],
+                "Name": "HGX_GPU_6_PCIeLinks",
+                "Type": "PCIeLinks"
+            },
+            {
+                "Device": "HGX_GPU_7",
+                "Links": [
+                    {
+                        "PeerDevice": "HGX_ConnectX_7",
+                        "PeerPort": "DOWN_0",
+                        "Port": "PCIe_0"
+                    }
+                ],
+                "Name": "HGX_GPU_7_PCIeLinks",
+                "Type": "PCIeLinks"
+            }
+        ],
+        "Name": "HGX_PCIeLinks_0",
+        "Probe": "FOUND('Nvidia HGX-R HMC')",
+        "Type": "fabrics"
+    }
+]

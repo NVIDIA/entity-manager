@@ -410,6 +410,8 @@ configs = [
     'nvidia/platform/vrnvl-bmc-pg556-platform-policy.json',
     'nvidia/platform/vrnvl-bmc-pg556-platform-topology.json',
     'nvidia/platform/vrnvl-bmc-vhmc-platform-topology.json',
+    'nvidia/platform/vrnvl-hgxr-hmc-nvlink-fabric-topology.json',
+    'nvidia/platform/vrnvl-hgxr-hmc-pcie-topology.json',
     'nvidia/platform/vrnvl-hgxr-hmc-platform-policy.json',
     'nvidia/platform/vrnvl-hgxr-hmc-platform-topology.json',
     'nvidia/platform/vrnvl-hmc-ast2600-platform-topology.json',
