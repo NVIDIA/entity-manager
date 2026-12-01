@@ -25,6 +25,6 @@
             }
         ],
         "Probe": "FOUND('Nvidia VRU AST2700 Switch BMC')",
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     }
 ]

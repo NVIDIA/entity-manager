@@ -11,6 +11,7 @@
 #include <flat_map>
 #include <map>
 #include <optional>
+#include <utility>
 #include <vector>
 
 namespace dbus_interface
@@ -49,6 +50,15 @@ class EMDBusInterface
     std::vector<std::weak_ptr<sdbusplus::asio::dbus_interface>>&
         getDeviceInterfaces(const nlohmann::json& device);
 
+    // Nvidia Added Code Start
+    // Returns the names of the interfaces created since the last call and
+    // forgets them. Used for the topology readiness check.
+    std::vector<std::string> takeCreatedInterfaces()
+    {
+        return std::exchange(createdInterfaces, {});
+    }
+    // Nvidia Added Code End
+
     void createAddObjectMethod(const std::string& jsonPointerPath,
                                const sdbusplus::object_path& path,
                                nlohmann::json& systemConfiguration,
@@ -68,6 +78,10 @@ class EMDBusInterface
         nlohmann::json& systemConfiguration);
 
   private:
+    // Nvidia Added Code Start
+    std::vector<std::string> createdInterfaces;
+    // Nvidia Added Code End
+
     void addObject(
         const std::flat_map<std::string, JsonVariantType, std::less<>>& data,
         nlohmann::json& systemConfiguration, const std::string& jsonPointerPath,

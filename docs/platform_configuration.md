@@ -19,6 +19,20 @@ more entities.
    `TopChassis`, read by pldmd as
    `xyz.openbmc_project.Configuration.TopChassis`)
 
+5. `"Type": "Platform"` is reserved for the platform topology record, the one
+   record that identifies the platform (probe `TRUE` or one FRU). Platform
+   policy records use `"Type": "PlatformPolicy"` (schema
+   `EMPlatformPolicyConfig`), also with `PlatformExposes`; they probe
+   `FOUND(<platform topology>)` and define no `$Platform` variables. Other
+   topology records of the platform (for example a fabric) use their own type
+   and probe `FOUND(<platform topology>)` too.
+6. When every record that follows from a platform topology record is published,
+   entity-manager adds the presence-only interface
+   `xyz.openbmc_project.Configuration.TopologyReadiness` to the platform
+   topology object, after every other object of that publish. A daemon that
+   receives it has received every record of the platform (see
+   `src/entity_manager/topology_readiness.hpp`).
+
 They allow exposing configuration that can't be described against a single
 entity. One example is configuration for MCTP over USB networks, which can
 involve multiple USB hubs across entities.

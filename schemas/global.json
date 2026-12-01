@@ -340,6 +340,34 @@
                 }
             }
         },
+        "EMPlatformPolicyConfig": {
+            "title": "Entity Manager Platform Policy Configuration",
+            "description": "A platform policy record: per-platform behaviour (enable, disable, tune) as platform exposes. It probes FOUND on the platform topology record and defines no $Platform variables; Type Platform is reserved for the platform topology.",
+            "additionalProperties": false,
+            "type": "object",
+            "properties": {
+                "PlatformExposes": {
+                    "description": "The policy items. Must be an array where elements are of type PlatformExposesElement.",
+                    "type": "array",
+                    "items": {
+                        "$ref": "platform/platform_exposes_record.json#/$defs/PlatformExposesElement"
+                    }
+                },
+                "Name": {
+                    "description": "The name of the policy record.",
+                    "type": "string"
+                },
+                "Probe": {
+                    "$ref": "#/$defs/Probe"
+                },
+                "Type": {
+                    "title": "Configuration Type",
+                    "description": "The type property identifies this as a platform policy configuration.",
+                    "enum": ["PlatformPolicy"]
+                }
+            },
+            "required": ["Name", "PlatformExposes", "Probe", "Type"]
+        },
         "EMPlatformConfig": {
             "title": "Entity Manager Platform Configuration",
             "description": "The schema for an entity manager platform configuration. A platform configuration describes a match condition and platform exposes (e.g. MCTP USB topology) that can span multiple entities.",
@@ -398,7 +426,7 @@
                 },
                 "Type": {
                     "title": "Configuration Type",
-                    "description": "The type property identifies this as a platform configuration.",
+                    "description": "The type property identifies this as a platform topology configuration (reserved for the platform topology record; policy records use PlatformPolicy).",
                     "enum": ["Platform"]
                 }
             },
@@ -417,6 +445,9 @@
                     },
                     {
                         "$ref": "#/$defs/EMPlatformConfig"
+                    },
+                    {
+                        "$ref": "#/$defs/EMPlatformPolicyConfig"
                     }
                 ]
             }
@@ -426,6 +457,9 @@
         },
         {
             "$ref": "#/$defs/EMPlatformConfig"
+        },
+        {
+            "$ref": "#/$defs/EMPlatformPolicyConfig"
         }
     ]
 }

@@ -67,7 +67,7 @@
             "OR",
             "FOUND('Nvidia VRU-NVL72 BMC')"
         ],
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     },
     {
         "Name": "Nvidia VR-NVL72 CX9 MST Recovery Policy",
@@ -81,7 +81,7 @@
             }
         ],
         "Probe": "xyz.openbmc_project.FruDevice({'BUS': 90, 'ADDRESS': 81, 'PRODUCT_PRODUCT_NAME': 'NVL(72|144) 1CPU: ?2GPU .*'})",
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     },
     {
         "Name": "Nvidia VR-NVL144 HMC Policy",
@@ -132,6 +132,6 @@
             "OR",
             "FOUND('Nvidia VRU-NVL72 HMC')"
         ],
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     }
 ]

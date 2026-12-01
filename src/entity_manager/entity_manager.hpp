@@ -7,6 +7,7 @@
 #include "dbus_interface.hpp"
 #include "power_status_monitor.hpp"
 #include "topology.hpp"
+#include "topology_readiness.hpp"
 
 #include <nlohmann/json.hpp>
 #include <sdbusplus/asio/connection.hpp>
@@ -116,6 +117,15 @@ class EntityManager
     std::map<sdbusplus::object_path, TopologyAssociations> topologyAssociations;
 
     bool propertiesChangedInProgress = false;
+
+    // Nvidia Added Code Start
+    // Platform records waiting for their TopologyReadiness interface.
+    topology_readiness::Tracker topologyReadiness;
+
+    // Adds TopologyReadiness to the platforms whose records are all
+    // published. Called at the end of every publish.
+    void publishTopologyReadiness(bool scanQueued);
+    // Nvidia Added Code End
     boost::asio::steady_timer propertiesChangedTimer;
     size_t propertiesChangedInstance = 0;
 

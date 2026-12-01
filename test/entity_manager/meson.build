@@ -65,3 +65,14 @@ test(
         include_directories: test_include_dir,
     ),
 )
+
+test(
+    'test_topology_readiness',
+    executable(
+        'test_topology_readiness',
+        'test_topology_readiness.cpp',
+        '../../src/entity_manager/topology_readiness.cpp',
+        dependencies: [gtest],
+        include_directories: test_include_dir,
+    ),
+)

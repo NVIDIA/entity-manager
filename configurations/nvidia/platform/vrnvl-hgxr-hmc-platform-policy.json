@@ -94,6 +94,6 @@
             }
         ],
         "Probe": "FOUND('Nvidia HGX-R HMC')",
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     }
 ]

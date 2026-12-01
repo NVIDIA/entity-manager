@@ -340,6 +340,15 @@ void EntityManager::postBoardToDBus(
             sdbusplus::common::xyz::openbmc_project::inventory::Item::interface,
             configNameOrig);
 
+    // Nvidia Added Code Start
+    // Type Platform is reserved for the platform topology record; policy
+    // records are PlatformPolicy and other topology records probe FOUND on it.
+    if (configType == "Platform")
+    {
+        topologyReadiness.platformPosted(objectPath.str, configNameOrig);
+    }
+    // Nvidia Added Code End
+
     dbus_interface.createAddObjectMethod(jsonPointerPath, objectPath,
                                          systemConfiguration, configNameOrig);
 
@@ -366,6 +375,9 @@ void EntityManager::postBoardToDBus(
         // A platform is not an inventory item, so it is named under the
         // Configuration namespace instead.
         {"Platform", "xyz.openbmc_project.Configuration.Platform"},
+        // Nvidia Added Code Start
+        {"PlatformPolicy", "xyz.openbmc_project.Configuration.PlatformPolicy"},
+        // Nvidia Added Code End
     };
 
     std::shared_ptr<sdbusplus::asio::dbus_interface> typeIface;
@@ -794,6 +806,9 @@ void EntityManager::pruneConfiguration(bool powerOff, const std::string& name,
     }
     systemConfiguration.erase(name);
     topology.remove(device["Name"].get<std::string>());
+    // Nvidia Added Code Start
+    topologyReadiness.recordRemoved(device["Name"].get<std::string>());
+    // Nvidia Added Code End
     logDeviceRemoved(device);
 }
 
@@ -818,13 +833,45 @@ void EntityManager::publishNewConfiguration(
     });
 
     boost::asio::post(io, [this, &instance, count, &timer, newConfiguration]() {
+        // Nvidia Added Code Start
+        // Only the interfaces of this publish count for topology readiness.
+        dbus_interface.takeCreatedInterfaces();
+        // Nvidia Added Code End
         postToDbus(newConfiguration);
         if (count == instance)
         {
             startRemovedTimer(timer);
         }
+        // Nvidia Added Code Start
+        publishTopologyReadiness(count != instance);
+        // Nvidia Added Code End
     });
 }
+
+// Nvidia Added Code Start
+void EntityManager::publishTopologyReadiness(bool scanQueued)
+{
+    if (!topologyReadiness.waiting())
+    {
+        return;
+    }
+
+    // A created interface that a probe names means entity-manager's own
+    // InterfacesAdded starts another scan, which can publish more records of
+    // the platform. Wait for the publish of that scan.
+    for (const auto& [path, configName] :
+         topologyReadiness.published(dbus_interface.takeCreatedInterfaces(),
+                                     configuration.probeInterfaces,
+                                     propertiesChangedInProgress || scanQueued))
+    {
+        // Added last, owned by the platform record: it is removed with it.
+        auto iface = dbus_interface.createInterface(
+            path, topology_readiness::interface, configName);
+        dbus_interface::tryIfaceInitialize(iface);
+        lg2::info("Topology of {PLATFORM} is ready", "PLATFORM", configName);
+    }
+}
+// Nvidia Added Code End
 
 void EntityManager::propertiesChangedCallbackDebounced(
     const size_t count, const boost::system::error_code& ec)

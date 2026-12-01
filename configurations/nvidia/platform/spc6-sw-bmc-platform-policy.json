@@ -46,7 +46,7 @@
             }
         ],
         "Probe": "FOUND('Nvidia SPC6 AST2600 Switch BMC')",
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     },
     {
         "Name": "Nvidia SPC6 AST2700 Switch BMC Policy",
@@ -78,6 +78,6 @@
             "OR",
             "FOUND('Nvidia SPC6 AST2700 Switch BMC with NVSwitch SMA')"
         ],
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     }
 ]

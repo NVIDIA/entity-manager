@@ -60,6 +60,6 @@
             }
         ],
         "Probe": "FOUND('Nvidia SPC6 AST2700 Switch BMC')",
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     }
 ]

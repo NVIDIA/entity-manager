@@ -25,7 +25,7 @@
             }
         ],
         "Probe": "FOUND('Nvidia VR-NVL144 Switch BMC')",
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     },
     {
         "Name": "Nvidia NVL144 AST2700 Switch Tray BMC Policy",
@@ -95,6 +95,6 @@
             }
         ],
         "Probe": "FOUND('Nvidia NVL144 AST2700 Switch BMC')",
-        "Type": "Platform"
+        "Type": "PlatformPolicy"
     }
 ]

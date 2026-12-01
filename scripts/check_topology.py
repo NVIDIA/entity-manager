@@ -469,7 +469,11 @@ class Graph:
             self.instances.append(inst)
             self.found.add(rec.name)
             self.found.add(inst.name)
-            key_name = "PlatformExposes" if data.get("Type") == "Platform" else "Exposes"
+            key_name = (
+                "PlatformExposes"
+                if data.get("Type") in ("Platform", "PlatformPolicy")
+                else "Exposes"
+            )
             for expose in data.get(key_name, []) or []:
                 if isinstance(expose, dict) and isinstance(expose.get("Type"), str):
                     top, allv = object_variables(expose)

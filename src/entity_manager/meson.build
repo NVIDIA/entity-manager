@@ -25,6 +25,7 @@ entity_manager_lib = static_library(
     'overlay.cpp',
     'shutdown_monitor.cpp',
     'topology.cpp',
+    'topology_readiness.cpp',
     'utils.cpp',
     'log_device_inventory.cpp',
     cpp_args: cpp_args_em,

@@ -109,7 +109,9 @@ for file in files:
 
     def exposes_key(obj):
         return (
-            "PlatformExposes" if obj.get("Type") == "Platform" else "Exposes"
+            "PlatformExposes"
+            if obj.get("Type") in ("Platform", "PlatformPolicy")
+            else "Exposes"
         )
 
     if isinstance(j, list):

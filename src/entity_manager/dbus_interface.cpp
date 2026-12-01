@@ -45,6 +45,9 @@ std::shared_ptr<sdbusplus::asio::dbus_interface>
     // a constant delete/add will not create a memory leak
 
     auto ptr = objServer.add_interface(path, interface);
+    // Nvidia Added Code Start
+    createdInterfaces.emplace_back(interface);
+    // Nvidia Added Code End
     auto& dataVector = inventory.try_emplace(parent).first->second;
     if (checkNull)
     {

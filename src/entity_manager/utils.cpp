@@ -667,8 +667,12 @@ sdbusplus::object_path buildInventorySystemPath(std::string& boardName,
 std::string getExposesKey(const nlohmann::json& config)
 {
     auto typeIt = config.find("Type");
+    // Nvidia Added Code Start
+    // Platform policy records carry their items in PlatformExposes too.
     if (typeIt != config.end() && typeIt->is_string() &&
-        typeIt->get<std::string>() == "Platform")
+        (typeIt->get<std::string>() == "Platform" ||
+         typeIt->get<std::string>() == "PlatformPolicy"))
+    // Nvidia Added Code End
     {
         return "PlatformExposes";
     }
