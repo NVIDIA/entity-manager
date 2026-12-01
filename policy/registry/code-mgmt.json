@@ -27,6 +27,19 @@
                 "HealthyEvent": { "type": "bool", "default": true }
             },
             "onePerSystem": "DeviceType"
+        },
+        "USBDFURecoveryPolicy": {
+            "what": "Turn on HMC USB DFU force recovery and its health item for a device type. Chassis and health item names are compiled in.",
+            "ifAbsent": "No force recovery action or health item for the device type.",
+            "options": {
+                "DeviceType": {
+                    "type": "string",
+                    "enum": ["HMC"],
+                    "description": "Device type the USBDFURecovery records are for (one record per type).",
+                    "required": true
+                }
+            },
+            "onePerSystem": "DeviceType"
         }
     }
 }

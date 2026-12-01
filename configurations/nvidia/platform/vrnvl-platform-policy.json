@@ -148,6 +148,22 @@
         "Type": "PlatformPolicy"
     },
     {
+        "Name": "Nvidia VR-NVL72 BMC HMC Recovery Policy",
+        "PlatformExposes": [
+            {
+                "DeviceType": "HMC",
+                "Name": "HMC_USBDFU_Recovery_Policy",
+                "Type": "USBDFURecoveryPolicy"
+            }
+        ],
+        "Probe": [
+            "FOUND('Nvidia VR-NVL72 BMC AST2700')",
+            "OR",
+            "FOUND('Nvidia VRU-NVL72 BMC')"
+        ],
+        "Type": "PlatformPolicy"
+    },
+    {
         "Name": "Nvidia VR-NVL72 CX9 MST Recovery Policy",
         "PlatformExposes": [
             {

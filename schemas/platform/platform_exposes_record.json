@@ -88,6 +88,10 @@
                     "$ref": "../nvidia_recovery.json#/$defs/MSTRecoveryPolicy"
                 },
                 {
+                    "$comment": "downstream-only: HMC USB DFU recovery policy, consumed by nvidia-code-mgmt.",
+                    "$ref": "../nvidia_recovery.json#/$defs/USBDFURecoveryPolicy"
+                },
+                {
                     "$comment": "downstream-only: recovery package model IDs of the machine, consumed by nvidia-code-mgmt.",
                     "$ref": "../nvidia_recovery.json#/$defs/RecoveryPackages"
                 }
