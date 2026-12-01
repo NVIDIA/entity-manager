@@ -1,0 +1,34 @@
+[
+    {
+        "Exposes": [
+            {
+                "BridgePoolEndEID": "$PoolEndEID",
+                "BridgePoolStartEID": "$PoolStartEID",
+                "BridgedEndpoints": [
+                    "NVMe_E1S_IO$Instance"
+                ],
+                "Configuration": 1,
+                "IgnoreEIDs": "$IgnoreEIDs",
+                "InterfaceNum": 0,
+                "Name": "$Name",
+                "PollingInterval": "5",
+                "Port": "$Port",
+                "RootHubPath": "$RootHubPath",
+                "StaticEndpointID": "$EID",
+                "Type": "MCTPUSBDevice"
+            },
+            {
+                "ConnectsToName": "$Platform.BmcName",
+                "DeviceAddress": "MCTP:$EID",
+                "DeviceType": "MCTPBridge",
+                "Name": "$Name",
+                "PhysicalInterface": "usb:0x0955:0xcf11:$Port",
+                "RootHubPath": "$RootHubPath",
+                "Type": "PlatformDevice"
+            }
+        ],
+        "Name": "$Name",
+        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^ns_sma$', 'Generation': 'vr'})",
+        "Type": "NvDevice"
+    }
+]

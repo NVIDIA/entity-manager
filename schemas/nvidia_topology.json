@@ -117,9 +117,11 @@
                 "hmc_bridge_hpm_sma",
                 "hmc_hpm_sma",
                 "irot",
+                "ns_sma",
                 "nvlink_mgmt_nic",
                 "nvme_e1s",
                 "nvme_e1s_backplane",
+                "nvme_m2",
                 "nvme_smm",
                 "nvswitch",
                 "nvswitch_sma",
@@ -567,6 +569,7 @@
                         "Baseboard",
                         "ConnectX_SMA",
                         "IO",
+                        "NS",
                         "ProcessorModule",
                         "SXM"
                     ]

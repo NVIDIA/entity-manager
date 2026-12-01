@@ -1040,6 +1040,46 @@
     {
         "Exposes": [
             {
+                "EID": "$Instance * 10 + 60",
+                "Generation": "vr",
+                "IgnoreEIDs": "$IgnoreEIDs",
+                "Instance": "$Instance",
+                "Kind": "ns_sma",
+                "Name": "IO_Board_SMA_$Instance",
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolEndEID": "$Instance * 10 + 65",
+                    "PoolStartEID": "$Instance * 10 + 61",
+                    "Port": "$SmaPort",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": "$Instance * 10 + 65",
+                "Generation": "vr",
+                "Instance": "$Instance",
+                "Kind": "nvme_m2",
+                "LocationCode": "NVMe M.2 Boot Drive",
+                "LocationContext": "Chassis_0",
+                "Name": "NVMe_E1S_IO$Instance",
+                "SsdIndex": "$SsdIndex",
+                "Transport": {
+                    "Bridge": "IO_Board_SMA_$Instance",
+                    "BridgeEID": "$Instance * 10 + 60",
+                    "Medium": "bridge",
+                    "PoolIndex": 4
+                },
+                "Type": "NvDevice"
+            }
+        ],
+        "Name": "NS_Board_Devices_$Instance",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^NS$'})",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
                 "EID": 9,
                 "Generation": "vr",
                 "Instance": 0,
