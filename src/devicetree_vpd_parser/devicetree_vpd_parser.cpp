@@ -1,8 +1,11 @@
 #include "machine_context.hpp"
 
+#include <cstdlib>
+#include <exception>
 #include <memory>
 
 int main()
+try
 {
     static constexpr auto reqDBusPath = "/xyz/openbmc_project/MachineContext";
     static constexpr auto reqDBusName = "xyz.openbmc_project.MachineContext";
@@ -40,5 +43,9 @@ int main()
 
     ctx.run();
 
-    return 0;
-};
+    return EXIT_SUCCESS;
+}
+catch (const std::exception&)
+{
+    return EXIT_FAILURE;
+}
