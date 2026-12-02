@@ -114,7 +114,8 @@
                 "NetworkAdapter": "BlueField_NIC_$Instance",
                 "PortMaxSpeedMBps": 100000,
                 "Ports": {
-                    "4296": "Port_0"
+                    "4296": "Port_0",
+                    "4297": "Port_1"
                 },
                 "SensorAuxNames": {
                     "$Name": 4101,
@@ -134,7 +135,8 @@
                     "BlueField_NIC_$Instance": 4156,
                     "BlueField_NIC_$Instance_Port_0_Temp_0": 4596,
                     "BlueField_NIC_$Instance_Port_0_Voltage_0": 4496,
-                    "Port_0": 4296
+                    "Port_0": 4296,
+                    "Port_1": 4297
                 },
                 "Type": "PLDMDevice"
             }
