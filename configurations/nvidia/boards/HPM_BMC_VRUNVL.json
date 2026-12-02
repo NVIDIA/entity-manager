@@ -26,7 +26,12 @@
             }
         ],
         "Name": "ProcessorModule_1_SBIOS_BootFlash_0",
-        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRUNVL$', 'Instance': 1})",
+        "Probe": [
+            "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRUNVL$', 'Instance': 1})",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 90, 'ADDRESS': 81})",
+            "MATCH_ONE"
+        ],
         "Type": "Module"
     },
     {
@@ -60,7 +65,12 @@
             }
         ],
         "Name": "ProcessorModule_1_SBIOS_RWFlash_0",
-        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRUNVL$', 'Instance': 1})",
+        "Probe": [
+            "xyz.openbmc_project.Configuration.NvBoard({'Board': '^HPM_BMC_VRUNVL$', 'Instance': 1})",
+            "AND",
+            "xyz.openbmc_project.FruDevice({'BUS': 90, 'ADDRESS': 81})",
+            "MATCH_ONE"
+        ],
         "Type": "Chassis",
         "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
             "FieldReplaceable": false
@@ -112,6 +122,18 @@
                 "Name": "B0_M0_GLOBAL_WP",
                 "Polarity": "active_high",
                 "Type": "WriteProtect"
+            },
+            {
+                "GpioLine": "B0_M0_MCU_RW_FLASH_WP_N-O",
+                "Name": "B0_M0_MCU_RW_FLASH_WP",
+                "Polarity": "active_low",
+                "Type": "WriteProtect"
+            },
+            {
+                "GpioLine": "B0_M0_MCU_FRU_WP-O",
+                "Name": "B0_M0_MCU_FRU_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
             }
         ],
         "Name": "ProcessorModule 0",
@@ -134,6 +156,18 @@
             {
                 "GpioLine": "B1_M0_GLOBAL_WP_BMC-O",
                 "Name": "B1_M0_GLOBAL_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
+            },
+            {
+                "GpioLine": "B1_M0_MCU_RW_FLASH_WP_N-O",
+                "Name": "B1_M0_MCU_RW_FLASH_WP",
+                "Polarity": "active_low",
+                "Type": "WriteProtect"
+            },
+            {
+                "GpioLine": "B1_M0_MCU_FRU_WP-O",
+                "Name": "B1_M0_MCU_FRU_WP",
                 "Polarity": "active_high",
                 "Type": "WriteProtect"
             }
