@@ -1080,6 +1080,98 @@
     {
         "Exposes": [
             {
+                "ChipSelect": 0,
+                "Device": "ProcessorModule_SMA_0",
+                "MuxGpio": "OOB_MUX_CTRL0-O",
+                "Name": "BootSPI_0",
+                "TargetFirmware": "FW_CPU_0",
+                "Type": "SPI"
+            }
+        ],
+        "Name": "ProcessorModule_0_SBIOS_BootFlash_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^ProcessorModule_BMC$', 'Instance': 0})",
+        "Type": "Module"
+    },
+    {
+        "Exposes": [
+            {
+                "ChipSelect": 0,
+                "Device": "ProcessorModule_SMA_1",
+                "MuxGpio": "SEC_OOB_MUX_CTRL0-O",
+                "Name": "BootSPI_1",
+                "TargetFirmware": "FW_CPU_1",
+                "Type": "SPI"
+            }
+        ],
+        "Name": "ProcessorModule_1_SBIOS_BootFlash_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^ProcessorModule_BMC$', 'Instance': 1})",
+        "Type": "Module"
+    },
+    {
+        "Exposes": [
+            {
+                "ChipSelect": 1,
+                "Device": "ProcessorModule_SMA_0",
+                "MuxGpio": "OOB_MUX_CTRL1-O",
+                "Name": "RWSPI_0",
+                "Type": "SPI"
+            }
+        ],
+        "Name": "ProcessorModule_0_SBIOS_RWFlash_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^ProcessorModule_BMC$', 'Instance': 0})",
+        "Type": "Chassis",
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Other"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "ChipSelect": 1,
+                "Device": "ProcessorModule_SMA_1",
+                "MuxGpio": "SEC_OOB_MUX_CTRL1-O",
+                "Name": "RWSPI_1",
+                "Type": "SPI"
+            }
+        ],
+        "Name": "ProcessorModule_1_SBIOS_RWFlash_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^ProcessorModule_BMC$', 'Instance': 1})",
+        "Type": "Chassis",
+        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
+            "FieldReplaceable": false
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Other"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "EID": "$SmaEid",
+                "Generation": "vr",
+                "Instance": "$Instance",
+                "Kind": "bmc_hpm_sma",
+                "Name": "ProcessorModule_SMA_$Instance",
+                "ParentChassis": "fru_eeprom/ProcessorModule_$Instance",
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolStartEID": "$SmaEid + 1",
+                    "Port": "$UsbHubPath.1",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            }
+        ],
+        "Name": "ProcessorModule_Devices_$Instance",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Baseboard_PG556$', 'Site': '^ProcessorModule_BMC$'})",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
                 "EID": 9,
                 "Generation": "vr",
                 "Instance": 0,

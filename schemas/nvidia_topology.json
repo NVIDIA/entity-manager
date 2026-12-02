@@ -571,6 +571,7 @@
                         "IO",
                         "NS",
                         "ProcessorModule",
+                        "ProcessorModule_BMC",
                         "SXM"
                     ]
                 },

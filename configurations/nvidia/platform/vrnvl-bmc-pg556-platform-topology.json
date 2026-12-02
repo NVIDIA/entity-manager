@@ -6,18 +6,20 @@
         "NamePrefix": "",
         "PlatformExposes": [
             {
-                "Board": "HPM_BMC_VRNVL",
+                "Board": "Baseboard_PG556",
                 "Instance": 0,
                 "Name": "ProcessorModule_0",
+                "Site": "ProcessorModule_BMC",
                 "SmaEid": 45,
                 "Type": "NvBoard",
                 "UsbHubPath": "1.1",
                 "UsbRootHubPath": "/sys/devices/platform/soc@14000000/14121000.usb"
             },
             {
-                "Board": "HPM_BMC_VRNVL",
+                "Board": "Baseboard_PG556",
                 "Instance": 1,
                 "Name": "ProcessorModule_1",
+                "Site": "ProcessorModule_BMC",
                 "SmaEid": 40,
                 "Type": "NvBoard",
                 "UsbHubPath": "1.2",
