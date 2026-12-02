@@ -1,0 +1,1623 @@
+[
+    {
+        "Exposes": [],
+        "Name": "RMNA_Porto_Board",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 14, 'ADDRESS': 81})",
+        "Type": "Board",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
+            "Address": "$address",
+            "Bus": "$bus",
+            "Name": "Porto_Board_FRU"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "Chassis_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^RMNA_Porto$'})",
+        "Type": "Chassis",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "computer_system",
+                    "",
+                    "/xyz/openbmc_project/inventory/system/chassis/Chassis_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "EID": 71,
+                "Generation": "vr",
+                "Instance": 0,
+                "Kind": "nvswitch_sma",
+                "Name": "SMA_0",
+                "ParentChassis": "Chassis_0",
+                "Transport": {
+                    "Medium": "usb",
+                    "Port": "$UsbPort",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "ConnectsToName": "SMA_0",
+                "DeviceAddress": "MCTP:71",
+                "DeviceType": "ROT",
+                "Name": "IRoT_SMA_0",
+                "Type": "PlatformDevice"
+            }
+        ],
+        "Name": "RMNA_Porto_Devices",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^RMNA_Porto$'})",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
+                "Adapter": "Realtek",
+                "Index": 0,
+                "Name": "SwitchModule_0",
+                "PrettyName": "RMNA switch ASIC 1",
+                "RootOfTrust": {
+                    "ComponentIdentifier": 1,
+                    "Mcu": "SMA_0"
+                },
+                "SharedPortsPlane": "Fabric_3",
+                "Transport": {
+                    "Kind": "Ppp",
+                    "Link": "sw0",
+                    "TlsName": "switchmodule0.rmna.internal"
+                },
+                "Type": "SwitchDevice"
+            },
+            {
+                "Adapter": "Realtek",
+                "Index": 1,
+                "Name": "SwitchModule_1",
+                "PrettyName": "RMNA switch ASIC 2",
+                "RootOfTrust": {
+                    "ComponentIdentifier": 2,
+                    "Mcu": "SMA_0"
+                },
+                "SharedPortsPlane": "Fabric_2",
+                "Transport": {
+                    "Kind": "Ppp",
+                    "Link": "sw1",
+                    "TlsName": "switchmodule1.rmna.internal"
+                },
+                "Type": "SwitchDevice"
+            },
+            {
+                "BootCompleteGpio": "RMNA_SW0_BOOT_DONE",
+                "Device": "SwitchModule_0",
+                "Interface": "swmgmt0",
+                "Link": "sw0",
+                "LocalAddress": "169.254.1.1",
+                "Name": "SwitchLink_sw0",
+                "Path": {
+                    "Lstp": "/dev/ttySmaSw1",
+                    "LstpChannel": 3
+                },
+                "PeerAddress": "169.254.1.2",
+                "Type": "SwitchLink"
+            },
+            {
+                "BootCompleteGpio": "RMNA_SW1_BOOT_DONE",
+                "Device": "SwitchModule_1",
+                "Interface": "swmgmt1",
+                "Link": "sw1",
+                "LocalAddress": "169.254.1.5",
+                "Name": "SwitchLink_sw1",
+                "Path": {
+                    "Lstp": "/dev/ttySmaSw2",
+                    "LstpChannel": 4
+                },
+                "PeerAddress": "169.254.1.6",
+                "Type": "SwitchLink"
+            },
+            {
+                "BmcAttached": false,
+                "Device": "SwitchModule_0",
+                "Forwarding": "ForwardingSets",
+                "Name": "Fabric_3",
+                "PrettyName": "NVLink Control Plane B",
+                "QosRole": "Control",
+                "Type": "SwitchPlane",
+                "Vlan": 3202
+            },
+            {
+                "BmcAttached": true,
+                "Device": "SwitchModule_0",
+                "Forwarding": "Isolation",
+                "Name": "Fabric_0",
+                "PrettyName": "Switch-tray BMC",
+                "QosRole": "Management",
+                "Type": "SwitchPlane",
+                "Vlan": 3204
+            },
+            {
+                "BmcAttached": false,
+                "Device": "SwitchModule_0",
+                "Forwarding": "Isolation",
+                "Name": "Fabric_1",
+                "PrettyName": "Compute SMM/BMC",
+                "QosRole": "Management",
+                "Type": "SwitchPlane",
+                "Vlan": 3210
+            },
+            {
+                "BmcAttached": false,
+                "Device": "SwitchModule_0",
+                "Forwarding": "Isolation",
+                "Name": "Fabric_6",
+                "PrettyName": "Power",
+                "QosRole": "Management",
+                "Type": "SwitchPlane",
+                "Vlan": 3205
+            },
+            {
+                "BmcAttached": false,
+                "Device": "SwitchModule_1",
+                "Forwarding": "ForwardingSets",
+                "Name": "Fabric_2",
+                "PrettyName": "NVLink Control Plane A",
+                "QosRole": "Control",
+                "Type": "SwitchPlane",
+                "Vlan": 3201
+            },
+            {
+                "BmcAttached": false,
+                "Device": "SwitchModule_1",
+                "EndpointMacLimit": 8,
+                "Forwarding": "Isolation",
+                "Name": "Fabric_4",
+                "PrettyName": "DPU BMC",
+                "QosRole": "Management",
+                "Type": "SwitchPlane",
+                "Vlan": 3203
+            },
+            {
+                "BmcAttached": false,
+                "Device": "SwitchModule_1",
+                "Forwarding": "Isolation",
+                "Name": "Fabric_5",
+                "PrettyName": "Power",
+                "QosRole": "Management",
+                "Type": "SwitchPlane",
+                "Vlan": 3205
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p1",
+                "Label": "CT05SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p1",
+                "Peer": "Compute tray 5 SMM/BMC (J63 slot 5, MAC 0)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "5",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p1"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p2",
+                "Label": "CT06SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p2",
+                "Peer": "Compute tray 6 SMM/BMC (J63 slot 6, MAC 1)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "6",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p2"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p3",
+                "Label": "CT07SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p3",
+                "Peer": "Compute tray 7 SMM/BMC (J63 slot 7, MAC 2)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "7",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p3"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p4",
+                "Label": "CT08SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p4",
+                "Peer": "Compute tray 8 SMM/BMC (J63 slot 8, MAC 3)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "8",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p4"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p5",
+                "Label": "CT01SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p5",
+                "Peer": "Compute tray 1 SMM/BMC (J63 slot 1, MAC 4)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p5"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p6",
+                "Label": "CT02SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p6",
+                "Peer": "Compute tray 2 SMM/BMC (J63 slot 2, MAC 5)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p6"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p7",
+                "Label": "CT03SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p7",
+                "Peer": "Compute tray 3 SMM/BMC (J63 slot 3, MAC 6)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "3",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p7"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p8",
+                "Label": "CT04SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p8",
+                "Peer": "Compute tray 4 SMM/BMC (J63 slot 4, MAC 7)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "4",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p8"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p9",
+                "Label": "ST02BMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p9",
+                "Peer": "Switch tray 2 BMC (J63 slot 13, MAC 8)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p9"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p10",
+                "Label": "ST03MGMT1",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p10",
+                "Peer": "Switch tray 3 NVOS eth1 (J63 slot 14, MAC 9)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "3",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p10"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p11",
+                "Label": "ST03BMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p11",
+                "Peer": "Switch tray 3 BMC (J63 slot 15, MAC 10)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "3",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p11"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p12",
+                "Label": "ST04MGMT1",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p12",
+                "Peer": "Switch tray 4 NVOS eth1 (J63 slot 16, MAC 11)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "4",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p12"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p13",
+                "Label": "CT09SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p13",
+                "Peer": "Compute tray 9 SMM/BMC (J63 slot 9, MAC 12)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "9",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p13"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p14",
+                "Label": "ST01MGMT1",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p14",
+                "Peer": "Switch tray 1 NVOS eth1 (J63 slot 10, MAC 13)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p14"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p15",
+                "Label": "ST01BMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p15",
+                "Peer": "Switch tray 1 BMC (J63 slot 11, MAC 14)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p15"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p16",
+                "Label": "ST02MGMT1",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p16",
+                "Peer": "Switch tray 2 NVOS eth1 (J63 slot 12, MAC 15)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p16"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p17",
+                "Label": "ST06BMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p17",
+                "Peer": "Switch tray 6 BMC (J63 slot 21, MAC 16)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "6",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p17"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p18",
+                "Label": "ST07MGMT1",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p18",
+                "Peer": "Switch tray 7 NVOS eth1 (J63 slot 22, MAC 17)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "7",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p18"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p19",
+                "Label": "ST07BMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p19",
+                "Peer": "Switch tray 7 BMC (J63 slot 23, MAC 18)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "7",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p19"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p20",
+                "Label": "ST08MGMT1",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p20",
+                "Peer": "Switch tray 8 NVOS eth1 (J63 slot 24, MAC 19)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "8",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p20"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p21",
+                "Label": "ST04BMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p21",
+                "Peer": "Switch tray 4 BMC (J63 slot 17, MAC 20)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "4",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p21"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p22",
+                "Label": "ST05MGMT1",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p22",
+                "Peer": "Switch tray 5 NVOS eth1 (J63 slot 18, MAC 21)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "5",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p22"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p23",
+                "Label": "ST05BMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p23",
+                "Peer": "Switch tray 5 BMC (J63 slot 19, MAC 22)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "5",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p23"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p24",
+                "Label": "ST06MGMT1",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p24",
+                "Peer": "Switch tray 6 NVOS eth1 (J63 slot 20, MAC 23)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "6",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p24"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p25",
+                "Label": "CT11SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p25",
+                "Peer": "Compute tray 11 SMM/BMC (J63 slot 29, MAC 24)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "11",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p25"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p26",
+                "Label": "CT12SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p26",
+                "Peer": "Compute tray 12 SMM/BMC (J63 slot 30, MAC 25)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "12",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p26"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p27",
+                "Label": "CT13SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p27",
+                "Peer": "Compute tray 13 SMM/BMC (J63 slot 31, MAC 26)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "13",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p27"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p28",
+                "Label": "CT14SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p28",
+                "Peer": "Compute tray 14 SMM/BMC (J63 slot 32, MAC 27)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "14",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p28"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p29",
+                "Label": "ST08BMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p29",
+                "Peer": "Switch tray 8 BMC (J63 slot 25, MAC 28)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "8",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p29"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p30",
+                "Label": "ST09MGMT1",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p30",
+                "Peer": "Switch tray 9 NVOS eth1 (J63 slot 26, MAC 29)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "9",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p30"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p31",
+                "Label": "ST09BMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p31",
+                "Peer": "Switch tray 9 BMC (J63 slot 27, MAC 30)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "9",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p31"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p32",
+                "Label": "CT10SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p32",
+                "Peer": "Compute tray 10 SMM/BMC (J63 slot 28, MAC 31)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "10",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p32"
+            },
+            {
+                "Connector": "Internal",
+                "Device": "SwitchModule_0",
+                "Key": "m1",
+                "Label": "RMNABMC",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_m1",
+                "Peer": "RMNA BMC SGMII (MAC 32)",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "MGMT",
+                "Reserved": true,
+                "Role": "BmcLink",
+                "Type": "SwitchPort",
+                "VendorPort": "p33"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p37",
+                "Label": "CT15SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p37",
+                "Peer": "Compute tray 15 SMM/BMC (J63 slot 33, MAC 36)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "15",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p37"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p38",
+                "Label": "CT16SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p38",
+                "Peer": "Compute tray 16 SMM/BMC (J63 slot 34, MAC 37)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "16",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p38"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p39",
+                "Label": "CT17SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p39",
+                "Peer": "Compute tray 17 SMM/BMC (J63 slot 35, MAC 38)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "17",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p39"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p40",
+                "Label": "CT18SMM",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p40",
+                "Peer": "Compute tray 18 SMM/BMC (J63 slot 36, MAC 39)",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "18",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p40"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "p41",
+                "Label": "SW0P02",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p41",
+                "Peer": "Front panel power port 1 (SW1_FP_P0, MAC 40)",
+                "Planes": [
+                    "Fabric_6"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p41"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "p42",
+                "Label": "SW0P03",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p42",
+                "Peer": "Front panel power port 2 (SW1_FP_P1, MAC 41)",
+                "Planes": [
+                    "Fabric_6"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p42"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "p43",
+                "Label": "SW0P04",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p43",
+                "Peer": "Front panel power port 3 (SW1_FP_P2, MAC 42)",
+                "Planes": [
+                    "Fabric_6"
+                ],
+                "PortId": "3",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p43"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "p44",
+                "Label": "SW0P05",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p44",
+                "Peer": "Front panel power port 4 (SW1_FP_P3, MAC 43)",
+                "Planes": [
+                    "Fabric_6"
+                ],
+                "PortId": "4",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p44"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "p45",
+                "Label": "SW0P06",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p45",
+                "Peer": "Front panel power port 5 (SW1_FP_P4, MAC 44)",
+                "Planes": [
+                    "Fabric_6"
+                ],
+                "PortId": "5",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p45"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "p46",
+                "Label": "SW0P07",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p46",
+                "Peer": "Front panel power port 6 (SW1_FP_P5, MAC 45)",
+                "Planes": [
+                    "Fabric_6"
+                ],
+                "PortId": "6",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p46"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "p47",
+                "Label": "SW0P08",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p47",
+                "Peer": "Front panel power port 7 (SW1_FP_P6, MAC 46)",
+                "Planes": [
+                    "Fabric_6"
+                ],
+                "PortId": "7",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p47"
+            },
+            {
+                "BlockedFrom": [
+                    "UPLINK_0"
+                ],
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "p48",
+                "Label": "SW0P09",
+                "MacLimit": 8,
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_0_p48",
+                "Peer": "Front panel dedicated control port (SW1_FP_P7, MAC 47)",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "CTRL",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p48"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "x1",
+                "Label": "SW0P00",
+                "Lag": "UPLINK_0",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_x1",
+                "Peer": "Customer uplink 0 (SW0_FP_UP0, MAC 48)",
+                "PortId": "10",
+                "Role": "UplinkMember",
+                "Type": "SwitchPort",
+                "VendorPort": "p49"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "x2",
+                "Label": "SW0P01",
+                "Lag": "UPLINK_0",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_x2",
+                "Peer": "Customer uplink 1 (SW0_FP_UP1, MAC 50)",
+                "PortId": "11",
+                "Role": "UplinkMember",
+                "Type": "SwitchPort",
+                "VendorPort": "p50"
+            },
+            {
+                "Connector": "Internal",
+                "Device": "SwitchModule_0",
+                "Isolated": false,
+                "Key": "i1",
+                "Label": "SW0ISL",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_i1",
+                "Peer": "Inter-switch link to SwitchModule_1, W only (PLACEHOLDER vendor port)",
+                "Planes": [
+                    "Fabric_6"
+                ],
+                "PortId": "ISL",
+                "PortType": "InterswitchPort",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p51"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p1",
+                "Label": "CT04DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p1",
+                "Peer": "Compute tray 4 DPU OS/BMC (J61 slot 4, MAC 0)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "4",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p1"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p2",
+                "Label": "CT05DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p2",
+                "Peer": "Compute tray 5 DPU OS/BMC (J61 slot 5, MAC 1)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "5",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p2"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p3",
+                "Label": "CT06DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p3",
+                "Peer": "Compute tray 6 DPU OS/BMC (J61 slot 6, MAC 2)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "6",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p3"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p4",
+                "Label": "CT07DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p4",
+                "Peer": "Compute tray 7 DPU OS/BMC (J61 slot 7, MAC 3)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "7",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p4"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p5",
+                "Label": "CT01DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p5",
+                "Peer": "Compute tray 1 DPU OS/BMC (J61 slot 1, MAC 4)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p5"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p6",
+                "Label": "CT02DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p6",
+                "Peer": "Compute tray 2 DPU OS/BMC (J61 slot 2, MAC 5)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p6"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p7",
+                "Label": "CT03DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p7",
+                "Peer": "Compute tray 3 DPU OS/BMC (J61 slot 3, MAC 6)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "3",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p7"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p9",
+                "Label": "ST02MGMT0",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p9",
+                "Peer": "Switch tray 2 NVOS eth0 (J61 slot 12, MAC 8)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p9"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p11",
+                "Label": "ST03MGMT0",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p11",
+                "Peer": "Switch tray 3 NVOS eth0 (J61 slot 14, MAC 10)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "3",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p11"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p13",
+                "Label": "CT08DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p13",
+                "Peer": "Compute tray 8 DPU OS/BMC (J61 slot 8, MAC 12)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "8",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p13"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p14",
+                "Label": "CT09DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p14",
+                "Peer": "Compute tray 9 DPU OS/BMC (J61 slot 9, MAC 13)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "9",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p14"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p15",
+                "Label": "ST01MGMT0",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p15",
+                "Peer": "Switch tray 1 NVOS eth0 (J61 slot 10, MAC 14)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p15"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p17",
+                "Label": "ST06MGMT0",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p17",
+                "Peer": "Switch tray 6 NVOS eth0 (J61 slot 20, MAC 16)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "6",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p17"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p19",
+                "Label": "ST07MGMT0",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p19",
+                "Peer": "Switch tray 7 NVOS eth0 (J61 slot 22, MAC 18)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "7",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p19"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p21",
+                "Label": "ST04MGMT0",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p21",
+                "Peer": "Switch tray 4 NVOS eth0 (J61 slot 16, MAC 20)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "4",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p21"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p23",
+                "Label": "ST05MGMT0",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p23",
+                "Peer": "Switch tray 5 NVOS eth0 (J61 slot 18, MAC 22)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "5",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p23"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p25",
+                "Label": "CT10DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p25",
+                "Peer": "Compute tray 10 DPU OS/BMC (J61 slot 28, MAC 24)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "10",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p25"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p26",
+                "Label": "CT11DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p26",
+                "Peer": "Compute tray 11 DPU OS/BMC (J61 slot 29, MAC 25)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "11",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p26"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p27",
+                "Label": "CT12DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p27",
+                "Peer": "Compute tray 12 DPU OS/BMC (J61 slot 30, MAC 26)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "12",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p27"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p28",
+                "Label": "CT13DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p28",
+                "Peer": "Compute tray 13 DPU OS/BMC (J61 slot 31, MAC 27)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "13",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p28"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p29",
+                "Label": "ST08MGMT0",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p29",
+                "Peer": "Switch tray 8 NVOS eth0 (J61 slot 24, MAC 28)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "8",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p29"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p31",
+                "Label": "ST09MGMT0",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p31",
+                "Peer": "Switch tray 9 NVOS eth0 (J61 slot 26, MAC 30)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "9",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p31"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p33",
+                "Label": "CT18DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p33",
+                "Peer": "Compute tray 18 DPU OS/BMC (J61 slot 36, MAC 32)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "18",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p33"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p37",
+                "Label": "CT14DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p37",
+                "Peer": "Compute tray 14 DPU OS/BMC (J61 slot 32, MAC 36)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "14",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p37"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p38",
+                "Label": "CT15DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p38",
+                "Peer": "Compute tray 15 DPU OS/BMC (J61 slot 33, MAC 37)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "15",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p38"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p39",
+                "Label": "CT16DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p39",
+                "Peer": "Compute tray 16 DPU OS/BMC (J61 slot 34, MAC 38)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "16",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p39"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p40",
+                "Label": "CT17DPU",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p40",
+                "Peer": "Compute tray 17 DPU OS/BMC (J61 slot 35, MAC 39)",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "17",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p40"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "p41",
+                "Label": "SW1P02",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p41",
+                "Peer": "Front panel power port 1 (SW0_FP_P0, MAC 40)",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p41"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "p42",
+                "Label": "SW1P03",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p42",
+                "Peer": "Front panel power port 2 (SW0_FP_P1, MAC 41)",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p42"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "p43",
+                "Label": "SW1P04",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p43",
+                "Peer": "Front panel power port 3 (SW0_FP_P2, MAC 42)",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "3",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p43"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "p44",
+                "Label": "SW1P05",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p44",
+                "Peer": "Front panel power port 4 (SW0_FP_P3, MAC 43)",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "4",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p44"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "p45",
+                "Label": "SW1P06",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p45",
+                "Peer": "Front panel power port 5 (SW0_FP_P4, MAC 44)",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "5",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p45"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "p46",
+                "Label": "SW1P07",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p46",
+                "Peer": "Front panel power port 6 (SW0_FP_P5, MAC 45)",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "6",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p46"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "p47",
+                "Label": "SW1P08",
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p47",
+                "Peer": "Front panel power port 7 (SW0_FP_P6, MAC 46)",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "7",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p47"
+            },
+            {
+                "BlockedFrom": [
+                    "UPLINK_1"
+                ],
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "p48",
+                "Label": "SW1P09",
+                "MacLimit": 8,
+                "MaxSpeedMbps": 1000,
+                "Name": "SwitchModule_1_p48",
+                "Peer": "Front panel dedicated control port (SW0_FP_P7, MAC 47)",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "CTRL",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p48"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "x1",
+                "Label": "SW1P00",
+                "Lag": "UPLINK_1",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_x1",
+                "Peer": "Customer uplink 0 (SW0_FP_UP0, MAC 48)",
+                "PortId": "10",
+                "Role": "UplinkMember",
+                "Type": "SwitchPort",
+                "VendorPort": "p49"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "x2",
+                "Label": "SW1P01",
+                "Lag": "UPLINK_1",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_x2",
+                "Peer": "Customer uplink 1 (SW0_FP_UP1, MAC 50)",
+                "PortId": "11",
+                "Role": "UplinkMember",
+                "Type": "SwitchPort",
+                "VendorPort": "p50"
+            },
+            {
+                "Connector": "Internal",
+                "Device": "SwitchModule_1",
+                "Key": "i1",
+                "Label": "SW1ISL",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_i1",
+                "Peer": "Inter-switch link to SwitchModule_0, W only (PLACEHOLDER vendor port)",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "ISL",
+                "PortType": "InterswitchPort",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p51"
+            },
+            {
+                "Carries": [
+                    "Fabric_3",
+                    "Fabric_0",
+                    "Fabric_1"
+                ],
+                "Device": "SwitchModule_0",
+                "LacpMode": "Static",
+                "Members": [
+                    "x1",
+                    "x2"
+                ],
+                "MinLinks": 1,
+                "Name": "UPLINK_0",
+                "Type": "SwitchUplink"
+            },
+            {
+                "Carries": [
+                    "Fabric_2",
+                    "Fabric_4",
+                    "Fabric_5"
+                ],
+                "Device": "SwitchModule_1",
+                "LacpMode": "Static",
+                "Members": [
+                    "x1",
+                    "x2"
+                ],
+                "MinLinks": 1,
+                "Name": "UPLINK_1",
+                "Type": "SwitchUplink"
+            }
+        ],
+        "Name": "Baseboard",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^RMNA_Porto$'})",
+        "Type": "Board"
+    }
+]

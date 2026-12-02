@@ -1,0 +1,565 @@
+[
+    {
+        "Exposes": [],
+        "Name": "Chassis_0",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^RMNA_EVB$'})",
+        "Type": "Chassis",
+        "xyz.openbmc_project.Association.Definitions": {
+            "Associations": [
+                [
+                    "computer_system",
+                    "",
+                    "/xyz/openbmc_project/inventory/system/chassis/Chassis_0"
+                ]
+            ]
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Item.Chassis": {
+            "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Component"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [
+            {
+                "EID": 71,
+                "Generation": "vr",
+                "Instance": 0,
+                "Kind": "nvswitch_sma",
+                "Name": "SMA_0",
+                "ParentChassis": "Chassis_0",
+                "Transport": {
+                    "Medium": "usb",
+                    "Port": "$UsbPort",
+                    "RootHubPath": "$UsbRootHubPath"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "ConnectsToName": "SMA_0",
+                "DeviceAddress": "MCTP:71",
+                "DeviceType": "ROT",
+                "Name": "IRoT_SMA_0",
+                "Type": "PlatformDevice"
+            }
+        ],
+        "Name": "RMNA_EVB_Devices",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^RMNA_EVB$'})",
+        "Type": "NvDevice"
+    },
+    {
+        "Exposes": [
+            {
+                "Adapter": "Realtek",
+                "Index": 0,
+                "Name": "SwitchModule_0",
+                "PrettyName": "EVB switch 0 (RTL9313)",
+                "SharedPortsPlane": "Fabric_2",
+                "Transport": {
+                    "Kind": "Ppp",
+                    "Link": "sw0"
+                },
+                "Type": "SwitchDevice"
+            },
+            {
+                "Adapter": "Realtek",
+                "Index": 1,
+                "Name": "SwitchModule_1",
+                "PrettyName": "EVB switch 1 (RTL9313)",
+                "SharedPortsPlane": "Fabric_3",
+                "Transport": {
+                    "Kind": "Ppp",
+                    "Link": "sw1"
+                },
+                "Type": "SwitchDevice"
+            },
+            {
+                "Device": "SwitchModule_0",
+                "Interface": "swmgmt0",
+                "Link": "sw0",
+                "LocalAddress": "169.254.1.1",
+                "Name": "SwitchLink_sw0",
+                "Path": {
+                    "Direct": "/dev/ttyS0",
+                    "Lstp": "/dev/ttySmaSw1",
+                    "LstpChannel": 3
+                },
+                "PeerAddress": "169.254.1.2",
+                "Type": "SwitchLink"
+            },
+            {
+                "Device": "SwitchModule_1",
+                "Interface": "swmgmt1",
+                "Link": "sw1",
+                "LocalAddress": "169.254.1.5",
+                "Name": "SwitchLink_sw1",
+                "Path": {
+                    "Direct": "/dev/ttyS6",
+                    "Lstp": "/dev/ttySmaSw2",
+                    "LstpChannel": 4
+                },
+                "PeerAddress": "169.254.1.6",
+                "Type": "SwitchLink"
+            },
+            {
+                "BmcAttached": true,
+                "Device": "SwitchModule_0",
+                "Forwarding": "ForwardingSets",
+                "Name": "Fabric_2",
+                "PrettyName": "A: NVLink Control A",
+                "QosRole": "Control",
+                "Type": "SwitchPlane",
+                "Vlan": 3201
+            },
+            {
+                "BmcAttached": true,
+                "Device": "SwitchModule_0",
+                "Forwarding": "Isolation",
+                "Name": "Fabric_4",
+                "PrettyName": "D: DPU",
+                "QosRole": "Management",
+                "Type": "SwitchPlane",
+                "Vlan": 3203
+            },
+            {
+                "BmcAttached": true,
+                "Device": "SwitchModule_0",
+                "Forwarding": "Isolation",
+                "Name": "Fabric_5",
+                "PrettyName": "W: Power",
+                "QosRole": "Management",
+                "Type": "SwitchPlane",
+                "Vlan": 3205
+            },
+            {
+                "BmcAttached": true,
+                "Device": "SwitchModule_1",
+                "Forwarding": "ForwardingSets",
+                "Name": "Fabric_3",
+                "PrettyName": "NVLink Control Plane B",
+                "QosRole": "Control",
+                "Type": "SwitchPlane",
+                "Vlan": 3202
+            },
+            {
+                "BmcAttached": true,
+                "Device": "SwitchModule_1",
+                "Forwarding": "Isolation",
+                "Name": "Fabric_0",
+                "PrettyName": "Switch-tray BMC",
+                "QosRole": "Management",
+                "Type": "SwitchPlane",
+                "Vlan": 3204
+            },
+            {
+                "BmcAttached": true,
+                "Device": "SwitchModule_1",
+                "Forwarding": "Isolation",
+                "Name": "Fabric_1",
+                "PrettyName": "Compute SMM/BMC",
+                "QosRole": "Management",
+                "Type": "SwitchPlane",
+                "Vlan": 3210
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "x1",
+                "Label": "EVB-SW0-TE1",
+                "Lag": "UPLINK_0",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_x1",
+                "PortId": "10",
+                "Role": "UplinkMember",
+                "Type": "SwitchPort",
+                "VendorPort": "p1"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "x2",
+                "Label": "EVB-SW0-TE2",
+                "Lag": "UPLINK_0",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_x2",
+                "PortId": "11",
+                "Role": "UplinkMember",
+                "Type": "SwitchPort",
+                "VendorPort": "p2"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p3",
+                "Label": "EVB-SW0-TE3",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_p3",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p3"
+            },
+            {
+                "Connector": "Internal",
+                "Device": "SwitchModule_0",
+                "Key": "m1",
+                "Label": "EVB-SW0-TE4",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_m1",
+                "Planes": [
+                    "Fabric_2",
+                    "Fabric_4",
+                    "Fabric_5"
+                ],
+                "PortId": "MGMT",
+                "Reserved": true,
+                "Role": "BmcLink",
+                "Type": "SwitchPort",
+                "VendorPort": "p4"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p5",
+                "Label": "EVB-SW0-TE5",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_p5",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p5"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p6",
+                "Label": "EVB-SW0-TE6",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_p6",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "3",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p6"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p7",
+                "Label": "EVB-SW0-TE7",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_p7",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "4",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p7"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p8",
+                "Label": "EVB-SW0-TE8",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_p8",
+                "Planes": [
+                    "Fabric_2"
+                ],
+                "PortId": "5",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p8"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p9",
+                "Label": "EVB-SW0-TE9",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_p9",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p9"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p10",
+                "Label": "EVB-SW0-TE10",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_p10",
+                "Planes": [
+                    "Fabric_4"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p10"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_0",
+                "Key": "p11",
+                "Label": "EVB-SW0-TE11",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_p11",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p11"
+            },
+            {
+                "AdminEnabled": false,
+                "Connector": "RJ45",
+                "Device": "SwitchModule_0",
+                "Key": "p12",
+                "Label": "EVB-SW0-TE12",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_0_p12",
+                "Planes": [
+                    "Fabric_5"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p12"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "x1",
+                "Label": "EVB-SW1-TE1",
+                "Lag": "UPLINK_1",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_x1",
+                "PortId": "10",
+                "Role": "UplinkMember",
+                "Type": "SwitchPort",
+                "VendorPort": "p1"
+            },
+            {
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "x2",
+                "Label": "EVB-SW1-TE2",
+                "Lag": "UPLINK_1",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_x2",
+                "PortId": "11",
+                "Role": "UplinkMember",
+                "Type": "SwitchPort",
+                "VendorPort": "p2"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p3",
+                "Label": "EVB-SW1-TE3",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_p3",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p3"
+            },
+            {
+                "Connector": "Internal",
+                "Device": "SwitchModule_1",
+                "Key": "m1",
+                "Label": "EVB-SW1-TE4",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_m1",
+                "Planes": [
+                    "Fabric_3",
+                    "Fabric_0",
+                    "Fabric_1"
+                ],
+                "PortId": "MGMT",
+                "Reserved": true,
+                "Role": "BmcLink",
+                "Type": "SwitchPort",
+                "VendorPort": "p4"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p5",
+                "Label": "EVB-SW1-TE5",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_p5",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p5"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p6",
+                "Label": "EVB-SW1-TE6",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_p6",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "3",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p6"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p7",
+                "Label": "EVB-SW1-TE7",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_p7",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "4",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p7"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p8",
+                "Label": "EVB-SW1-TE8",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_p8",
+                "Planes": [
+                    "Fabric_3"
+                ],
+                "PortId": "5",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p8"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p9",
+                "Label": "EVB-SW1-TE9",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_p9",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p9"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p10",
+                "Label": "EVB-SW1-TE10",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_p10",
+                "Planes": [
+                    "Fabric_0"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p10"
+            },
+            {
+                "Connector": "Cartridge",
+                "Device": "SwitchModule_1",
+                "Key": "p11",
+                "Label": "EVB-SW1-TE11",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_p11",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "1",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p11"
+            },
+            {
+                "AdminEnabled": false,
+                "Connector": "RJ45",
+                "Device": "SwitchModule_1",
+                "Key": "p12",
+                "Label": "EVB-SW1-TE12",
+                "MaxSpeedMbps": 10000,
+                "Name": "SwitchModule_1_p12",
+                "Planes": [
+                    "Fabric_1"
+                ],
+                "PortId": "2",
+                "Role": "Endpoint",
+                "Type": "SwitchPort",
+                "VendorPort": "p12"
+            },
+            {
+                "Carries": [
+                    "Fabric_2",
+                    "Fabric_4",
+                    "Fabric_5"
+                ],
+                "Device": "SwitchModule_0",
+                "LacpMode": "Static",
+                "Members": [
+                    "x1",
+                    "x2"
+                ],
+                "MinLinks": 1,
+                "Name": "UPLINK_0",
+                "Type": "SwitchUplink"
+            },
+            {
+                "Carries": [
+                    "Fabric_3",
+                    "Fabric_0",
+                    "Fabric_1"
+                ],
+                "Device": "SwitchModule_1",
+                "LacpMode": "Static",
+                "Members": [
+                    "x1",
+                    "x2"
+                ],
+                "MinLinks": 1,
+                "Name": "UPLINK_1",
+                "Type": "SwitchUplink"
+            }
+        ],
+        "Name": "Baseboard",
+        "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^RMNA_EVB$'})",
+        "Type": "Board"
+    }
+]

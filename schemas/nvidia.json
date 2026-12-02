@@ -19,6 +19,294 @@
             },
             "required": ["Name", "Type"],
             "type": "object"
+        },
+        "SwitchDevice": {
+            "description": "RMNA switch record in a board file, read by switch-manager: one switch ASIC. Its management links, ports, planes and uplinks are the SwitchLink, SwitchPort, SwitchPlane and SwitchUplink records. Values every board shares (link baud, MTU, service port, allowed ports, LCP echo, config file paths and the switch policy) are switch-manager code defaults and are not in the records.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Adapter": {
+                    "type": "string",
+                    "enum": ["Realtek"]
+                },
+                "Index": {
+                    "type": "integer"
+                },
+                "Name": {
+                    "type": "string"
+                },
+                "PrettyName": {
+                    "type": "string"
+                },
+                "RootOfTrust": {
+                    "type": "object",
+                    "properties": {
+                        "Mcu": {
+                            "type": "string"
+                        },
+                        "ComponentIdentifier": {
+                            "type": "integer"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "SharedPortsPlane": {
+                    "type": "string"
+                },
+                "Transport": {
+                    "type": "object",
+                    "properties": {
+                        "Kind": {
+                            "type": "string"
+                        },
+                        "Link": {
+                            "type": "string"
+                        },
+                        "TlsName": {
+                            "type": "string"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "Type": {
+                    "const": "SwitchDevice"
+                }
+            },
+            "required": [
+                "Adapter",
+                "Index",
+                "Name",
+                "PrettyName",
+                "SharedPortsPlane",
+                "Transport",
+                "Type"
+            ]
+        },
+        "SwitchLink": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "BootCompleteGpio": {
+                    "type": "string"
+                },
+                "Device": {
+                    "type": "string"
+                },
+                "Interface": {
+                    "type": "string"
+                },
+                "Link": {
+                    "type": "string"
+                },
+                "LocalAddress": {
+                    "type": "string"
+                },
+                "Name": {
+                    "type": "string"
+                },
+                "Path": {
+                    "type": "object",
+                    "properties": {
+                        "Lstp": {
+                            "type": "string"
+                        },
+                        "LstpChannel": {
+                            "type": "integer"
+                        },
+                        "Direct": {
+                            "type": "string"
+                        }
+                    },
+                    "additionalProperties": false
+                },
+                "PeerAddress": {
+                    "type": "string"
+                },
+                "Type": {
+                    "const": "SwitchLink"
+                }
+            },
+            "required": [
+                "Device",
+                "Interface",
+                "Link",
+                "LocalAddress",
+                "Name",
+                "Path",
+                "PeerAddress",
+                "Type"
+            ]
+        },
+        "SwitchPlane": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "BmcAttached": {
+                    "type": "boolean"
+                },
+                "Device": {
+                    "type": "string"
+                },
+                "EndpointMacLimit": {
+                    "type": "integer"
+                },
+                "Forwarding": {
+                    "type": "string",
+                    "enum": ["ForwardingSets", "Isolation"]
+                },
+                "Name": {
+                    "type": "string"
+                },
+                "PrettyName": {
+                    "type": "string"
+                },
+                "QosRole": {
+                    "type": "string",
+                    "enum": ["Control", "Management"]
+                },
+                "Type": {
+                    "const": "SwitchPlane"
+                },
+                "Vlan": {
+                    "type": "integer"
+                }
+            },
+            "required": [
+                "BmcAttached",
+                "Device",
+                "Forwarding",
+                "Name",
+                "PrettyName",
+                "QosRole",
+                "Type",
+                "Vlan"
+            ]
+        },
+        "SwitchPort": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "AdminEnabled": {
+                    "type": "boolean"
+                },
+                "BlockedFrom": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "Connector": {
+                    "type": "string",
+                    "enum": ["Cartridge", "Internal", "RJ45"]
+                },
+                "Device": {
+                    "type": "string"
+                },
+                "Isolated": {
+                    "type": "boolean"
+                },
+                "Key": {
+                    "type": "string"
+                },
+                "Label": {
+                    "type": "string"
+                },
+                "Lag": {
+                    "type": "string"
+                },
+                "MacLimit": {
+                    "type": "integer"
+                },
+                "MaxSpeedMbps": {
+                    "type": "integer"
+                },
+                "Name": {
+                    "type": "string"
+                },
+                "Peer": {
+                    "type": "string"
+                },
+                "Planes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "PortId": {
+                    "type": "string"
+                },
+                "PortType": {
+                    "type": "string"
+                },
+                "Reserved": {
+                    "type": "boolean"
+                },
+                "Role": {
+                    "type": "string",
+                    "enum": ["BmcLink", "Endpoint", "UplinkMember"]
+                },
+                "Type": {
+                    "const": "SwitchPort"
+                },
+                "VendorPort": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "Connector",
+                "Device",
+                "Key",
+                "Label",
+                "MaxSpeedMbps",
+                "Name",
+                "PortId",
+                "Role",
+                "Type",
+                "VendorPort"
+            ]
+        },
+        "SwitchUplink": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Carries": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "Device": {
+                    "type": "string"
+                },
+                "LacpMode": {
+                    "type": "string",
+                    "enum": ["Static"]
+                },
+                "Members": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "MinLinks": {
+                    "type": "integer"
+                },
+                "Name": {
+                    "type": "string"
+                },
+                "Type": {
+                    "const": "SwitchUplink"
+                }
+            },
+            "required": [
+                "Carries",
+                "Device",
+                "LacpMode",
+                "Members",
+                "MinLinks",
+                "Name",
+                "Type"
+            ]
         }
     }
 }

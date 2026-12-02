@@ -1,0 +1,22 @@
+{
+    "BmcName": "BMC_0",
+    "Name": "Nvidia VRU RMNA BMC",
+    "NamePrefix": "",
+    "PlatformExposes": [
+        {
+            "Name": "DevicePrefix",
+            "Prefix": "MGX_",
+            "Type": "DevicePrefix"
+        },
+        {
+            "Board": "RMNA_Porto",
+            "Instance": 0,
+            "Name": "RMNA_Porto_0",
+            "Type": "NvBoard",
+            "UsbPort": "1",
+            "UsbRootHubPath": "/sys/devices/platform/soc@14000000/14123000.usb"
+        }
+    ],
+    "Probe": "TRUE",
+    "Type": "Platform"
+}

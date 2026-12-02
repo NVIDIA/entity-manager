@@ -554,6 +554,26 @@
                     "$ref": "nvidia_topology.json#/$defs/NvDevice"
                 },
                 {
+                    "$comment": "downstream-only: RMNA switch record in a board file, consumed by switch-manager.",
+                    "$ref": "nvidia.json#/$defs/SwitchDevice"
+                },
+                {
+                    "$comment": "downstream-only: RMNA switch record in a board file, consumed by switch-manager.",
+                    "$ref": "nvidia.json#/$defs/SwitchLink"
+                },
+                {
+                    "$comment": "downstream-only: RMNA switch record in a board file, consumed by switch-manager.",
+                    "$ref": "nvidia.json#/$defs/SwitchPlane"
+                },
+                {
+                    "$comment": "downstream-only: RMNA switch record in a board file, consumed by switch-manager.",
+                    "$ref": "nvidia.json#/$defs/SwitchPort"
+                },
+                {
+                    "$comment": "downstream-only: RMNA switch record in a board file, consumed by switch-manager.",
+                    "$ref": "nvidia.json#/$defs/SwitchUplink"
+                },
+                {
                     "$comment": "downstream-only: per-device diagnostic dump capability advertisement in an entity file, consumed by the dump manager.",
                     "$ref": "platform/dump.json#/$defs/Dump"
                 },

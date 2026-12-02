@@ -600,6 +600,8 @@
                         "HPM_HMC_VRNVL",
                         "HPM_HMC_VRUNVL",
                         "IO_Board_CX9",
+                        "RMNA_EVB",
+                        "RMNA_Porto",
                         "SWB_QM4",
                         "SWB_QM4_AST2700",
                         "Storage_Backplane_P4546"

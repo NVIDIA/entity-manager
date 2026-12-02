@@ -1,0 +1,80 @@
+{
+    "policies": {
+        "SwitchPolicy": {
+            "what": "Change the switch-wide behaviour switch-manager configures on every switch ASIC: control-plane DSCP and queue, management ingress policer, storm control, endpoint MAC limits, MAC aging and LLDP timers.",
+            "ifAbsent": "switch-manager applies its defaults, which are the values listed here (RMNA System Architecture spec).",
+            "options": {
+                "ControlDscpDefault": {
+                    "type": "number",
+                    "default": 46,
+                    "minimum": 0
+                },
+                "ControlHighQueue": {
+                    "type": "number",
+                    "default": 6,
+                    "minimum": 0
+                },
+                "EndpointMacLimit": {
+                    "type": "number",
+                    "default": 4,
+                    "minimum": 0
+                },
+                "LldpTxIntervalSeconds": {
+                    "type": "number",
+                    "default": 30,
+                    "minimum": 0
+                },
+                "MacAgingSeconds": {
+                    "type": "number",
+                    "default": 300,
+                    "minimum": 0
+                },
+                "MacLimitAction": {
+                    "type": "string",
+                    "default": "Restrict",
+                    "enum": ["Restrict"]
+                },
+                "ManagementIngressPolicerKbps": {
+                    "type": "number",
+                    "default": 100000,
+                    "minimum": 0
+                },
+                "StormAction": {
+                    "type": "string",
+                    "default": "Drop",
+                    "enum": ["Drop"]
+                },
+                "StormAggregateBroadcastKbps": {
+                    "type": "number",
+                    "default": 10240,
+                    "minimum": 0
+                },
+                "StormAggregateUnknownMulticastKbps": {
+                    "type": "number",
+                    "default": 10240,
+                    "minimum": 0
+                },
+                "StormAggregateUnknownUnicastKbps": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0
+                },
+                "StormBroadcastKbps": {
+                    "type": "number",
+                    "default": 1024,
+                    "minimum": 0
+                },
+                "StormUnknownMulticastKbps": {
+                    "type": "number",
+                    "default": 1024,
+                    "minimum": 0
+                },
+                "StormUnknownUnicastKbps": {
+                    "type": "number",
+                    "default": 0,
+                    "minimum": 0
+                }
+            }
+        }
+    }
+}
