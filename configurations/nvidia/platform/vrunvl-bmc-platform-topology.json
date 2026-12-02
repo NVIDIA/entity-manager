@@ -6,6 +6,13 @@
         "NamePrefix": "",
         "PlatformExposes": [
             {
+                "Address": "0002:a0:00.0",
+                "Interface": "mctppci0",
+                "Name": "MCTPPCIe_Device",
+                "PollingInterval": "1",
+                "Type": "MCTPPCIeTarget"
+            },
+            {
                 "Board": "HPM_BMC_VRUNVL",
                 "Instance": 0,
                 "Name": "ProcessorModule_0",
