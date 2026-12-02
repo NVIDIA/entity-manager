@@ -172,7 +172,9 @@
         "Probe": [
             "FOUND('Nvidia VR-NVL72 BMC AST2600 vHMC host')",
             "AND",
-            "xyz.openbmc_project.FruDevice({'BUS': 1, 'ADDRESS': 80})"
+            "xyz.openbmc_project.FruDevice({'BUS': 1, 'ADDRESS': 80})",
+            "OR",
+            "xyz.openbmc_project.FruDevice({'BUS': 10, 'ADDRESS': 80})"
         ],
         "Type": "FRU_EEPROM",
         "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {
@@ -194,7 +196,9 @@
         "Probe": [
             "FOUND('Nvidia VR-NVL72 BMC AST2600 vHMC host')",
             "AND",
-            "xyz.openbmc_project.FruDevice({'BUS': 3, 'ADDRESS': 80})"
+            "xyz.openbmc_project.FruDevice({'BUS': 3, 'ADDRESS': 80})",
+            "OR",
+            "xyz.openbmc_project.FruDevice({'BUS': 12, 'ADDRESS': 80})"
         ],
         "Type": "FRU_EEPROM",
         "xyz.openbmc_project.Inventory.Decorator.I2CDevice": {

@@ -406,6 +406,7 @@ configs = [
     'nvidia/platform/vrnvl-hmc-ast2700-platform-topology.json',
     'nvidia/platform/vrnvl-mgx-bmc-platform-topology.json',
     'nvidia/platform/vrnvl-platform-policy.json',
+    'nvidia/platform/vrnvl-vhmc-ast2700-platform-topology.json',
     'nvidia/platform/vrnvl-vhmc-pg556-platform-policy.json',
     'nvidia/platform/vrnvl-vhmc-pg556-platform-topology.json',
     'nvidia/platform/vrnvl-vhmc-platform-topology.json',
