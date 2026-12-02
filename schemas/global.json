@@ -406,6 +406,10 @@
                     "type": "integer",
                     "minimum": 0
                 },
+                "Model": {
+                    "description": "$Platform.Model: product model of the platform, the Asset Model of its top chassis.",
+                    "type": "string"
+                },
                 "NamePrefix": {
                     "description": "$Platform.NamePrefix: prefix of the platform's device and firmware names (e.g. HGX_).",
                     "type": "string",

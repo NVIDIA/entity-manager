@@ -1,6 +1,7 @@
 [
     {
         "BmcName": "HGX_BMC_0",
+        "Model": "VRU NVL72",
         "Name": "Nvidia VRU-NVL72 HMC",
         "NamePrefix": "HGX_",
         "PlatformExposes": [

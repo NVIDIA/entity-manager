@@ -9,7 +9,7 @@
         "Type": "Chassis",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "NVIDIA",
-            "Model": "VR NVL72",
+            "Model": "$Platform.Model",
             "PartNumber": "NOT_SUPPORTED",
             "SerialNumber": "NOT_SUPPORTED"
         },
@@ -42,7 +42,7 @@
         "Type": "Module",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "NVIDIA",
-            "Model": "VR NVL72",
+            "Model": "$Platform.Model",
             "PartNumber": "NOT_SUPPORTED",
             "SerialNumber": "NOT_SUPPORTED"
         },
@@ -139,7 +139,7 @@
         },
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "$BOARD_MANUFACTURER",
-            "Model": "VR NVL72",
+            "Model": "$Platform.Model",
             "Name": "HGX Baseboard",
             "PartNumber": "$BOARD_PART_NUMBER",
             "SerialNumber": "$BOARD_SERIAL_NUMBER"

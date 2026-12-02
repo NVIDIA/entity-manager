@@ -1,6 +1,7 @@
 [
     {
         "BmcName": "HGX_BMC_0",
+        "Model": "VR NVL72",
         "Name": "Nvidia VR-NVL144 HMC AST2700",
         "NamePrefix": "HGX_",
         "PlatformExposes": [
