@@ -1,0 +1,16 @@
+[
+    {
+        "BmcName": "BMC_0",
+        "Name": "Nvidia SPC6 AST2700 Switch BMC",
+        "NamePrefix": "",
+        "PlatformExposes": [
+            {
+                "Name": "DevicePrefix",
+                "Prefix": "MGX_",
+                "Type": "DevicePrefix"
+            }
+        ],
+        "Probe": "TRUE",
+        "Type": "Platform"
+    }
+]

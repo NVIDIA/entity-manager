@@ -45,6 +45,8 @@
             "FOUND('Nvidia NVL144 AST2700 Switch BMC')",
             "OR",
             "FOUND('Nvidia SPC6 AST2700 Switch BMC')",
+            "OR",
+            "FOUND('Nvidia SPC6 AST2700 Switch BMC with NVSwitch SMA')",
             "AND",
             "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80})"
         ],
@@ -102,6 +104,8 @@
         "Name": "BMC_0",
         "Probe": [
             "FOUND('Nvidia SPC6 AC AST2700 Switch BMC')",
+            "OR",
+            "FOUND('Nvidia VRU AST2700 Switch BMC')",
             "AND",
             "xyz.openbmc_project.FruDevice({'BUS': 4, 'ADDRESS': 80})"
         ],

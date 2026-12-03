@@ -1,0 +1,84 @@
+[
+    {
+        "BmcName": "BMC_0",
+        "Name": "Nvidia VRU AST2700 Switch BMC",
+        "NamePrefix": "",
+        "PlatformExposes": [
+            {
+                "Name": "DevicePrefix",
+                "Prefix": "MGX_",
+                "Type": "DevicePrefix"
+            },
+            {
+                "Name": "MCTPVROT_0",
+                "SupportedDumps": [
+                    "RoT"
+                ],
+                "Type": "Dump"
+            },
+            {
+                "EID": 71,
+                "Generation": "vru",
+                "Instance": 0,
+                "Kind": "nvswitch_sma",
+                "Name": "SMA_0",
+                "Transport": {
+                    "Medium": "usb",
+                    "Port": "1",
+                    "RootHubPath": "/sys/devices/platform/soc@14000000/14123000.usb"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": 69,
+                "Generation": "vru",
+                "Instance": 1,
+                "Kind": "nvswitch_sma",
+                "Name": "SMA_1",
+                "Transport": {
+                    "Medium": "usb",
+                    "Port": "1.1",
+                    "RootHubPath": "/sys/devices/platform/soc@10000000/12063000.usb"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": 70,
+                "Generation": "vru",
+                "Instance": 2,
+                "Kind": "nvswitch_sma",
+                "Name": "SMA_2",
+                "Transport": {
+                    "Medium": "usb",
+                    "Port": "1.2",
+                    "RootHubPath": "/sys/devices/platform/soc@10000000/12063000.usb"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "Components": [
+                    {
+                        "AssociationBackward": [
+                            "activation"
+                        ],
+                        "AssociationEndpoint": [
+                            "/xyz/openbmc_project/inventory/system/component/CPU_0"
+                        ],
+                        "AssociationForward": [
+                            "inventory"
+                        ],
+                        "ComponentIdentifier": 0,
+                        "Manufacturer": "NVIDIA",
+                        "Name": "FW_CPU_0"
+                    }
+                ],
+                "MCTPTargetName": "MCTPVROT_0",
+                "Name": "VRoT_CPU_0_PLDM",
+                "StaticEID": 100,
+                "Type": "PLDMFirmwareDevice"
+            }
+        ],
+        "Probe": "TRUE",
+        "Type": "Platform"
+    }
+]

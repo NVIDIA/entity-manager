@@ -1,0 +1,94 @@
+[
+    {
+        "BmcName": "BMC_0",
+        "Name": "Nvidia SPC6 AST2700 Switch BMC with NVSwitch SMA",
+        "NamePrefix": "",
+        "PlatformExposes": [
+            {
+                "Name": "DevicePrefix",
+                "Prefix": "MGX_",
+                "Type": "DevicePrefix"
+            },
+            {
+                "EID": 69,
+                "Generation": "vr",
+                "Instance": 0,
+                "Kind": "nvswitch_sma",
+                "Name": "SMA_0",
+                "Transport": {
+                    "Medium": "usb",
+                    "Port": "1",
+                    "RootHubPath": "/sys/devices/platform/soc@14000000/14123000.usb"
+                },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": 70,
+                "Generation": "vr",
+                "Instance": 1,
+                "Kind": "nvswitch_sma",
+                "Name": "SMA_1",
+                "Transport": {
+                    "Medium": "usb",
+                    "PoolEndEID": "53",
+                    "PoolStartEID": "53",
+                    "Port": "1",
+                    "RootHubPath": "/sys/devices/platform/soc@10000000/12063000.usb"
+                },
+                "Type": "NvDevice"
+            }
+        ],
+        "Probe": "TRUE",
+        "Type": "Platform"
+    },
+    {
+        "Exposes": [
+            {
+                "ConnectsToName": "SMA_0",
+                "DeviceAddress": "MCTP:69",
+                "DeviceType": "ROT",
+                "Name": "IRoT_SMA_0",
+                "Type": "PlatformDevice"
+            },
+            {
+                "ConnectsToName": "SMA_1",
+                "DeviceAddress": "MCTP:70",
+                "DeviceType": "ROT",
+                "Name": "IRoT_SMA_1",
+                "Type": "PlatformDevice"
+            }
+        ],
+        "Name": "Magnetar_Devices",
+        "Probe": "FOUND('Nvidia SPC6 AST2700 Switch BMC with NVSwitch SMA')",
+        "Type": "NvDevice"
+    },
+    {
+        "Name": "MCTP_XROT_DEV2",
+        "PlatformExposes": [
+            {
+                "Interface": "mctpvrot0",
+                "Name": "MCTPVROT_0",
+                "PollingInterval": "15",
+                "StaticEndpointID": "100",
+                "Type": "MCTPXROTTarget"
+            },
+            {
+                "Components": [
+                    {
+                        "ComponentIdentifier": 250,
+                        "Name": "VROT_0"
+                    }
+                ],
+                "MCTPTargetName": "MCTPVROT_0",
+                "Name": "VROT_0_PLDM",
+                "Type": "PLDMFirmwareDevice"
+            }
+        ],
+        "Probe": [
+            "au.com.codeconstruct.MCTP.Interface1({'Interface': 'mctpvrot0'})",
+            "AND",
+            "FOUND('Nvidia SPC6 AST2700 Switch BMC with NVSwitch SMA')"
+        ],
+        "Type": "Platform"
+    }
+]

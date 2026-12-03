@@ -5,6 +5,11 @@
         "NamePrefix": "",
         "PlatformExposes": [
             {
+                "Name": "DevicePrefix",
+                "Prefix": "MGX_",
+                "Type": "DevicePrefix"
+            },
+            {
                 "Board": "SWB_QM4_AST2700",
                 "Instance": 0,
                 "Name": "SWB_Site_0",

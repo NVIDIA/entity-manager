@@ -1,0 +1,24 @@
+[
+    {
+        "Exposes": [
+            {
+                "BridgeName": "$Bridge",
+                "Name": "$Name",
+                "PoolIndex": "$PoolIndex",
+                "Type": "MCTPBridgePoolDevice"
+            },
+            {
+                "Disable": [],
+                "EID": "$EID",
+                "InstanceNumber": "$Instance",
+                "Kind": "nvswitch",
+                "Name": "NSM_Telemetry",
+                "ParameterOverrides": {},
+                "Type": "NSM_Telemetry"
+            }
+        ],
+        "Name": "$Name",
+        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^nvswitch$', 'Generation': 'vru'})",
+        "Type": "NvDevice"
+    }
+]
