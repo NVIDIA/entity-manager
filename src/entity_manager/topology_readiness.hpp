@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <cstddef>
 #include <map>
 #include <string>
 #include <unordered_set>
@@ -20,10 +21,13 @@
 // starts the next scan, and so on.
 //
 // Once a publish creates no interface that any probe listens to, and no scan
-// is running or queued, nothing more can follow from the records already
-// published. entity-manager then adds the TopologyReadiness interface to the
-// platform object, after every other object of that publish, so a client that
-// receives it has already received every record of the platform.
+// that can add records is running or queued, nothing more can follow from the
+// records already published. A rescan started only because an unrelated
+// service took or dropped a bus name cannot add records, so it does not hold
+// the marker back (see ScanTriggers). entity-manager then adds the
+// TopologyReadiness interface to the platform object, after every other object
+// of that publish, so a client that receives it has already received every
+// record of the platform.
 namespace topology_readiness
 {
 
@@ -34,6 +38,50 @@ inline constexpr const char* interface =
 // it starts another scan.
 bool unlocksMoreRecords(const std::vector<std::string>& createdInterfaces,
                         const std::unordered_set<std::string>& probeInterfaces);
+
+// Counts the rescan triggers that can add records: a probed interface added
+// or removed, a property of a probed object changed, a ReScan call, or a bus
+// name change of a service that hosts a probed interface. Other bus name
+// changes still start a rescan (a static provider may have created its
+// objects before claiming its name), but they are not counted.
+class ScanTriggers
+{
+  public:
+    // A trigger that can add records arrived.
+    void probeTrigger()
+    {
+        ++count;
+    }
+
+    // Taken when a scan starts: the triggers that scan covers.
+    size_t covered() const
+    {
+        return count;
+    }
+
+    // True when a trigger arrived after the scan that covered `scanCovered`
+    // started, so a scan that can add records is running or queued.
+    bool pendingAfter(size_t scanCovered) const
+    {
+        return count != scanCovered;
+    }
+
+    // A service that hosts a probed interface, as the mapper reported it.
+    void providerSeen(const std::string& busName)
+    {
+        providers.insert(busName);
+    }
+
+    // True when a bus name change of `busName` can add or remove records.
+    bool nameChangeCanAddRecords(const std::string& busName) const
+    {
+        return providers.contains(busName);
+    }
+
+  private:
+    size_t count = 0;
+    std::unordered_set<std::string> providers;
+};
 
 class Tracker
 {
@@ -48,10 +96,11 @@ class Tracker
 
     // Called at the end of every publish. Returns the platforms (path, config
     // name) whose marker is added now, and stops tracking them.
+    // probeScanPending: a scan that can add records is running or queued.
     std::vector<std::pair<std::string, std::string>> published(
         const std::vector<std::string>& createdInterfaces,
         const std::unordered_set<std::string>& probeInterfaces,
-        bool scanRunningOrQueued);
+        bool probeScanPending);
 
     bool waiting() const
     {

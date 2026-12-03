@@ -9,6 +9,7 @@
 
 #include <gtest/gtest.h>
 
+using topology_readiness::ScanTriggers;
 using topology_readiness::Tracker;
 
 namespace
@@ -138,4 +139,72 @@ TEST(TopologyReadiness, PlatformPostedAgainKeepsItsMarker)
     tracker.platformPosted(platformPath, platformName);
     EXPECT_FALSE(tracker.waiting());
     EXPECT_TRUE(tracker.published({}, probeInterfaces, false).empty());
+}
+
+TEST(TopologyReadiness, NameChangeOfUnrelatedServiceDoesNotHoldMarker)
+{
+    ScanTriggers triggers;
+    triggers.providerSeen("xyz.openbmc_project.FruDevice");
+
+    EXPECT_FALSE(
+        triggers.nameChangeCanAddRecords("xyz.openbmc_project.Time.Manager"));
+    EXPECT_TRUE(
+        triggers.nameChangeCanAddRecords("xyz.openbmc_project.FruDevice"));
+
+    // The last scan covered every trigger. A rescan queued by an unrelated
+    // name change adds no trigger, so the marker is not held back.
+    Tracker tracker;
+    tracker.platformPosted(platformPath, platformName);
+    const size_t covered = triggers.covered();
+    EXPECT_FALSE(triggers.pendingAfter(covered));
+    EXPECT_EQ(tracker
+                  .published(entityPublish, probeInterfaces,
+                             triggers.pendingAfter(covered))
+                  .size(),
+              1U);
+}
+
+TEST(TopologyReadiness, NameChangeOfProbeProviderHoldsMarker)
+{
+    ScanTriggers triggers;
+    triggers.providerSeen("xyz.openbmc_project.FruDevice");
+
+    Tracker tracker;
+    tracker.platformPosted(platformPath, platformName);
+    const size_t covered = triggers.covered();
+
+    // fru-device restarts while the publish is under way.
+    if (triggers.nameChangeCanAddRecords("xyz.openbmc_project.FruDevice"))
+    {
+        triggers.probeTrigger();
+    }
+    EXPECT_TRUE(triggers.pendingAfter(covered));
+    EXPECT_TRUE(tracker
+                    .published(entityPublish, probeInterfaces,
+                               triggers.pendingAfter(covered))
+                    .empty());
+
+    // The rescan that covers it publishes nothing new: the marker follows.
+    const size_t rescanCovered = triggers.covered();
+    EXPECT_EQ(tracker
+                  .published({}, probeInterfaces,
+                             triggers.pendingAfter(rescanCovered))
+                  .size(),
+              1U);
+}
+
+TEST(TopologyReadiness, ProbeTriggerDuringScanHoldsMarker)
+{
+    ScanTriggers triggers;
+    Tracker tracker;
+    tracker.platformPosted(platformPath, platformName);
+
+    const size_t covered = triggers.covered();
+    // A probed interface appears after the scan started.
+    triggers.probeTrigger();
+    EXPECT_TRUE(tracker
+                    .published(entityPublish, probeInterfaces,
+                               triggers.pendingAfter(covered))
+                    .empty());
+    EXPECT_TRUE(tracker.waiting());
 }

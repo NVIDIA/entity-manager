@@ -40,10 +40,10 @@ void Tracker::recordRemoved(const std::string& configName)
 std::vector<std::pair<std::string, std::string>> Tracker::published(
     const std::vector<std::string>& createdInterfaces,
     const std::unordered_set<std::string>& probeInterfaces,
-    bool scanRunningOrQueued)
+    bool probeScanPending)
 {
     std::vector<std::pair<std::string, std::string>> ready;
-    if (pending.empty() || scanRunningOrQueued ||
+    if (pending.empty() || probeScanPending ||
         unlocksMoreRecords(createdInterfaces, probeInterfaces))
     {
         return ready;

@@ -106,6 +106,10 @@ static void processDbusObjects(
 
         for (const auto& [busname, ifaces] : object)
         {
+            // Nvidia Added Code Start
+            // A bus name change of this service can add or remove records.
+            scan->_em.readinessTriggers.providerSeen(busname);
+            // Nvidia Added Code End
             for (const std::string& iface : ifaces)
             {
                 // The 3 default org.freedeskstop interfaces (Peer,

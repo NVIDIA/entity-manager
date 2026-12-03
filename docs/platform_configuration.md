@@ -31,7 +31,11 @@ more entities.
    `xyz.openbmc_project.Configuration.TopologyReadiness` to the platform
    topology object, after every other object of that publish. A daemon that
    receives it has received every record of the platform (see
-   `src/entity_manager/topology_readiness.hpp`).
+   `src/entity_manager/topology_readiness.hpp`). Only a rescan that can add
+   records holds it back: one triggered by a probed interface, a property of a
+   probed object, a `ReScan` call or a bus name change of a service that hosts a
+   probed interface. A rescan triggered by another service taking or dropping
+   its bus name does not.
 
 They allow exposing configuration that can't be described against a single
 entity. One example is configuration for MCTP over USB networks, which can

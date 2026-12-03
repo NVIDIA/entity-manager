@@ -79,6 +79,9 @@ EntityManager::EntityManager(
 
     entityIface = objServer.add_interface(emDbusPath, emDbusName);
     entityIface->register_method("ReScan", [this]() {
+        // Nvidia Added Code Start
+        readinessTriggers.probeTrigger();
+        // Nvidia Added Code End
         propertiesChangedCallback();
     });
     dbus_interface::tryIfaceInitialize(entityIface);
@@ -821,7 +824,7 @@ void EntityManager::publishNewConfiguration(
     // https://discord.com/channels/775381525260664832/867820390406422538/958048437729910854
     //
     // NOLINTNEXTLINE(performance-unnecessary-value-param)
-    const nlohmann::json newConfiguration)
+    const nlohmann::json newConfiguration, size_t probeTriggersCovered)
 {
     loadOverlays(newConfiguration, io);
 
@@ -832,7 +835,8 @@ void EntityManager::publishNewConfiguration(
         }
     });
 
-    boost::asio::post(io, [this, &instance, count, &timer, newConfiguration]() {
+    boost::asio::post(io, [this, &instance, count, &timer, newConfiguration,
+                           probeTriggersCovered]() {
         // Nvidia Added Code Start
         // Only the interfaces of this publish count for topology readiness.
         dbus_interface.takeCreatedInterfaces();
@@ -843,13 +847,13 @@ void EntityManager::publishNewConfiguration(
             startRemovedTimer(timer);
         }
         // Nvidia Added Code Start
-        publishTopologyReadiness(count != instance);
+        publishTopologyReadiness(probeTriggersCovered);
         // Nvidia Added Code End
     });
 }
 
 // Nvidia Added Code Start
-void EntityManager::publishTopologyReadiness(bool scanQueued)
+void EntityManager::publishTopologyReadiness(size_t probeTriggersCovered)
 {
     if (!topologyReadiness.waiting())
     {
@@ -858,11 +862,12 @@ void EntityManager::publishTopologyReadiness(bool scanQueued)
 
     // A created interface that a probe names means entity-manager's own
     // InterfacesAdded starts another scan, which can publish more records of
-    // the platform. Wait for the publish of that scan.
-    for (const auto& [path, configName] :
-         topologyReadiness.published(dbus_interface.takeCreatedInterfaces(),
-                                     configuration.probeInterfaces,
-                                     propertiesChangedInProgress || scanQueued))
+    // the platform. Wait for the publish of that scan. A scan started only by
+    // an unrelated bus name change cannot add records and is not waited for.
+    for (const auto& [path, configName] : topologyReadiness.published(
+             dbus_interface.takeCreatedInterfaces(),
+             configuration.probeInterfaces,
+             readinessTriggers.pendingAfter(probeTriggersCovered)))
     {
         // Added last, owned by the platform record: it is removed with it.
         auto iface = dbus_interface.createInterface(
@@ -903,13 +908,18 @@ void EntityManager::propertiesChangedCallbackDebounced(
 
     lg2::debug("properties changed callback in progress");
 
+    // Nvidia Added Code Start
+    const size_t probeTriggersCovered = readinessTriggers.covered();
+    // Nvidia Added Code End
+
     nlohmann::json oldConfiguration = systemConfiguration;
     auto missingConfigurations = std::make_shared<nlohmann::json>();
     *missingConfigurations = systemConfiguration;
 
     auto perfScan = std::make_shared<scan::PerformScan>(
         *this, *missingConfigurations, configuration.configurations, io,
-        [this, count, oldConfiguration, missingConfigurations]() {
+        [this, count, oldConfiguration, missingConfigurations,
+         probeTriggersCovered]() {
             // this is something that since ac has been applied to the
             // bmc we saw, and we no longer see it
             bool powerOff = !powerStatus.isPowerOn();
@@ -928,10 +938,11 @@ void EntityManager::propertiesChangedCallbackDebounced(
 
             propertiesChangedInProgress = false;
 
-            boost::asio::post(io, [this, newConfiguration, count] {
+            boost::asio::post(io, [this, newConfiguration, count,
+                                   probeTriggersCovered] {
                 publishNewConfiguration(std::ref(propertiesChangedInstance),
                                         count, std::ref(propertiesChangedTimer),
-                                        newConfiguration);
+                                        newConfiguration, probeTriggersCovered);
             });
         });
     perfScan->run();
@@ -1035,7 +1046,12 @@ void EntityManager::registerCallback(const sdbusplus::object_path& path)
     lg2::debug("creating PropertiesChanged match on {PATH}", "PATH", path);
 
     std::function<void(sdbusplus::message_t & message)> eventHandler =
-        [&](sdbusplus::message_t&) { propertiesChangedCallback(); };
+        [&](sdbusplus::message_t&) {
+            // Nvidia Added Code Start
+            readinessTriggers.probeTrigger();
+            // Nvidia Added Code End
+            propertiesChangedCallback();
+        };
 
     sdbusplus::match match(
         static_cast<sdbusplus::bus_t&>(*systemBus),
@@ -1065,6 +1081,15 @@ void EntityManager::initFilters(
                 return;
             }
 
+            // Nvidia Added Code Start
+            // Only a service that hosts a probed interface can add or remove
+            // records; the rescan of any other name change does not hold the
+            // TopologyReadiness marker back.
+            if (readinessTriggers.nameChangeCanAddRecords(name))
+            {
+                readinessTriggers.probeTrigger();
+            }
+            // Nvidia Added Code End
             propertiesChangedCallback();
         });
 
@@ -1076,6 +1101,9 @@ void EntityManager::initFilters(
         [this, probeInterfaces](sdbusplus::message_t& msg) {
             if (iaContainsProbeInterface(msg, probeInterfaces))
             {
+                // Nvidia Added Code Start
+                readinessTriggers.probeTrigger();
+                // Nvidia Added Code End
                 propertiesChangedCallback();
             }
         });
@@ -1091,6 +1119,9 @@ void EntityManager::initFilters(
             {
                 // Clean up match on probe interface removal to avoid leaks
                 dbusMatches.erase(path);
+                // Nvidia Added Code Start
+                readinessTriggers.probeTrigger();
+                // Nvidia Added Code End
                 propertiesChangedCallback();
             }
         });

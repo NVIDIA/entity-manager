@@ -48,6 +48,12 @@ class EntityManager
     Topology topology;
     boost::asio::io_context& io;
 
+    // Nvidia Added Code Start
+    // Rescan triggers that can add records, for topology readiness. The scan
+    // reports the services that host probed interfaces.
+    topology_readiness::ScanTriggers readinessTriggers;
+    // Nvidia Added Code End
+
     dbus_interface::EMDBusInterface dbus_interface;
 
     power::PowerStatusMonitor powerStatus;
@@ -57,9 +63,13 @@ class EntityManager
         size_t count, const boost::system::error_code& ec);
 
     void registerCallback(const sdbusplus::object_path& path);
-    void publishNewConfiguration(const size_t& instance, size_t count,
-                                 boost::asio::steady_timer& timer,
-                                 nlohmann::json newConfiguration);
+    // Nvidia Added Code Start
+    // probeTriggersCovered: readinessTriggers.covered() when the scan of this
+    // publish started.
+    // Nvidia Added Code End
+    void publishNewConfiguration(
+        const size_t& instance, size_t count, boost::asio::steady_timer& timer,
+        nlohmann::json newConfiguration, size_t probeTriggersCovered);
     void postToDbus(const nlohmann::json& newConfiguration);
     void postProbeConfig(const sdbusplus::object_path& objectPath,
                          const std::string& configName,
@@ -124,7 +134,7 @@ class EntityManager
 
     // Adds TopologyReadiness to the platforms whose records are all
     // published. Called at the end of every publish.
-    void publishTopologyReadiness(bool scanQueued);
+    void publishTopologyReadiness(size_t probeTriggersCovered);
     // Nvidia Added Code End
     boost::asio::steady_timer propertiesChangedTimer;
     size_t propertiesChangedInstance = 0;
