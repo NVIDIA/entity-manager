@@ -54,6 +54,8 @@ namespace fs = std::filesystem;
 constexpr size_t maxFruSize = 512;
 constexpr size_t maxEepromPageIndex = 255;
 constexpr size_t busTimeoutSeconds = 10;
+// Consecutive scan timeouts on one bus before it is excluded from scans.
+constexpr size_t busTimeoutLimit = 3;
 
 constexpr const char* blocklistPath = PACKAGE_DIR "blacklist.json";
 constexpr const char* i2cPcieMappingPath = PACKAGE_DIR "i2cPcieMapping.json";
@@ -68,6 +70,7 @@ constexpr const char* fruDevice16BitDetectMode = FRU_DEVICE_16BITDETECTMODE;
 // TODO Refactor these to not be globals
 // NOLINTBEGIN(cppcoreguidelines-avoid-non-const-global-variables)
 static std::flat_map<size_t, std::optional<std::flat_set<size_t>>> busBlocklist;
+static std::flat_map<size_t, size_t> busTimeoutCount;
 // Downstream: PCIe slot mapping support
 using VariantType = std::variant<uint32_t, std::string>;
 std::unordered_map<uint32_t, VariantType> i2cPcieMappings;
@@ -669,14 +672,20 @@ int getBusFRUs(int file, int first, int last, int bus,
     if (status == std::future_status::timeout)
     {
         lg2::error("Error reading bus {BUS}", "BUS", bus);
-        if (powerIsOn)
+        // A slow scan can be transient. Exclude the bus only when it keeps
+        // timing out, so one bad scan does not hide its FRUs until restart.
+        if (powerIsOn && ++busTimeoutCount[bus] >= busTimeoutLimit)
         {
+            lg2::error("Excluding bus {BUS} after {COUNT} consecutive scan "
+                       "timeouts",
+                       "BUS", bus, "COUNT", busTimeoutLimit);
             busBlocklist[bus] = std::nullopt;
         }
         close(file);
         return -1;
     }
 
+    busTimeoutCount.erase(bus);
     close(file);
     return future.get();
 }
