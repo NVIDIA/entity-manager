@@ -101,6 +101,14 @@ files. The following table describes the template strings currently defined.
 | "$address"      | When the "probe" is successful, this template string is substituted with the (7-bit) I2C address of the FRU device.                                                                                                                  |
 | "$index"        | A run-time enumeration. This template string is substituted with a unique index value when the "probe" command is successful. This allows multiple identical devices (e.g., HSBPs) to exist in a system but each with a unique name. |
 
+A numeric variable followed by arithmetic, as in `"$bus * 8 + 2"`, must end the
+value. To use the result inside a longer string, put the variable, without its
+`$`, and the arithmetic in `$( )`:
+`"BRD$Instance_GPU$(Instance * 2 + 1)_RECOVERY-O"` gives `BRD1_GPU3_RECOVERY-O`
+when `Instance` is 1. If the result is not a number, the property is not
+published; in `Name`, `Type`, `Probe` and the string properties of a record's
+interfaces, the `$( )` is removed and the property is kept.
+
 ## Configuration HowTos
 
 If you're just getting started and your goal is to add sensors dynamically,

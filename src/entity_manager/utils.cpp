@@ -80,7 +80,8 @@ static bool hasLeftOverVar(const std::string& value)
     {
         if (pos + 1 < value.size() &&
             (std::isalpha(static_cast<unsigned char>(value[pos + 1])) != 0 ||
-             value[pos + 1] == '_'))
+             value[pos + 1] == '_' ||
+             value[pos + 1] == '(')) // "$(...)" not evaluated
         {
             return true;
         }
@@ -280,6 +281,15 @@ static std::optional<std::ranges::subrange<std::string::const_iterator>>
 
     const std::ranges::subrange<std::string::const_iterator> searchRange(
         findStart.end(), value.end());
+
+    // "$(...)" ends at its closing parenthesis
+    if (findStart.end() != value.end() && *findStart.end() == '(')
+    {
+        const std::ranges::subrange<std::string::const_iterator> findClose =
+            iFindFirst(searchRange, ")");
+        return std::ranges::subrange<std::string::const_iterator>(
+            findStart.begin(), (findClose) ? findClose.end() : value.end());
+    }
 
     const std::ranges::subrange<std::string::const_iterator> findSpace =
         iFindFirst(searchRange, " ");
@@ -510,6 +520,8 @@ static std::optional<DBusValueVariant> templateCharReplaceLoop(
 static std::optional<DBusValueVariant> templateCharReplaceStr(
     std::string& str, const DBusInterface& interface, size_t index,
     const std::optional<std::string>& replaceStr, bool& keepAsString);
+static void replaceInlineExpressions(
+    std::string& str, const DBusInterface& interface, size_t index);
 
 // The keys of an object are template targets too: the maps of a PLDMDevice
 // item are keyed by names built from $Name or $Instance.
@@ -591,6 +603,8 @@ static std::optional<DBusValueVariant> templateCharReplaceStr(
     {
         replaceAll(str, *replaceStr, std::to_string(index));
     }
+
+    replaceInlineExpressions(str, interface, index);
 
     templateCharReplaceOneProperty(str, "index", index, ret, keepAsString);
 
@@ -677,5 +691,51 @@ std::string getExposesKey(const nlohmann::json& config)
         return "PlatformExposes";
     }
     return "Exposes";
+}
+
+// "$(Var op number ...)" is replaced by its result anywhere in a string: the
+// plain "$Var op number" form must end the value.
+static void replaceInlineExpressions(
+    std::string& str, const DBusInterface& interface, size_t index)
+{
+    size_t start = 0;
+    while ((start = str.find("$(", start)) != std::string::npos)
+    {
+        const size_t close = str.find(')', start);
+        if (close == std::string::npos)
+        {
+            return;
+        }
+        std::string inner = str.substr(start + 2, close - start - 2);
+        // Each operator needs a number after it: "Var * 2 +" is malformed.
+        static const std::regex form(R"(\w+( [-+*/%] -?\d+)*)");
+        std::string expr;
+        if (std::regex_match(inner, form))
+        {
+            expr = templateChar + inner;
+            bool keepAsString = false;
+            try
+            {
+                templateCharReplaceStr(expr, interface, index, std::nullopt,
+                                       keepAsString);
+            }
+            catch (const std::exception&)
+            {
+                expr.clear();
+            }
+        }
+        // Not a number: left for the undefined-variable handling.
+        int value = 0;
+        bool fullMatch = false;
+        if (expr.empty() ||
+            fromCharsWrapper(expr, value, fullMatch).ec != std::errc() ||
+            !fullMatch)
+        {
+            start = close + 1;
+            continue;
+        }
+        str.replace(start, close - start + 1, expr);
+        start += expr.size();
+    }
 }
 } // namespace em_utils

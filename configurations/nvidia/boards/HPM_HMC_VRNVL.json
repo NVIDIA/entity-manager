@@ -246,6 +246,7 @@
                 "ParentChassis": "board/HGX_ProcessorModule_$Instance",
                 "Recovery": {
                     "ChassisName": "HGX_IRoT_GPU_$Instance * 2",
+                    "DisasterRecoveryGpio": "BRD$Instance_GPU$(Instance * 2)_RECOVERY-O",
                     "InfoRomName": "HGX_InfoROM_GPU_$Instance * 2",
                     "OcpRecoveryI2cAddress": 105,
                     "RecoveryType": "OCP",
@@ -271,6 +272,7 @@
                 "ParentChassis": "board/HGX_ProcessorModule_$Instance",
                 "Recovery": {
                     "ChassisName": "HGX_IRoT_GPU_$Instance * 2 + 1",
+                    "DisasterRecoveryGpio": "BRD$Instance_GPU$(Instance * 2 + 1)_RECOVERY-O",
                     "InfoRomName": "HGX_InfoROM_GPU_$Instance * 2 + 1",
                     "OcpRecoveryI2cAddress": 106,
                     "RecoveryType": "OCP",

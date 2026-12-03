@@ -350,6 +350,82 @@ TEST(HandleLeftOverTemplateVars, replaceLeftOverTemplateVar)
     EXPECT_EQ(expected, j);
 }
 
+TEST(TemplateCharReplace, inlineExpressionInsideString)
+{
+    nlohmann::json j = "BRD$Instance_GPU$(Instance * 2 + 1)_REC-O";
+    DBusInterface data;
+    data["Instance"] = 1;
+
+    em_utils::templateCharReplace(j, data, 0);
+
+    EXPECT_EQ("BRD1_GPU3_REC-O", j);
+}
+
+TEST(TemplateCharReplace, inlineExpressionTwice)
+{
+    nlohmann::json j = "$(Instance * 2)-$(Instance * 2 + 1)";
+    DBusInterface data;
+    data["Instance"] = 2;
+
+    em_utils::templateCharReplace(j, data, 0);
+
+    EXPECT_EQ("4-5", j);
+}
+
+TEST(TemplateCharReplace, inlineExpressionWholeValueIsNumber)
+{
+    nlohmann::json j = "$(Instance * 10 + 11)";
+    DBusInterface data;
+    data["Instance"] = 1;
+
+    em_utils::templateCharReplace(j, data, 0);
+
+    EXPECT_EQ(21, j);
+}
+
+TEST(TemplateCharReplace, inlineExpressionNotEvaluatedIsKept)
+{
+    DBusInterface data;
+    data["Instance"] = 1;
+    data["Name"] = std::string("abc");
+    data["Range"] = std::string("1-2");
+
+    for (const std::string expr :
+         {"$(Missing * 2)", "$(Name * 2)", "$(Range)", "$(Instance *)",
+          "$(Instance * 2 +)", "$(Instance 2)", "$(Instance / 0)", "$()",
+          "$(Instance * 2"})
+    {
+        nlohmann::json j = "A" + expr + "B";
+        em_utils::templateCharReplace(j, data, 0);
+        EXPECT_EQ(nlohmann::json("A" + expr + "B"), j) << expr;
+    }
+}
+
+TEST(TemplateCharReplace, inlineExpressionNotEvaluatedIsNotPublished)
+{
+    nlohmann::json j = {{"foo", "GPU$(Missing * 2)_X"},
+                        {"bar", "GPU$(Instance * 2)_X"}};
+    DBusInterface data;
+    data["Instance"] = 1;
+    DBusObject object;
+    object["PATH"] = data;
+
+    em_utils::templateCharReplace(j, object, 0);
+
+    nlohmann::json expected = {{"bar", "GPU2_X"}};
+    EXPECT_EQ(expected, j);
+}
+
+TEST(HandleLeftOverTemplateVars, inlineExpressionRemovedFromName)
+{
+    nlohmann::json j = {{"Name", "GPU$(Missing * 2)_X"}};
+
+    em_utils::handleLeftOverTemplateVars(j);
+
+    nlohmann::json expected = {{"Name", "GPU_X"}};
+    EXPECT_EQ(expected, j);
+}
+
 TEST(HandleLeftOverTemplateVars, replaceLeftOverTemplateVarObj)
 {
     nlohmann::json::object_t j = {{"foo", "the Test $TEST is $TESTED"},

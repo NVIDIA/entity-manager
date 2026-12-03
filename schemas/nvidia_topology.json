@@ -326,6 +326,10 @@
                     "description": "OCP: InfoROM inventory object name; InfoROM_<device name> when absent.",
                     "type": "string"
                 },
+                "DisasterRecoveryGpio": {
+                    "description": "OCP: GPIO line that boots the GPU into recovery mode while the chassis is off.",
+                    "type": "string"
+                },
                 "OcpInfoRom": {
                     "description": "OCP: whether the device has an InfoROM object; true when absent.",
                     "type": "boolean"
