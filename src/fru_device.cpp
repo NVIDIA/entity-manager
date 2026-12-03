@@ -66,6 +66,8 @@ namespace fs = std::filesystem;
 constexpr size_t maxFruSize = 512;
 constexpr size_t maxEepromPageIndex = 255;
 constexpr size_t busTimeoutSeconds = 10;
+// Consecutive scan timeouts on one bus before it is excluded from scans.
+constexpr size_t busTimeoutLimit = 3;
 
 constexpr const char* blocklistPath = PACKAGE_DIR "blacklist.json";
 constexpr const char* i2cPcieMappingPath = PACKAGE_DIR "i2cPcieMapping.json";
@@ -83,6 +85,7 @@ static boost::container::flat_map<size_t, std::optional<std::set<size_t>>>
 using VariantType = std::variant<uint32_t, std::string>;
 std::unordered_map<uint32_t, VariantType> i2cPcieMappings;
 static std::set<std::pair<int, int>> addressBlacklist;
+static boost::container::flat_map<size_t, size_t> busTimeoutCount;
 struct FindDevicesWithCallback;
 
 static boost::container::flat_map<
@@ -675,14 +678,19 @@ int getBusFRUs(int file, int first, int last, int bus,
     if (status == std::future_status::timeout)
     {
         std::cerr << "Error reading bus " << bus << "\n";
-        if (powerIsOn)
+        // A slow scan can be transient. Exclude the bus only when it keeps
+        // timing out, so one bad scan does not hide its FRUs until restart.
+        if (powerIsOn && ++busTimeoutCount[bus] >= busTimeoutLimit)
         {
+            std::cerr << "Excluding bus " << bus << " after " << busTimeoutLimit
+                      << " consecutive scan timeouts\n";
             busBlocklist[bus] = std::nullopt;
         }
         close(file);
         return -1;
     }
 
+    busTimeoutCount.erase(bus);
     close(file);
     return future.get();
 }
