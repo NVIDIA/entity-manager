@@ -81,7 +81,6 @@ struct FindDevicesWithCallback;
 
 static DBusIntfMap foundDevices;
 
-static std::flat_map<size_t, std::flat_set<size_t>> failedAddresses;
 static std::flat_map<size_t, std::flat_set<size_t>> fruAddresses;
 
 boost::asio::io_context io;
@@ -499,7 +498,6 @@ std::set<size_t> findI2CEeproms(int i2cBus,
 
 static int getBusFRUsCallback(int file, int first, int last, int bus,
                               const std::shared_ptr<DeviceMap>& devices,
-                              const bool powerIsOn,
                               const std::set<size_t>& addressBlocklist,
                               sdbusplus::asio::object_server& objServer)
 {
@@ -519,10 +517,8 @@ static int getBusFRUsCallback(int file, int first, int last, int bus,
     {
         // Insert the parent before taking references into the flat maps.
         fruAddresses.try_emplace(rootBus);
-        failedAddresses.try_emplace(rootBus);
     }
 
-    std::flat_set<size_t>& failedItems = failedAddresses[bus];
     std::flat_set<size_t>& foundItems = fruAddresses[bus];
     foundItems.clear();
 
@@ -541,7 +537,6 @@ static int getBusFRUsCallback(int file, int first, int last, int bus,
         }
     }
 
-    std::flat_set<size_t>* rootFailures = nullptr;
     for (const auto& pair : addressBlacklist)
     {
         int busP = pair.first;
@@ -567,7 +562,6 @@ static int getBusFRUsCallback(int file, int first, int last, int bus,
                 }
             }
         }
-        rootFailures = &(failedAddresses[rootBus]);
         foundItems = fruAddresses[rootBus];
     }
 
@@ -607,30 +601,12 @@ static int getBusFRUsCallback(int file, int first, int last, int bus,
 
         makeProbeInterface(bus, ii, objServer);
 
-        if (failedItems.contains(ii))
-        {
-            // if we failed to read it once, unlikely we can read it later
-            continue;
-        }
-
-        if (rootFailures != nullptr)
-        {
-            if (rootFailures->contains(ii))
-            {
-                continue;
-            }
-        }
-
         /* Check for Device type if it is 8 bit or 16 bit */
         std::optional<bool> is16Bit = isDevice16Bit(file, ii);
         if (!is16Bit.has_value())
         {
             lg2::error("failed to read bus {BUS} address {ADDR}", "BUS", bus,
                        "ADDR", ii);
-            if (powerIsOn)
-            {
-                failedItems.insert(ii);
-            }
             continue;
         }
         bool is16BitBool{*is16Bit};
@@ -685,7 +661,7 @@ int getBusFRUs(int file, int first, int last, int bus,
                sdbusplus::asio::object_server& objServer)
 {
     std::future<int> future = std::async(std::launch::async, [&]() {
-        return getBusFRUsCallback(file, first, last, bus, devices, powerIsOn,
+        return getBusFRUsCallback(file, first, last, bus, devices,
                                   addressBlocklist, objServer);
     });
     std::future_status status =
