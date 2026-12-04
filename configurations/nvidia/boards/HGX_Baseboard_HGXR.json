@@ -163,14 +163,14 @@
             },
             {
                 "ActiveLow": false,
-                "LineName": "BB_GLOBAL_WP-I",
+                "LineName": "GLOBAL_WP-I",
                 "Name": "HGX_Global_WriteProtect",
                 "PollInterval": 5000,
                 "Type": "WriteProtectInput"
             }
         ],
         "Name": "HGX_Chassis_0",
-        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 37, 'ADDRESS': 83})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 101, 'ADDRESS': 80})",
         "Type": "Chassis",
         "xyz.openbmc_project.Association.Definitions": {
             "Associations": [
@@ -214,7 +214,7 @@
     },
     {
         "Name": "system0",
-        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 37, 'ADDRESS': 83})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 101, 'ADDRESS': 80})",
         "Type": "System",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "$BOARD_MANUFACTURER",
@@ -224,7 +224,7 @@
     {
         "AssemblyID": 0,
         "Name": "BOARD_FRU_ASSEMBLY",
-        "Probe": "xyz.openbmc_project.FruDevice({'ADDRESS': 83, 'BUS': 37})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 101, 'ADDRESS': 80})",
         "Type": "Assembly",
         "xyz.openbmc_project.Association.Definitions": {
             "Associations": [
@@ -257,7 +257,7 @@
     {
         "AssemblyID": 1,
         "Name": "PRODUCT_FRU_ASSEMBLY",
-        "Probe": "xyz.openbmc_project.FruDevice({'ADDRESS': 83, 'BUS': 37})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 101, 'ADDRESS': 80})",
         "Type": "Assembly",
         "xyz.openbmc_project.Inventory.Decorator.Area": {
             "PhysicalContext": "xyz.openbmc_project.Inventory.Decorator.Area.PhysicalContextType.GPUSubsystem"
@@ -283,7 +283,7 @@
     {
         "AssemblyID": 2,
         "Name": "CHASSIS_FRU_ASSEMBLY",
-        "Probe": "xyz.openbmc_project.FruDevice({'ADDRESS': 83, 'BUS': 37})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 101, 'ADDRESS': 80})",
         "Type": "Assembly",
         "xyz.openbmc_project.Inventory.Decorator.Area": {
             "PhysicalContext": "xyz.openbmc_project.Inventory.Decorator.Area.PhysicalContextType.GPUSubsystem"
@@ -306,7 +306,7 @@
             "parent_chassis": "chassis/HGX_Chassis_0"
         },
         "Name": "HGX_CPLD_0",
-        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 37, 'ADDRESS': 83})",
+        "Probe": "xyz.openbmc_project.FruDevice({'BUS': 101, 'ADDRESS': 80})",
         "Type": "Component",
         "xyz.openbmc_project.Inventory.Decorator.Asset": {
             "Manufacturer": "Lattice",
@@ -367,6 +367,7 @@
                     "ChassisName": "HGX_IRoT_GPU_$Instance",
                     "OcpInfoRom": false,
                     "OcpRecoveryI2cAddress": 105,
+                    "OcpRecoveryI2cBus": "$Instance + 130",
                     "OcpSmaEid": false,
                     "RecoveryType": "OCP",
                     "SoftwareName": "HGX_FW_GPU_$Instance"
