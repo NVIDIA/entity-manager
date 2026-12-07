@@ -167,11 +167,13 @@
     {
         "Exposes": [
             {
+                "BmcName": "BMC_0",
                 "EID": 9,
                 "Generation": "vr",
                 "Instance": 0,
                 "Kind": "irot",
                 "Name": "IRoT_BMC_0",
+                "NamePrefix": "",
                 "ParentChassis": "bmc/BMC_0",
                 "Recovery": {
                     "RecoveryType": "GlacierCrisis",

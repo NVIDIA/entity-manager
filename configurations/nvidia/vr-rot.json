@@ -26,22 +26,22 @@
                 "Name": "NSM_Telemetry",
                 "ParameterOverrides": {},
                 "ParentChassis": "$ParentChassis",
-                "PlatformPrefix": "$Platform.NamePrefix",
+                "PlatformPrefix": "$NamePrefix",
                 "Type": "NSM_Telemetry"
             },
             {
                 "Name": "$Name_PLDM",
                 "Type": "PLDMDevice",
                 "UpdateableComponents": {
-                    "$Platform.NamePrefixFW_BMC_$Instance": 10,
-                    "$Platform.NamePrefixFW_BMC_Caliptra_$Instance": 11
+                    "$NamePrefixFW_BMC_$Instance": 10,
+                    "$NamePrefixFW_BMC_Caliptra_$Instance": 11
                 }
             },
             {
-                "ConnectsToName": "$Platform.BmcName",
+                "ConnectsToName": "$BmcName",
                 "DeviceAddress": "MCTP:$EID",
                 "DeviceType": "IROT",
-                "Name": "IROT_$Platform.BmcName",
+                "Name": "IROT_$BmcName",
                 "Type": "PlatformDevice"
             }
         ],

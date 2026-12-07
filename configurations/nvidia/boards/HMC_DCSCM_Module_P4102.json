@@ -185,6 +185,7 @@
     {
         "Exposes": [
             {
+                "BmcName": "HGX_BMC_0",
                 "EID": 9,
                 "Generation": "vr",
                 "Instance": 0,
@@ -192,6 +193,7 @@
                 "LocationCode": "IRoT_BMC_0",
                 "LocationContext": "HGX_Chassis_0/SMM_0/HMC_0",
                 "Name": "HGX_IRoT_BMC_0",
+                "NamePrefix": "HGX_",
                 "ParentChassis": "bmc/HGX_BMC_0",
                 "Transport": {
                     "Interface": "mctpirot0",
@@ -201,11 +203,7 @@
             }
         ],
         "Name": "HGX_HMC_IRoT",
-        "Probe": [
-            "FOUND('Nvidia VR-NVL144 HMC AST2700')",
-            "OR",
-            "FOUND('Nvidia VRU-NVL72 HMC')"
-        ],
+        "Probe": "TRUE",
         "Type": "NvDevice"
     },
     {

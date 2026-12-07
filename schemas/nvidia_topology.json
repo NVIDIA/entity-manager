@@ -469,6 +469,14 @@
                     "description": "Name of the chassis or board that contains the device.",
                     "type": "string"
                 },
+                "BmcName": {
+                    "description": "Name of the BMC the device belongs to (BMC_0 on a BMC, HGX_BMC_0 on an HMC); the entity file's $BmcName.",
+                    "type": "string"
+                },
+                "NamePrefix": {
+                    "description": "Prefix of the names the device publishes (empty on a BMC, HGX_ on an HMC); the entity file's $NamePrefix.",
+                    "type": "string"
+                },
                 "LocationCode": {
                     "description": "Location code published for the device.",
                     "type": "string"
