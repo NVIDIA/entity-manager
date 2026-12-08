@@ -163,6 +163,7 @@
                         "SMM_0",
                         "SMM_Interposer_0",
                         "System",
+                        "Topology",
                         "Valve",
                         "bmc_0",
                         "chassis",
@@ -175,6 +176,9 @@
                 },
                 "xyz.openbmc_project.Common.UUID": {
                     "$ref": "openbmc-dbus.json#/$defs/xyz/openbmc_project/Common/UUID"
+                },
+                "xyz.openbmc_project.Configuration.FabricHost": {
+                    "$ref": "nvidia_pcie_topology.json#/$defs/FabricHost"
                 },
                 "xyz.openbmc_project.Configuration.NSMReady": {
                     "type": "object"

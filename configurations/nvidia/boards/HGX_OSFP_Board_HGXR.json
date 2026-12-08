@@ -66,6 +66,7 @@
         "Exposes": [
             {
                 "EID": 17,
+                "FabricName": "HGX_PCIeTopology_0",
                 "Generation": "vr",
                 "Instance": 0,
                 "Kind": "cx9_io",
@@ -83,6 +84,7 @@
                     "ResetGpio": "CX9_1_RESET_L-O",
                     "SoftwareName": "HGX_FW_ConnectX_0"
                 },
+                "SwitchName": "ConnectX_Switch_0",
                 "Transport": {
                     "Bridge": "HGX_ConnectX_SMA_0",
                     "BridgeEID": 16,
@@ -93,6 +95,7 @@
             },
             {
                 "EID": 27,
+                "FabricName": "HGX_PCIeTopology_1",
                 "Generation": "vr",
                 "Instance": 1,
                 "Kind": "cx9_io",
@@ -110,6 +113,7 @@
                     "ResetGpio": "CX9_2_RESET_L-O",
                     "SoftwareName": "HGX_FW_ConnectX_1"
                 },
+                "SwitchName": "ConnectX_Switch_1",
                 "Transport": {
                     "Bridge": "HGX_ConnectX_SMA_1",
                     "BridgeEID": 24,
@@ -120,6 +124,7 @@
             },
             {
                 "EID": 19,
+                "FabricName": "HGX_PCIeTopology_2",
                 "Generation": "vr",
                 "Instance": 2,
                 "Kind": "cx9_io",
@@ -137,6 +142,7 @@
                     "ResetGpio": "CX9_3_RESET_L-O",
                     "SoftwareName": "HGX_FW_ConnectX_2"
                 },
+                "SwitchName": "ConnectX_Switch_2",
                 "Transport": {
                     "Bridge": "HGX_ConnectX_SMA_0",
                     "BridgeEID": 16,
@@ -147,6 +153,7 @@
             },
             {
                 "EID": 25,
+                "FabricName": "HGX_PCIeTopology_3",
                 "Generation": "vr",
                 "Instance": 3,
                 "Kind": "cx9_io",
@@ -164,6 +171,7 @@
                     "ResetGpio": "CX9_4_RESET_L-O",
                     "SoftwareName": "HGX_FW_ConnectX_3"
                 },
+                "SwitchName": "ConnectX_Switch_3",
                 "Transport": {
                     "Bridge": "HGX_ConnectX_SMA_1",
                     "BridgeEID": 24,
@@ -174,6 +182,7 @@
             },
             {
                 "EID": 43,
+                "FabricName": "HGX_PCIeTopology_4",
                 "Generation": "vr",
                 "Instance": 4,
                 "Kind": "cx9_io",
@@ -191,6 +200,7 @@
                     "ResetGpio": "CX9_5_RESET_L-O",
                     "SoftwareName": "HGX_FW_ConnectX_4"
                 },
+                "SwitchName": "ConnectX_Switch_4",
                 "Transport": {
                     "Bridge": "HGX_ConnectX_SMA_3",
                     "BridgeEID": 40,
@@ -201,6 +211,7 @@
             },
             {
                 "EID": 35,
+                "FabricName": "HGX_PCIeTopology_5",
                 "Generation": "vr",
                 "Instance": 5,
                 "Kind": "cx9_io",
@@ -218,6 +229,7 @@
                     "ResetGpio": "CX9_6_RESET_L-O",
                     "SoftwareName": "HGX_FW_ConnectX_5"
                 },
+                "SwitchName": "ConnectX_Switch_5",
                 "Transport": {
                     "Bridge": "HGX_ConnectX_SMA_2",
                     "BridgeEID": 32,
@@ -228,6 +240,7 @@
             },
             {
                 "EID": 41,
+                "FabricName": "HGX_PCIeTopology_6",
                 "Generation": "vr",
                 "Instance": 6,
                 "Kind": "cx9_io",
@@ -245,6 +258,7 @@
                     "ResetGpio": "CX9_7_RESET_L-O",
                     "SoftwareName": "HGX_FW_ConnectX_6"
                 },
+                "SwitchName": "ConnectX_Switch_6",
                 "Transport": {
                     "Bridge": "HGX_ConnectX_SMA_3",
                     "BridgeEID": 40,
@@ -255,6 +269,7 @@
             },
             {
                 "EID": 33,
+                "FabricName": "HGX_PCIeTopology_7",
                 "Generation": "vr",
                 "Instance": 7,
                 "Kind": "cx9_io",
@@ -272,6 +287,7 @@
                     "ResetGpio": "CX9_8_RESET_L-O",
                     "SoftwareName": "HGX_FW_ConnectX_7"
                 },
+                "SwitchName": "ConnectX_Switch_7",
                 "Transport": {
                     "Bridge": "HGX_ConnectX_SMA_2",
                     "BridgeEID": 32,

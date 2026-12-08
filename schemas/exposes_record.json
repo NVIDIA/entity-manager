@@ -233,13 +233,16 @@
                     "$ref": "nvidia_nvlink_fabric.json#/$defs/NVLinkPorts"
                 },
                 {
-                    "$ref": "nvidia_pcie_topology.json#/$defs/PCIeExternalFabric"
-                },
-                {
                     "$ref": "nvidia_pcie_topology.json#/$defs/PCIeLinks"
                 },
                 {
+                    "$ref": "nvidia_pcie_topology.json#/$defs/PCIeSwitchFunctions"
+                },
+                {
                     "$ref": "nvidia_nvlink_topology.json#/$defs/NVLinkTopology"
+                },
+                {
+                    "$ref": "nvidia_topology.json#/$defs/FabricZones"
                 },
                 {
                     "$ref": "nvidia_platform_device.json#/$defs/PlatformDevice"

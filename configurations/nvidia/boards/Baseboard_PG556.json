@@ -958,6 +958,7 @@
             },
             {
                 "EID": "$Instance * 10 + 61",
+                "FabricName": "$Platform.NamePrefixPCIeTopology_CX_$Instance * 2",
                 "Generation": "vr",
                 "Instance": "$Instance * 2",
                 "Kind": "cx9_io",
@@ -987,6 +988,7 @@
             },
             {
                 "EID": "$Instance * 10 + 63",
+                "FabricName": "$Platform.NamePrefixPCIeTopology_CX_$Instance * 2 + 1",
                 "Generation": "vr",
                 "Instance": "$Instance * 2 + 1",
                 "Kind": "cx9_io",

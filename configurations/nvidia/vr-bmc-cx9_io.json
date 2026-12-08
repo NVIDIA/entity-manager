@@ -46,6 +46,7 @@
             {
                 "BridgeName": "chassis/$Bridge",
                 "EID": "$EID",
+                "FabricName": "$FabricName",
                 "InstanceNumber": "$Instance",
                 "Kind": "cx9_io",
                 "LocationCode": "$Name",

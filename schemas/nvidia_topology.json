@@ -1,7 +1,7 @@
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "title": "NVIDIA platform topology schemas",
-    "description": "NvBoard and NvDevice records of the platform topology and the board files, and the template value types they share. Entity files probe Configuration.NvDevice by Kind and Generation; board files probe Configuration.NvBoard by Board.",
+    "description": "NvBoard and NvDevice records of the platform topology and the board files, and the template value types they share. Entity files probe Configuration.NvDevice by Kind and Generation; board files probe Configuration.NvBoard by Board. FabricZones and FabricLink describe the Topology records of the fabric topology files.",
     "$defs": {
         "Template": {
             "description": "A template expression ($Variable, $Platform.<key>, or arithmetic such as \"$Instance * 2 + 1\") that entity-manager replaces when the record is published.",
@@ -517,6 +517,10 @@
                     "description": "Name of the device's NIC under chassis/<Name>/NetworkAdapters/.",
                     "type": "string"
                 },
+                "FabricName": {
+                    "description": "Name of the fabric the device's PCIe switch object belongs to.",
+                    "type": "string"
+                },
                 "SwitchName": {
                     "description": "Name of the device's PCIe switch object.",
                     "type": "string"
@@ -740,6 +744,89 @@
                 }
             },
             "required": ["Name", "Type", "Board"]
+        },
+        "FabricLink": {
+            "description": "Links of a device to one peer switch, in a NVLinkLinks or PCIeLinks entry of a Topology record.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "PeerDevice": {
+                    "description": "Peer switch path under the inventory root.",
+                    "type": "string",
+                    "pattern": "^fabrics/[^/]+/Switches/[^/]+$"
+                },
+                "Port": {
+                    "description": "Port names of the device; element i links to PeerPort[i].",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "PeerPort": {
+                    "description": "Port names of the peer switch, in the order of Port.",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            },
+            "required": ["PeerDevice", "Port", "PeerPort"]
+        },
+        "FabricZones": {
+            "description": "Zones of the fabric of a Topology record; a zone is named by its index.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Name": {
+                    "type": "string"
+                },
+                "Type": {
+                    "const": "FabricZones"
+                },
+                "Zones": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                            "Endpoints": {
+                                "description": "Endpoint names of the zone.",
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "Entities": {
+                                "description": "Entity each endpoint links to, as a path under the inventory root, in the order of Endpoints.",
+                                "type": "array",
+                                "minItems": 1,
+                                "items": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "RoutingEnabled": {
+                                "description": "Default true.",
+                                "type": "boolean"
+                            },
+                            "Type": {
+                                "description": "Zone type (default xyz.openbmc_project.Inventory.Item.Zone.ZoneType.Default).",
+                                "type": "string",
+                                "pattern": "^xyz\\.openbmc_project\\.Inventory\\.Item\\.Zone\\.ZoneType\\.[A-Za-z]+$"
+                            }
+                        },
+                        "required": ["Endpoints", "Entities"]
+                    }
+                }
+            },
+            "required": ["Name", "Type", "Zones"]
         }
     }
 }

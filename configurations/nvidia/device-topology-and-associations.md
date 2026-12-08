@@ -27,7 +27,9 @@ implementing the readers.
 
 The main topology unlocks the policy and the dedicated topology files; boards
 unlock entities. EM publishes every record; backend daemons create the device
-inventory (device, port and sensor objects) and its associations.
+inventory (device, port and sensor objects) and its associations. The logical
+objects that Redfish shows for a fabric (fabric, zone, endpoint) are EM records,
+and each carries its own associations (section 6.2).
 
 ## 2. Terms
 
@@ -61,11 +63,16 @@ Rules for every EM file:
   the platform, whatever board the device is on.
 - No EM file writes the object path of an object that another daemon creates
   (device, port, sensor). Containment targets that EM knows (`chassis/<name>`)
-  are allowed in board and topology files, as today.
-- A dedicated topology file holds names and keywords only: no path and no
-  association in any EM form (`Associations`, `Parent_Chassis`,
-  `xyz.openbmc_project.Association.Definitions`). The backend that reads it
-  creates every association.
+  are allowed in board and topology files, as today. Exception: the
+  associations of an EM logical object (next rule).
+- A dedicated topology file holds names and keywords only in its exposes: no
+  path and no association. The backend that reads the exposes creates every
+  association of the objects it owns. Exception: a record that publishes a
+  logical object (`Item.Fabric`, `Item.Zone`, `Item.Endpoint`) carries the
+  associations of that object as `xyz.openbmc_project.Association.Definitions`
+  triples with absolute paths. Their targets may be objects of other daemons
+  (switches, processors, managers, sensors); the object mapper keeps a target
+  that does not exist yet as pending.
 - A shared board file must stay valid on every platform that uses the board, so
   it never names a device of another board.
 
@@ -88,9 +95,9 @@ Rules for every EM file:
 | 10 | GPU NVLink port to NVSwitch NVLink port | 288 links on HGX-R | NVLink fabric file | nsmd |
 | 11 | NVSwitch to NVSwitch | interswitch ports | NVLink fabric file (same board, kept with the fabric) | nsmd |
 | 12 | NVSwitch management port to NVLink management NIC | 2 links on HGX-R | NVLink fabric file (same board, kept with the fabric) | nsmd |
-| 13 | NVLink fabric to switches, switch chassis, fabric manager; zone and endpoints | `HGX_NVLinkFabric_0` | NVLink fabric file, keywords | nsmd |
+| 13 | NVLink fabric to switches, switch chassis, fabric manager; zone and endpoints | `HGX_NVLinkFabric_0` | NVLink fabric file, logical object records | EM (association triples on the fabric and endpoint records) |
 | 14 | GPU PCIe port to ConnectX downstream port | GPU `PCIe_0` to CX `DOWN_0` | PCIe topology file | nsmd |
-| 15 | ConnectX to an external ConnectX switch | `HGX_PCIeTopology_8/9` | PCIe topology file | nsmd |
+| 15 | ConnectX to an external ConnectX switch | `HGX_PCIeTopology_8/9` | PCIe topology file | EM (fabric, zone, endpoint records), nsmd (switch) |
 | **Derived, no configuration** | | | | |
 | 16 | GPU processor to all its switches | `all_switches` | from #10 | nsmd |
 | 17 | The second direction of each link | switch port `associated_endpoint`, CX `DOWN_0` `associated_endpoint` | from #10 to #15 | nsmd, each device on its own objects |
@@ -174,10 +181,13 @@ dedicated topology files.
    object, whatever the order of the devices. If the peer goes away, the mapper
    moves the association back to pending.
 5. **Associations of EM logical objects.** EM publishes logical objects (fabric,
-   zone, endpoints) with their inventory interfaces only. The backend that owns
-   the topology adds an `Association.Definitions` interface on those paths from
-   its own connection; the object mapper keeps associations per owning service
-   and path, so the interface joins the EM object.
+   zone, endpoints) with their inventory interface and their own associations,
+   written in the record as `xyz.openbmc_project.Association.Definitions`
+   triples. One service, EM, hosts every interface on those paths; a backend
+   never adds an interface on an EM path. A link that starts on a backend object
+   and ends on an EM object (switch port to endpoint) is set by the backend on
+   its own object; the reverse lands on the EM object through the object
+   mapper.
 6. **Keep the names bmcweb reads.** Forward and backward names are the ones
    listed in sections 8 and 9; bmcweb builds the Redfish `Links` from them.
 
@@ -188,7 +198,8 @@ A CI check on EM files can verify, without knowing the backend:
 - every device name in a dedicated file is an `NvDevice` of a platform that
   installs the file;
 - every port is within its device's port count and is used once;
-- no dedicated file holds an association form or an object path.
+- no dedicated file holds an association form or an object path outside the
+  `Association.Definitions` of a logical object record.
 
 ## 7. Adding a new kind of link
 
@@ -210,9 +221,12 @@ A CI check on EM files can verify, without knowing the backend:
 
 | Record | Probe | Object | Content |
 | --- | --- | --- | --- |
-| `HGX_NVLinkFabric_0` | `FOUND('Nvidia HGX-R HMC')` | `fabrics/HGX_NVLinkFabric_0` | `Item.Fabric` (NVLink) and the exposes below |
+| `HGX_NVLinkFabric_0` | `FOUND('Nvidia HGX-R HMC')` | `fabrics/HGX_NVLinkFabric_0` | `Item.Fabric` (NVLink), the fabric associations (8.4) and the exposes below |
 | `HGX_NVLinkFabric_0/zones/0` | `FOUND('Nvidia HGX-R HMC')` | `fabrics/HGX_NVLinkFabric_0/zones/0` | `Item.Zone`: default zone, routing enabled |
-| `HGX_NVLinkFabric_0/Endpoints/GPU_$Instance` | each GPU `NvDevice` | `fabrics/HGX_NVLinkFabric_0/Endpoints/GPU_<n>` | `Item.Endpoint` |
+| `HGX_NVLinkFabric_0/Endpoints/GPU_$Instance` | each GPU `NvDevice` | `fabrics/HGX_NVLinkFabric_0/Endpoints/GPU_<n>` | `Item.Endpoint` and the endpoint associations (8.4) |
+
+The endpoint record stays in EM for now; it moves to nsmd once nsmd creates
+fabric endpoints (section 12).
 
 The zone and endpoint records use `Custom_Name`, so EM keeps the slashes of
 `Name` as path segments. `Custom_Name` is an NVIDIA EM change (`9ac141c2`), not
@@ -267,9 +281,11 @@ port>`, since all their ports have one role. Switch ports 0 to 71 are
    `Device` or `PeerDevice`, and set the associations of its own end (8.4) with
    the peer paths from the path rules below.
 5. **Derived.** Set the GPU processor `all_switches` to the distinct peer
-   switches of its links, and the endpoint `entity_link`.
-6. **Fabric objects.** Add `Association.Definitions` on the EM fabric and
-   endpoint paths from the `NVLinkFabric` keywords (8.4).
+   switches of its links.
+6. **Fabric objects.** None: the fabric, zone and endpoint records carry their
+   own associations. nsmd creates its switch objects at the paths those
+   associations name, and does not set `fabrics` on a switch (the fabric's
+   `all_switches` gives it).
 7. **Later changes.** A device created after readiness gets its links at
    creation; associations to peers not yet created stay pending in the mapper.
 
@@ -289,6 +305,8 @@ relative to nsmd's inventory root; the exact prefixes are nsmd's to confirm.
 
 ### 8.4 Associations
 
+Set by nsmd, each device on its own objects, from `NVLinkLinks`:
+
 | Object | Forward | Backward | Target |
 | --- | --- | --- | --- |
 | GPU NVLink port | `associated_switch` | `connected_port` | peer switch |
@@ -300,24 +318,42 @@ relative to nsmd's inventory root; the exact prefixes are nsmd's to confirm.
 | NVSwitch management port | `associated_pcie_bridge` | `connected_port` | NIC network adapter |
 | NIC management port | `associated_switch` | `connected_port` | peer switch |
 | NIC management port | `switch_port` | `pcie_bridge_port` | peer switch port |
-| Fabric (EM object) | `all_switches` | `fabrics` | each switch object of `Switches` |
-| Fabric (EM object) | `parent_chassis` | `fabrics` | `chassis/{switch device name}`, each switch of `Switches` |
-| Fabric (EM object) | `fabric_manager` | `fabric` | `managers/<FabricManager>` |
-| Fabric (EM object) | `switch_config_updater` | `fabrics` | `/com/nvidia/NVSwitchConfig` (nsmd constant for NVSwitch fabrics) |
-| Endpoint (EM object) | `zone` | `zone_endpoints` | `fabrics/<fabric>/zones/<Zone>` |
-| Endpoint (EM object) | `switch` | `all_endpoints` | each switch object of `Switches` |
-| Endpoint (EM object) | `entity_link` | `endpoint` | the GPU processor `accelerator/{GPU base}` |
+
+Set by EM, written in the fabric and endpoint records as
+`xyz.openbmc_project.Association.Definitions` triples (absolute paths; the
+`fabrics/`, `chassis/`, `managers/` and `accelerator/` prefixes below are under
+`/xyz/openbmc_project/inventory/system`):
+
+| Object | Forward | Backward | Target |
+| --- | --- | --- | --- |
+| Fabric | `all_switches` | `fabrics` | `fabrics/<fabric>/Switches/{switch base}`, each switch of `Switches` |
+| Fabric | `parent_chassis` | `fabrics` | `chassis/{switch device name}`, each switch of `Switches` |
+| Fabric | `fabric_manager` | `fabric` | `managers/<FabricManager>` |
+| Fabric | `switch_config_updater` | `fabrics` | `/com/nvidia/NVSwitchConfig` (nsmd constant for NVSwitch fabrics) |
+| Endpoint | `entity_link` | `endpoint` | the GPU processor `accelerator/{GPU base}` |
+| Endpoint | `zone` | `zone_endpoints` | `fabrics/<fabric>/zones/<Zone>` |
+| Endpoint | `switch` | `all_endpoints` | `fabrics/<fabric>/Switches/{switch base}`, each switch of `Switches` |
+
+The zone record has no associations of its own: its `zone_endpoints` is the
+reverse of the endpoint `zone`. The endpoint `connected_port` is the reverse of
+the switch port `associated_endpoint`.
+
+The EM rows are the associations seen on an HGX-R HMC running the legacy image
+(HR-2610-05.0), where the fabric, zone and endpoint are EM objects too. Only the
+endpoint `entity_link` target changes, from `processors/GPU_<n>` to nsmd's
+`accelerator/GPU_<n>`.
 
 ### 8.5 Redfish result
 
 | Redfish | Comes from |
 | --- | --- |
-| `Fabrics/HGX_NVLinkFabric_0` and its `Switches`, `Endpoints`, `Zones` collections | EM fabric, zone and endpoint objects; nsmd switch objects and fabric associations |
+| `Fabrics/HGX_NVLinkFabric_0` and its `Switches`, `Endpoints`, `Zones` collections | EM fabric, zone and endpoint objects and the fabric associations; nsmd switch objects |
 | Switch port `Links.ConnectedPorts`, `Links.AssociatedEndpoints`, `Links.ConnectedSwitches` | nsmd link associations |
 | GPU port `Links.ConnectedSwitches`, `Links.ConnectedSwitchPorts` | nsmd link associations |
 | NIC port `Links.ConnectedSwitches`, `Links.ConnectedSwitchPorts` | nsmd link associations |
-| Endpoint `ConnectedEntities`, `Links.ConnectedPorts`, `Links.Zones` | nsmd `entity_link`, zone and link associations |
-| Zone `Links.Endpoints`, switch `Links.Endpoints` | nsmd endpoint associations |
+| Endpoint `ConnectedEntities`, `Links.Zones` | EM endpoint `entity_link` and `zone` |
+| Endpoint `Links.ConnectedPorts` | nsmd switch port `associated_endpoint` (reverse `connected_port`) and GPU `all_switches` |
+| Zone `Links.Endpoints`, switch `Links.Endpoints` | EM endpoint `zone` and `switch` |
 
 ## 9. PCIe topology
 
@@ -326,12 +362,75 @@ relative to nsmd's inventory root; the exact prefixes are nsmd's to confirm.
 `platform/<platform>-pcie-topology.json`, one record `HGX_PCIeLinks_0`,
 `Type: fabrics`, probe `FOUND('Nvidia HGX-R HMC')`. The record has no
 `Item.Fabric`, so it is not a Redfish fabric; it only carries the exposes,
-published as `Configuration.PCIeLinks` and `Configuration.PCIeExternalFabric`.
+published as `Configuration.PCIeLinks` and `Configuration.PCIeSwitchFunctions`.
 
 | Expose | One per | Holds |
 | --- | --- | --- |
 | `PCIeLinks` | device that owns PCIe links to another board | `Port` of `Device` is linked to `PeerPort` of `PeerDevice`; port object names |
-| `PCIeExternalFabric` | PCIe fabric formed by the external switch function of a device | fabric `Name`, the `Switch` device, and for each downstream `Port` the `PeerDevice` reached through it |
+| `PCIeSwitchFunctions` | device with switch functions that nsmd creates | the `Device` they query, and a `Functions` array: per function the `Fabric` and `Switch` names, the `UpstreamPortIndex` it owns, port name prefixes |
+
+One `Functions` entry replaces the legacy pair `NSM_MultiPortPCIeSwitchDevice`
+and `NSM_PCIeRetimer_MultiPCIeLink`: from it nsmd creates the switch
+`fabrics/<Fabric>/Switches/<Switch>` and its ports with their sensors, and sets
+the switch `parent_chassis` (`chassis/<Device>`) and `fabrics`
+(`fabrics/<Fabric>`) and the ports' `parent_device`. A device in several
+fabrics has one entry per fabric; no two entries of a device own the same
+upstream port. EM publishes each entry as its own interface
+(`PCIeSwitchFunctions.Functions<N>`) before the record's base interface, as for
+`NSM_Policy.Policy<N>`.
+
+nsmd reads the record at a fixed path derived from the device name,
+`fabrics/<prefix>PCIeLinks_0/<Device>_PCIeSwitchFunctions`; a device without
+the record has no switch functions.
+
+What nsmd creates for a function is turned on and off in the record only, never
+through `NSM_Policy` or `FeatureOverrides`. Every toggle is optional and `true`
+when absent, so a record without toggles creates everything:
+
+| Key | Level | Turns off when `false` |
+| --- | --- | --- |
+| `Enabled` | record | every function of the device |
+| `Enabled` | `Functions` entry | this function |
+| `SwitchEnabled` | `Functions` entry | the switch object; needs `PortsEnabled: false`, since the ports' `parent_device` is the switch |
+| `PortsEnabled` | `Functions` entry | the ports under the switch |
+| `PortConfigurationInfoEnabled` | `Functions` entry | the configuration information (`PCIeEqualization`) on the upstream port |
+| `PortLanesEnabled` | `Functions` entry | the `Lanes/<n>` objects under the ports |
+| `PortTelemetryGroups` | `Functions` entry | the PCIe telemetry groups not listed; items from 1, 2, 3, 4, 5, 7, 10, default all, at least one (EM does not publish an empty array; to poll none, set `PortsEnabled: false`) |
+
+nsmd rejects a record where two enabled functions own the same upstream port.
+Example, a device with one function trimmed and one turned off:
+
+```json
+{
+    "Device": "HGX_ConnectX_7",
+    "Functions": [
+        {
+            "Fabric": "HGX_PCIeTopology_9",
+            "PortConfigurationInfoEnabled": false,
+            "PortLanesEnabled": false,
+            "PortTelemetryGroups": [1, 3, 7],
+            "Switch": "ConnectX_Switch_7",
+            "UpstreamPortIndex": 1
+        },
+        {
+            "Enabled": false,
+            "Fabric": "HGX_PCIeTopology_7",
+            "Switch": "ConnectX_Switch_7",
+            "UpstreamPortIndex": 0
+        }
+    ],
+    "Name": "HGX_ConnectX_7_PCIeSwitchFunctions",
+    "Type": "PCIeSwitchFunctions"
+}
+```
+
+HGX-R has one function on each of two devices, for the external fabrics, with no
+toggles set:
+
+| Record | `Device` | `Fabric` | `Switch` | `UpstreamPortIndex` |
+| --- | --- | --- | --- | --- |
+| `HGX_ConnectX_1_PCIeSwitchFunctions` | `HGX_ConnectX_1` | `HGX_PCIeTopology_8` | `ConnectX_Switch_1` | 1 |
+| `HGX_ConnectX_7_PCIeSwitchFunctions` | `HGX_ConnectX_7` | `HGX_PCIeTopology_9` | `ConnectX_Switch_7` | 1 |
 
 HGX-R values, from the develop HGX-R configuration
 (`hgxr_static_inventory.json` `CONNECTED_CX9_INSTANCE_NUM` and
@@ -348,26 +447,44 @@ HGX-R values, from the develop HGX-R configuration
 | `HGX_GPU_6` | `PCIe_0` | `HGX_ConnectX_6` | `DOWN_0` |
 | `HGX_GPU_7` | `PCIe_0` | `HGX_ConnectX_7` | `DOWN_0` |
 
-| External fabric | Switch | `DOWN_1` | `DOWN_2` | `DOWN_3` |
+The external fabrics, held by the EM records below. Port names are nsmd's: the
+switch's downstream ports are numbered from 0 (`NsmPCIePortDiscovery`), as in
+the legacy `hgxr_bf4_astra_fabric.json`:
+
+| External fabric | Switch | `DOWN_0` | `DOWN_1` | `DOWN_2` |
 | --- | --- | --- | --- | --- |
 | `HGX_PCIeTopology_8` | `HGX_ConnectX_1` | `HGX_ConnectX_0` | `HGX_ConnectX_2` | `HGX_ConnectX_3` |
 | `HGX_PCIeTopology_9` | `HGX_ConnectX_7` | `HGX_ConnectX_5` | `HGX_ConnectX_4` | `HGX_ConnectX_6` |
 
+The same file holds the logical objects of the external fabrics as EM records,
+each with its own associations (9.3), all `Type: fabrics`:
+
+| Record | Probe | Object | Content |
+| --- | --- | --- | --- |
+| `HGX_PCIeTopology_8`, `HGX_PCIeTopology_9` | the `NvDevice` of the `Switch` device | external fabric | `Item.Fabric` (PCIe) |
+| `HGX_PCIeTopology_8/zones/0`, `HGX_PCIeTopology_9/zones/0` | the `NvDevice` of the `Switch` device | external fabric zone | `Item.Zone`: default zone, routing enabled |
+| `HGX_PCIeTopology_<x>/Endpoints/ConnectX_Switch_<p>` | the `NvDevice` of `HGX_ConnectX_<p>` | endpoint of a peer ConnectX in an external fabric | `Item.Endpoint` |
+
+The external fabric is described once, by these records: the switch device is
+the fabric `chassis`, each peer ConnectX has an endpoint whose `connected_port`
+names the downstream port. The ConnectX fabrics `HGX_PCIeTopology_0` to
+`_7`, their zones and the GPU endpoints in them stay with nsmd (9.2).
+
 ### 9.2 How nsmd handles it
 
-1. **Cache.** Keep `Configuration.PCIeLinks` and `PCIeExternalFabric` with the
-   device records (section 6.1).
+1. **Cache.** Keep `Configuration.PCIeLinks` with the device records (section
+   6.1).
 2. **GPU to ConnectX links.** nsmd already creates each ConnectX's own PCIe
    fabric `PCIeTopology_<n>` with its switch `ConnectX_Switch_<n>` and ports
    (`cx_io.hpp`). At topology readiness, the GPU and the ConnectX each take the
    `PCIeLinks` entries where they are an end and set their own associations
    (9.3). The ConnectX creates the GPU's endpoint in its own fabric, named from
    the peer.
-3. **External fabrics.** For each `PCIeExternalFabric`, create the fabric
-   `fabrics/<Name>` with zone 0, the switch `ConnectX_Switch_<switch index>`
-   under it (switch function of the `Switch` device, with an upstream port and
-   the listed downstream ports), and one endpoint per `Endpoints` entry, named
-   `ConnectX_Switch_<peer index>`. Set the associations of 9.3.
+3. **Switch functions.** For each `Functions` entry of a device, create the
+   switch and its ports (9.1). The records add to the device's own switch from
+   its feature map; that switch then keeps to upstream port 0, so the two do
+   not share a port. The fabric, zone and endpoints of the external fabrics are
+   EM records.
 4. **Later changes.** As in 8.3 step 7.
 
 Path rules for the peer:
@@ -376,12 +493,14 @@ Path rules for the peer:
 | --- | --- | --- |
 | GPU PCIe | `fabrics/<prefix>PCIeTopology_{peerIndex}/Switches/ConnectX_Switch_{peerIndex}` | `.../Ports/{peerPort}` |
 | ConnectX PCIe (to a GPU) | `fabrics/<prefix>PCIeTopology_{index}/Endpoints/{peerBase}` | `accelerator/{peerBase}/Ports/{peerPort}` |
-| External switch downstream port | `fabrics/<external fabric>/Endpoints/ConnectX_Switch_{peerIndex}` | none (the peer is an endpoint) |
 
 `{peerIndex}` is the trailing number of the peer name, `{index}` that of the
-device itself.
+device itself. The external switch downstream ports need no peer path: their
+link to the endpoint is the reverse of the EM endpoint `connected_port`.
 
 ### 9.3 Associations
+
+Set by nsmd, each device on its own objects:
 
 | Object | Forward | Backward | Target |
 | --- | --- | --- | --- |
@@ -391,18 +510,29 @@ device itself.
 | ConnectX `DOWN_0` | `associated_endpoint` | `connected_port` | the GPU endpoint in the ConnectX fabric |
 | ConnectX fabric endpoint of the GPU | `entity_link` | `endpoint` | the GPU processor `accelerator/{peerBase}` |
 | ConnectX switch | `processor` | `all_switches` | the GPU processor |
-| External fabric | `chassis` | `fabrics` | `chassis/{Switch device}` |
-| External fabric | `all_switches` | `fabrics` | its switch |
 | External switch | `parent_chassis` | `all_switches` | `chassis/{Switch device}` |
 | External switch | `fabrics` | `all_switches` | the external fabric |
 | External switch | `all_states` | `parent_device` | each of its ports |
-| External fabric endpoint | `entity_link` | `endpoint` | the peer ConnectX's own switch `fabrics/<prefix>PCIeTopology_{peerIndex}/Switches/ConnectX_Switch_{peerIndex}` |
+
+Set by EM, written in the external fabric and endpoint records as
+`xyz.openbmc_project.Association.Definitions` triples (absolute paths under
+`/xyz/openbmc_project/inventory/system`):
+
+| Object | Forward | Backward | Target |
+| --- | --- | --- | --- |
+| External fabric | `chassis` | `fabrics` | `chassis/{Switch device}` |
+| External fabric | `all_switches` | `fabrics` | its switch `fabrics/<Name>/Switches/ConnectX_Switch_<switch index>` |
+| External fabric endpoint | `entity_link` | `endpoint` | the peer ConnectX's own switch `fabrics/HGX_PCIeTopology_<p>/Switches/ConnectX_Switch_<p>` |
 | External fabric endpoint | `switch` | `all_endpoints` | the external switch |
 | External fabric endpoint | `zone` | `zone_endpoints` | `fabrics/<Name>/zones/0` |
 | External fabric endpoint | `connected_port` | `associated_endpoint` | the switch downstream `Port` |
 
-The external fabric rows are the associations of the develop HGX-R
-configuration (`hgxr_bf4_astra_fabric.json`), now created by nsmd from names.
+The external zones have no associations of their own. These rows are the
+associations of the legacy HGX-R configuration (`hgxr_bf4_astra_fabric.json`),
+plus the endpoint `connected_port`, which the legacy image did not have. On the
+legacy image nsmd hosted the external fabrics, zones and endpoints, and the
+fabric carried `Common.UUID`; the EM fabric has no UUID, which bmcweb's Fabric
+resource does not read.
 
 ### 9.4 Redfish result
 
@@ -410,7 +540,9 @@ configuration (`hgxr_bf4_astra_fabric.json`), now created by nsmd from names.
 | --- | --- |
 | `Fabrics/HGX_PCIeTopology_<n>` switch ports `Links.AssociatedEndpoints` | ConnectX link associations |
 | GPU PCIe port `Links.ConnectedSwitches`, `Links.ConnectedSwitchPorts` | GPU link associations |
-| `Fabrics/HGX_PCIeTopology_8/9` with switch, zone and endpoints | nsmd, from `PCIeExternalFabric` |
+| `Fabrics/HGX_PCIeTopology_8/9`, their `Zones` and `Endpoints`; zone and switch `Links.Endpoints`; endpoint `ConnectedEntities`, `Links.Zones` | EM external fabric, zone and endpoint records |
+| External switch and its ports, port `Links.AssociatedEndpoints` | nsmd switch; reverse of the EM endpoint `connected_port` |
+| External endpoint `Links.ConnectedPorts` | empty: bmcweb looks for the peer ConnectX switch's `all_switches`, which nothing sets |
 
 ## 10. Develop compared with this model
 
@@ -418,7 +550,7 @@ configuration (`hgxr_bf4_astra_fabric.json`), now created by nsmd from names.
 | --- | --- | --- |
 | Containment, same-board relations (#1 to #9) | board, topology and entity files | unchanged |
 | NVLink links (#10 to #12) | `hgxr_link_topology.json` generated in `meta-hgxr` from `HGXR_NVLink_Mapping.xlsx`: per-port records with full-path associations, read by nsmd's topology binder | NVLink fabric file, names only |
-| NVLink fabric objects (#13) | not in develop EM for HGX-R | EM logical objects plus keywords; nsmd associations |
+| NVLink fabric objects (#13) | not in develop EM for HGX-R | EM logical objects with their own associations, plus keywords |
 | GPU to ConnectX (#14) | not on develop; in the legacy `hgxr/` configuration as `CONNECTED_CX9_INSTANCE_NUM` | PCIe topology file |
 | ConnectX to external switch (#15) | `NSM_Astra` lists `HGX_PCIeTopology_8/9` by name only; wiring in the legacy `hgxr_bf4_astra_fabric.json` | PCIe topology file |
 | Derived (#16, #17) | from the generated file; some second directions missing | nsmd, from the link entries |
@@ -446,24 +578,53 @@ grouped so it can be read against the mapping sheet.
   goes in with the nsmd change.
 - Topology readiness (`Configuration.TopologyReadiness`) is a separate EM
   change.
-- The draft that proposed the association rules kept the associations with an
-  EM-owned end (fabric, zone, endpoints, endpoint `entity_link`) in the EM
-  fabric records. Here they move to nsmd (rule 6.2.5), so no EM file holds an
-  association or an nsmd path. To agree with the draft's author.
-- Rule 6.2.5 relies on nsmd hosting `Association.Definitions` on paths where EM
-  hosts the inventory interface; to be checked on the HMC that bmcweb shows
-  the fabric links unchanged.
-- `NSM_Astra` in `HGX_Baseboard_HGXR.json` lists `HGX_PCIeTopology_8/9`, which
-  `PCIeExternalFabric` now describes; one of the two goes once nsmd reads the
-  PCIe file.
+- The associations with an EM-owned end (fabric, endpoints, endpoint
+  `entity_link`) stay in the EM fabric records (rule 6.2.5), as in the draft
+  that proposed the association rules and as on the legacy HGX-R image. Every
+  path of a logical object has one owning service, EM.
+- The EM records name objects of other daemons: nsmd switches
+  (`fabrics/HGX_NVLinkFabric_0/Switches/NVSwitch_<k>`), the fabric manager
+  (`managers/HGX_FabricManager_0`) and the GPU (`accelerator/GPU_<n>`). Until
+  those objects exist the associations stay pending; the names are to be checked
+  against the image that installs this file.
+- The legacy HGX-R image also linked the switch temperature and power sensors to
+  the fabric (reverse-only `fabric` associations). The fabric record does not
+  carry them.
+- The endpoint record stays in EM until nsmd creates fabric endpoints. Removing
+  it earlier loses the Endpoints collection, the switch and zone
+  `Links.Endpoints`, the switch port `AssociatedEndpoints`, and the switch port
+  `ConnectedPorts` to the GPU port (bmcweb reads `processor_port` only through
+  `associated_endpoint`).
+- The external PCIe fabrics `HGX_PCIeTopology_8/9`, their zones and endpoints
+  are EM records (section 9). The ConnectX fabrics `HGX_PCIeTopology_0` to `_7`
+  stay with nsmd for now. nsmd names them `{platformPrefix}PCIeTopology_{deviceBase}`
+  (`HGX_PCIeTopology_ConnectX_<n>`), so the external endpoint `entity_link`
+  target `fabrics/HGX_PCIeTopology_<p>/Switches/ConnectX_Switch_<p>` stays
+  pending until nsmd creates the ConnectX switch under that name; the HGX-R
+  ConnectX records also carry no `SwitchName` for the switch feature.
+- nsmd does not yet read `PCIeSwitchFunctions`. Until it does, the switches
+  `ConnectX_Switch_1/7` under `HGX_PCIeTopology_8/9` and their ports are not
+  created, and the EM fabric `all_switches` and endpoint `switch` and
+  `connected_port` stay pending. On the legacy HGX-R image the switch under
+  `HGX_PCIeTopology_8` had no ports; check on the HMC that `HGX_ConnectX_1` and
+  `_7` report upstream port 1. `NSM_Astra` in `HGX_Baseboard_HGXR.json` also
+  lists `HGX_PCIeTopology_8/9`; it can go once nsmd reads the switch
+  functions.
+- The switch function toggles (9.1) need nsmd support: the creator reads them
+  from the record, and `NsmPCIePortDiscovery` takes them as options in place of
+  creating configuration information, lanes and every telemetry group on each
+  port. A generic `NSM_Policy` `"Enabled"` on the nsmd feature would still turn
+  the feature off unless nsmd marks it as not overridable; the toggles are not
+  meant to be set there. The fractal mockup has no `PCIeEqualization` on the
+  external switch `UP_0`; if that is intended, set
+  `PortConfigurationInfoEnabled: false` on the HGX-R entries. The `External*`
+  features in the nsmd `cx_io` map do the same job as the switch functions and
+  go when nsmd reads them.
 - GPU PCIe port name `PCIe_0` and the nsmd path prefixes (`accelerator/`,
   `fabrics/`) to be confirmed against nsmd.
 - The NVLink endpoint record probes every `gpu` `NvDevice` of generation `vr`.
   It is correct only because the file is installed on HGX-R alone; a platform
   with two fabrics, or GPUs outside the fabric, needs a narrower probe.
-- The develop fabric configuration also linked the switch temperature and power
-  sensors to the fabric (reverse-only `fabric` associations). They are left to
-  nsmd, which names those sensors; to be confirmed against Redfish.
 - The NVSwitch board records still carry `PortName0`/`PortName1` for the PLDM
   port sensors 5572 and 5573, the same port role information as `NVLinkPorts`;
   to move once pldm can read it from the fabric file.

@@ -8,85 +8,143 @@
             "type": "string",
             "minLength": 1
         },
-        "PortName": {
-            "description": "Port object name of the device (PCIe_0, DOWN_0, ...).",
-            "type": "string",
-            "minLength": 1
-        },
         "PCIeLinks": {
-            "description": "The PCIe links a device owns. Each link is written once, on one of its two ends.",
+            "description": "The PCIe links of one device into the fabric of its Topology record. A device has at most one PCIeLinks entry.",
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "Device": {
-                    "$ref": "#/$defs/DeviceName"
-                },
                 "Links": {
                     "type": "array",
                     "minItems": 1,
                     "items": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "properties": {
-                            "Port": {
-                                "$ref": "#/$defs/PortName"
-                            },
-                            "PeerDevice": {
-                                "$ref": "#/$defs/DeviceName"
-                            },
-                            "PeerPort": {
-                                "$ref": "#/$defs/PortName"
-                            }
-                        },
-                        "required": ["Port", "PeerDevice", "PeerPort"]
+                        "$ref": "nvidia_topology.json#/$defs/FabricLink"
                     }
                 },
                 "Name": {
-                    "type": "string"
+                    "description": "Device name (GPU_0, ConnectX_Switch_0, ...).",
+                    "$ref": "#/$defs/DeviceName"
                 },
                 "Type": {
                     "const": "PCIeLinks"
                 }
             },
-            "required": ["Device", "Links", "Name", "Type"]
+            "required": ["Links", "Name", "Type"]
         },
-        "PCIeExternalFabric": {
-            "description": "A PCIe fabric formed by the external switch function of one device, and the devices reached through its downstream ports.",
+        "FabricHost": {
+            "description": "Record-level key of a Topology record: the device whose switch functions host the fabric.",
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "Endpoints": {
+                "Device": {
+                    "description": "Device name (ConnectX_1, ...).",
+                    "$ref": "#/$defs/DeviceName"
+                }
+            },
+            "required": ["Device"]
+        },
+        "PCIeSwitchFunctions": {
+            "description": "The PCIe switch functions of one device. For each enabled function nsmd creates the switch fabrics/<Fabric>/Switches/<Switch> and its ports, with their sensors and associations, from the device it queries. Every toggle is read from this record only, not from NSM_Policy; an absent toggle is true.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "Device": {
+                    "description": "Device that hosts the switch functions; every sensor of a function queries it.",
+                    "$ref": "#/$defs/DeviceName"
+                },
+                "Enabled": {
+                    "description": "False turns off every function of the device (default true).",
+                    "type": "boolean"
+                },
+                "Functions": {
                     "type": "array",
                     "minItems": 1,
                     "items": {
                         "type": "object",
                         "additionalProperties": false,
                         "properties": {
-                            "Port": {
-                                "description": "Downstream port of the switch.",
-                                "$ref": "#/$defs/PortName"
+                            "Enabled": {
+                                "description": "False turns off this function (default true).",
+                                "type": "boolean"
                             },
-                            "PeerDevice": {
-                                "description": "Device reached through Port; it becomes an endpoint of the fabric.",
-                                "$ref": "#/$defs/DeviceName"
+                            "Fabric": {
+                                "description": "Fabric object name; the switch is created under fabrics/<Fabric>/Switches/.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "PortConfigurationInfoEnabled": {
+                                "description": "False: no configuration information (PCIeEqualization) on the upstream port (default true).",
+                                "type": "boolean"
+                            },
+                            "PortLanesEnabled": {
+                                "description": "False: no Lanes/<n> objects under the ports (default true).",
+                                "type": "boolean"
+                            },
+                            "PortTelemetryGroups": {
+                                "description": "PCIe telemetry groups polled on each port (default all). To poll none, set PortsEnabled false.",
+                                "type": "array",
+                                "minItems": 1,
+                                "uniqueItems": true,
+                                "items": {
+                                    "enum": [1, 2, 3, 4, 5, 7, 10]
+                                }
+                            },
+                            "PortsEnabled": {
+                                "description": "False: no ports under the switch (default true).",
+                                "type": "boolean"
+                            },
+                            "Switch": {
+                                "description": "Switch object name.",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "SwitchEnabled": {
+                                "description": "False: no switch object (default true). Requires PortsEnabled false, since the ports' parent_device is the switch.",
+                                "type": "boolean"
+                            },
+                            "UpstreamPortIndex": {
+                                "description": "Upstream port of the device that this function owns; all upstream ports when absent. Two functions of a device never own the same upstream port.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 255
+                            },
+                            "UpstreamPortName": {
+                                "description": "Upstream port name prefix (default UP).",
+                                "type": "string",
+                                "minLength": 1
+                            },
+                            "DownstreamPortName": {
+                                "description": "Downstream port name prefix (default DOWN).",
+                                "type": "string",
+                                "minLength": 1
                             }
                         },
-                        "required": ["Port", "PeerDevice"]
+                        "required": ["Fabric", "Switch"],
+                        "if": {
+                            "properties": {
+                                "SwitchEnabled": {
+                                    "const": false
+                                }
+                            },
+                            "required": ["SwitchEnabled"]
+                        },
+                        "then": {
+                            "properties": {
+                                "PortsEnabled": {
+                                    "const": false
+                                }
+                            },
+                            "required": ["PortsEnabled"]
+                        }
                     }
                 },
                 "Name": {
-                    "description": "Fabric name; the fabric object is fabrics/<Name>.",
                     "type": "string"
                 },
-                "Switch": {
-                    "description": "Device whose external switch function forms the fabric.",
-                    "$ref": "#/$defs/DeviceName"
-                },
                 "Type": {
-                    "const": "PCIeExternalFabric"
+                    "const": "PCIeSwitchFunctions"
                 }
             },
-            "required": ["Endpoints", "Name", "Switch", "Type"]
+            "required": ["Device", "Functions", "Name", "Type"]
         }
     }
 }
