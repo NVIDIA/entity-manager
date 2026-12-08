@@ -248,6 +248,7 @@
                     "ChassisName": "HGX_IRoT_GPU_$Instance * 2",
                     "InfoRomName": "HGX_InfoROM_GPU_$Instance * 2",
                     "OcpRecoveryI2cAddress": 105,
+                    "OcpRecoveryI2cBus": "$Instance * 2 + 86",
                     "RecoveryType": "OCP",
                     "SoftwareName": "HGX_FW_GPU_$Instance * 2"
                 },
@@ -273,6 +274,7 @@
                     "ChassisName": "HGX_IRoT_GPU_$Instance * 2 + 1",
                     "InfoRomName": "HGX_InfoROM_GPU_$Instance * 2 + 1",
                     "OcpRecoveryI2cAddress": 106,
+                    "OcpRecoveryI2cBus": "$Instance * 2 + 87",
                     "RecoveryType": "OCP",
                     "SoftwareName": "HGX_FW_GPU_$Instance * 2 + 1"
                 },
