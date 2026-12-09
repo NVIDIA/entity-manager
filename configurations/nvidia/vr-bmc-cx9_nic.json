@@ -17,7 +17,6 @@
                 "Kind": "cx9_nic",
                 "LocationContext": "$LocationContext",
                 "Name": "NSM_Telemetry",
-                "ParameterOverrides": {},
                 "PlatformPrefix": "$Platform.NamePrefix",
                 "PortLocationReference": "$PortLocationReference",
                 "SwitchName": "$SwitchName",
@@ -54,6 +53,10 @@
     {
         "Exposes": [
             {
+                "FWInventoryOnlyComponent": {
+                    "Bay_C_CX_NVConfig_MLNX_$Instance": 4,
+                    "Bay_C_CX_NVConfig_OEM_$Instance": 3
+                },
                 "FirmwareName": "BF4_1",
                 "Name": "$Name_PLDM",
                 "NetworkAdapter": "Bay_C_CX_NIC_$Instance",
@@ -71,7 +74,10 @@
                     "Bay_C_CX_NIC_$Instance_Port_1_Voltage_0": 401,
                     "Port_0": 200
                 },
-                "Type": "PLDMDevice"
+                "Type": "PLDMDevice",
+                "UpdateableComponents": {
+                    "FW_$Name": 1
+                }
             }
         ],
         "Name": "$Name_Platform",
