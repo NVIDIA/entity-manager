@@ -1934,6 +1934,7 @@
             "description": "nsmd device kind: the key of nsmd's compiled device table, which gives the NSM device type, role and base feature list.",
             "enum": [
                 "baseboard",
+                "baseboard_sma",
                 "bluefield_nic",
                 "bluefield_sma",
                 "bmc_erot",
@@ -1952,18 +1953,15 @@
                 "gpu_sxm",
                 "hmc_erot",
                 "hmc_hpm_sma",
+                "nvlink_mgmt_nic",
                 "nvswitch",
-                "nvswitch_sma"
+                "nvswitch_sma",
+                "sxm_sma"
             ]
         },
         "NsmKindPending": {
             "description": "Device kinds whose entity file publishes an NSM_Telemetry item although nsmd has no entry for the kind in its device table yet; nsmd skips the item until it has one.",
-            "enum": [
-                "cpu_erot",
-                "cpu_erot_i2c",
-                "nvlink_mgmt_nic",
-                "storage_backplane_sma"
-            ]
+            "enum": ["cpu_erot", "cpu_erot_i2c", "storage_backplane_sma"]
         },
         "NsmFeatureSettings": {
             "description": "One feature's settings, published as a{sv}: Enabled enables or disables the feature, every other key sets that feature parameter.",
@@ -2066,6 +2064,10 @@
                 },
                 "MemoryLocationCode": {
                     "description": "Template variable: location code of the device's memory.",
+                    "type": "string"
+                },
+                "NetworkAdapterName": {
+                    "description": "Template variable: name of the device's network adapter. A record that does not set it gets it from the platform policy TemplateValues.",
                     "type": "string"
                 },
                 "NvLinkCount": {

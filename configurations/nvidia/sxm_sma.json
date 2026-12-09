@@ -1,0 +1,60 @@
+[
+    {
+        "Exposes": [
+            {
+                "DeviceType": "$Name",
+                "Name": "$Name",
+                "SupportedDumps": [
+                    "RoT",
+                    "SMA",
+                    "GPUDiag"
+                ],
+                "Type": "Dump"
+            },
+            {
+                "BridgePoolEndEID": "$PoolEndEID",
+                "BridgePoolStartEID": "$PoolStartEID",
+                "Configuration": 1,
+                "IgnoreEIDs": "$IgnoreEIDs",
+                "InterfaceNum": 0,
+                "Name": "$Name",
+                "PollingInterval": "5",
+                "Port": "$Port",
+                "RootHubPath": "$RootHubPath",
+                "StaticEndpointID": "$EID",
+                "Type": "MCTPUSBDevice"
+            },
+            {
+                "EID": "$EID",
+                "InstanceNumber": "$Instance",
+                "Kind": "sxm_sma",
+                "Name": "NSM_Telemetry",
+                "ParameterOverrides": {},
+                "ParentChassis": "$ParentChassis",
+                "PlatformPrefix": "$Platform.NamePrefix",
+                "Type": "NSM_Telemetry"
+            },
+            {
+                "Name": "$Name_PLDM",
+                "SensorAuxNames": {
+                    "$Name_Temp_0": 17
+                },
+                "Type": "PLDMDevice",
+                "UpdateableComponents": {
+                    "$Platform.NamePrefixFW_SXM_SMA_$Instance": 65282
+                }
+            },
+            {
+                "ConnectsToName": "$Platform.BmcName",
+                "DeviceAddress": "MCTP:$EID",
+                "DeviceType": "MCTPBridge",
+                "Name": "$Name",
+                "PhysicalInterface": "usb1:0x0955:0xcf11:$Port",
+                "Type": "PlatformDevice"
+            }
+        ],
+        "Name": "$Name",
+        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^sxm_sma$', 'Generation': 'vr'})",
+        "Type": "NvDevice"
+    }
+]

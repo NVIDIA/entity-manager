@@ -16,12 +16,16 @@
                 "Type": "MCTPBridgePoolDevice"
             },
             {
+                "BridgeName": "chassis/$Bridge",
                 "Disable": [],
                 "EID": "$EID",
                 "InstanceNumber": "$Instance",
                 "Kind": "nvlink_mgmt_nic",
                 "Name": "NSM_Telemetry",
+                "NetworkAdapterName": "NVLinkManagementNIC_$Instance",
                 "ParameterOverrides": {},
+                "ParentChassis": "$ParentChassis",
+                "PlatformPrefix": "$Platform.NamePrefix",
                 "Type": "NSM_Telemetry"
             },
             {

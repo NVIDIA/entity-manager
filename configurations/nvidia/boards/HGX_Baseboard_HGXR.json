@@ -331,8 +331,9 @@
                 "Generation": "vr",
                 "IgnoreEIDs": "$IgnoreEIDs",
                 "Instance": "$Instance",
-                "Kind": "gpu_sma",
+                "Kind": "sxm_sma",
                 "Name": "HGX_SXM_SMA_$Instance",
+                "ParentChassis": "chassis/HGX_GPU_SXM_$SxmIndex",
                 "Recovery": {
                     "RecoveryGpio": "SXM_$SxmIndex_MCU_RECOV_L-O",
                     "RecoveryType": "MCU",
@@ -356,7 +357,7 @@
                 "Kind": "gpu",
                 "LocationCode": "GPU$Instance",
                 "Name": "HGX_GPU_$Instance",
-                "ParentChassis": "HGX_GPU_SXM_$SxmIndex",
+                "ParentChassis": "chassis/HGX_GPU_SXM_$SxmIndex",
                 "Recovery": {
                     "ChassisName": "HGX_IRoT_GPU_$Instance",
                     "OcpInfoRom": false,
@@ -372,6 +373,16 @@
                     "Medium": "bridge",
                     "PoolIndex": 0
                 },
+                "Type": "NvDevice"
+            },
+            {
+                "EID": "$Instance * 3 + 49",
+                "Generation": "vr",
+                "Instance": "$SxmIndex",
+                "Kind": "gpu_sxm",
+                "LocationCode": "SXM$SxmIndex",
+                "Name": "HGX_GPU_SXM_$SxmIndex",
+                "ParentChassis": "chassis/HGX_Chassis_0",
                 "Type": "NvDevice"
             }
         ],
@@ -392,7 +403,7 @@
                 "Generation": "vr",
                 "IgnoreEIDs": "86,87",
                 "Instance": 0,
-                "Kind": "hmc_hpm_sma",
+                "Kind": "baseboard_sma",
                 "LeakDetectorChassis": "HGX_Chassis_0",
                 "Name": "HGX_Baseboard_SMA_0",
                 "ParentChassis": "chassis/HGX_Chassis_0",

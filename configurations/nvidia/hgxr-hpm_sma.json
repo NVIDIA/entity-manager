@@ -28,9 +28,12 @@
                 "Disable": [],
                 "EID": "$EID",
                 "InstanceNumber": "$Instance",
-                "Kind": "hmc_hpm_sma",
+                "Kind": "baseboard_sma",
+                "LeakDetectorChassis": "$LeakDetectorChassis",
                 "Name": "NSM_Telemetry",
                 "ParameterOverrides": {},
+                "ParentChassis": "$ParentChassis",
+                "PlatformPrefix": "$Platform.NamePrefix",
                 "Type": "NSM_Telemetry"
             },
             {
@@ -43,7 +46,7 @@
             }
         ],
         "Name": "$Name",
-        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^hmc_hpm_sma$', 'Generation': '^vr$'})",
+        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^baseboard_sma$', 'Generation': 'vr'})",
         "Type": "NvDevice"
     },
     {
@@ -66,7 +69,7 @@
             }
         ],
         "Name": "$Name_LeakDetection",
-        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^hmc_hpm_sma$', 'Generation': '^vr$', 'LeakDetectorChassis': '.'})",
+        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^baseboard_sma$', 'Generation': 'vr', 'LeakDetectorChassis': '.'})",
         "Type": "LeakDetection"
     }
 ]

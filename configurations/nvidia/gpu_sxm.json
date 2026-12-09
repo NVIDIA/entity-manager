@@ -1,0 +1,20 @@
+[
+    {
+        "Exposes": [
+            {
+                "EID": "$EID",
+                "InstanceNumber": "$Instance",
+                "Kind": "gpu_sxm",
+                "LocationCode": "$LocationCode",
+                "Name": "NSM_Telemetry",
+                "ParameterOverrides": {},
+                "ParentChassis": "$ParentChassis",
+                "PlatformPrefix": "$Platform.NamePrefix",
+                "Type": "NSM_Telemetry"
+            }
+        ],
+        "Name": "$Name",
+        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^gpu_sxm$', 'Generation': 'vr'})",
+        "Type": "NvDevice"
+    }
+]
