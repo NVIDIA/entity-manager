@@ -1214,19 +1214,6 @@
     {
         "Exposes": [
             {
-                "Interface": "mctpvrot0",
-                "Name": "MCTPVROT_0",
-                "StaticEndpointID": "100",
-                "Type": "MCTPXROTTarget"
-            }
-        ],
-        "Name": "BMC_VROT",
-        "Probe": "FOUND('Nvidia PG556 BMC AST2700')",
-        "Type": "NvDevice"
-    },
-    {
-        "Exposes": [
-            {
                 "GlacierPackageUUID": "F70650A20D174C8F8A9E7CFA5CE5BD94",
                 "Name": "RecoveryPackages",
                 "Type": "RecoveryPackages"
