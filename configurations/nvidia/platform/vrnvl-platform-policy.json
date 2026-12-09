@@ -40,11 +40,87 @@
                 "Name": "NSM_Policy_BlueField_NIC",
                 "Policy": [
                     {
+                        "DebugToken": {
+                            "Enabled": false
+                        },
                         "Devices": [],
+                        "IRoTAsset": {
+                            "Enabled": false
+                        },
+                        "IRoTAssociations": {
+                            "Enabled": false
+                        },
+                        "IRoTChassisType": {
+                            "Enabled": false
+                        },
+                        "IRoTFieldReplaceable": {
+                            "Enabled": false
+                        },
+                        "IRoTHealth": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationCode": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationContext": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationType": {
+                            "Enabled": false
+                        },
+                        "IRoTSPDMResponder": {
+                            "Enabled": false
+                        },
+                        "RoT": {
+                            "Enabled": false
+                        },
                         "TemplateValues": {
                             "NetworkAdapterName": "BlueField_NIC_0",
                             "PortCount": 2,
                             "SwitchName": "BlueField_Switch_0"
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
+            },
+            {
+                "Kind": "cx9_nic",
+                "Name": "NSM_Policy_CX9_NIC",
+                "Policy": [
+                    {
+                        "DebugToken": {
+                            "Enabled": false
+                        },
+                        "Devices": [],
+                        "IRoTAsset": {
+                            "Enabled": false
+                        },
+                        "IRoTAssociations": {
+                            "Enabled": false
+                        },
+                        "IRoTChassisType": {
+                            "Enabled": false
+                        },
+                        "IRoTFieldReplaceable": {
+                            "Enabled": false
+                        },
+                        "IRoTHealth": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationCode": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationContext": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationType": {
+                            "Enabled": false
+                        },
+                        "IRoTSPDMResponder": {
+                            "Enabled": false
+                        },
+                        "RoT": {
+                            "Enabled": false
                         }
                     }
                 ],
