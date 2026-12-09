@@ -52,7 +52,9 @@
             },
             {
                 "ExcludedInventory": [
-                    "BF4_0"
+                    "BF4_0",
+                    "BF4_2",
+                    "BF4_3"
                 ],
                 "Name": "Platform_FwUpdate_Exclusion",
                 "Type": "PLDMExclusion"

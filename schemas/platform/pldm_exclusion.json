@@ -9,7 +9,7 @@
                     "type": "string"
                 },
                 "ExcludedInventory": {
-                    "description": "Absolute D-Bus inventory paths pldmd should exclude from PLDM firmware-update discovery.",
+                    "description": "Device names, or absolute D-Bus inventory paths, pldmd should exclude from PLDM firmware-update discovery. A name matches the last segment of an endpoint's configured_by path.",
                     "type": "array",
                     "items": {
                         "type": "string"
