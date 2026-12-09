@@ -120,7 +120,7 @@
                 "Type": "TMP75C"
             },
             {
-                "ActiveLow": false,
+                "ActiveLow": true,
                 "LineName": "GLOBAL_WP_BUF-I",
                 "Name": "HMC_Global_WriteProtect",
                 "PollInterval": 5000,
