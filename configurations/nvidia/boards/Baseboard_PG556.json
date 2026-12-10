@@ -104,7 +104,12 @@
             "activation": "/xyz/openbmc_project/software/UEFI",
             "computer_system": "system/System_0"
         },
-        "Exposes": [],
+        "Exposes": [
+            {
+                "Name": "M2NVME0Port0",
+                "Type": "M2NVME0Port"
+            }
+        ],
         "Name": "Chassis_0",
         "Probe": [
             "FOUND('Nvidia PG556 BMC AST2700')",

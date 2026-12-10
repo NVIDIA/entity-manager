@@ -5,6 +5,11 @@
         },
         "Exposes": [
             {
+                "ConnectsToType": "M2NVME0Port",
+                "Name": "M2NVME0Port0",
+                "Type": "DownstreamPort"
+            },
+            {
                 "Address": "$EID",
                 "Name": "SSD_$SsdIndex_Temp_0",
                 "PowerState": "On",
