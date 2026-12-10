@@ -982,6 +982,8 @@ void postToDbus(const nlohmann::json& newConfiguration,
                             boardValues.update(propValue, true);
                         }
                     }
+                    boardValues.erase(boardIname);
+                    break;
                 }
             }
         }
