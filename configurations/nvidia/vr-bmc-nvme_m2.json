@@ -1,5 +1,8 @@
 [
     {
+        "Associations": {
+            "chassis": "chassis/Chassis_0"
+        },
         "Exposes": [
             {
                 "Address": "$EID",
