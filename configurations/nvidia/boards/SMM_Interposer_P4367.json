@@ -6,6 +6,27 @@
         },
         "Exposes": [
             {
+                "Index": 0,
+                "IpmiName": "SMM0RTCBattVolt0",
+                "Name": "SMM_0_RTC_Battery_Voltage_0",
+                "PollRate": 3600,
+                "ScaleFactor": 1,
+                "SensorParams": [
+                    {
+                        "MaxValue": 3.5
+                    }
+                ],
+                "Thresholds": [
+                    {
+                        "Direction": "less than",
+                        "Name": "lower critical",
+                        "Severity": 1,
+                        "Value": 2.0
+                    }
+                ],
+                "Type": "ADC"
+            },
+            {
                 "Name": "SMM0Port",
                 "Type": "SMMPort"
             }
