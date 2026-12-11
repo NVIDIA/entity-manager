@@ -147,6 +147,14 @@
                 "Device": {
                     "type": "string"
                 },
+                "Devices": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "minItems": 1,
+                    "maxItems": 2
+                },
                 "EndpointMacLimit": {
                     "type": "integer"
                 },
@@ -173,14 +181,14 @@
             },
             "required": [
                 "BmcAttached",
-                "Device",
                 "Forwarding",
                 "Name",
                 "PrettyName",
                 "QosRole",
                 "Type",
                 "Vlan"
-            ]
+            ],
+            "oneOf": [{ "required": ["Device"] }, { "required": ["Devices"] }]
         },
         "SwitchPort": {
             "type": "object",
@@ -243,7 +251,12 @@
                 },
                 "Role": {
                     "type": "string",
-                    "enum": ["BmcLink", "Endpoint", "UplinkMember"]
+                    "enum": [
+                        "BmcLink",
+                        "Endpoint",
+                        "InterSwitch",
+                        "UplinkMember"
+                    ]
                 },
                 "Type": {
                     "const": "SwitchPort"
