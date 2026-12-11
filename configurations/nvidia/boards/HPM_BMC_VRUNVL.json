@@ -4,8 +4,15 @@
             {
                 "ChipSelect": 0,
                 "Device": "ProcessorModule_SMA_0",
-                "MuxGpio": "OOB_MUX_CTRL0-O",
+                "Gpio": [
+                    {
+                        "ActiveValue": "high",
+                        "DeactiveValue": "low",
+                        "GpioLine": "B0_M0_OOB_MUX_CTRL0"
+                    }
+                ],
                 "Name": "BootSPI_0",
+                "Programmer": "linux_spi",
                 "TargetFirmware": "FW_CPU_0",
                 "Type": "SPI"
             }
@@ -19,8 +26,15 @@
             {
                 "ChipSelect": 0,
                 "Device": "ProcessorModule_SMA_1",
-                "MuxGpio": "SEC_OOB_MUX_CTRL0-O",
+                "Gpio": [
+                    {
+                        "ActiveValue": "high",
+                        "DeactiveValue": "low",
+                        "GpioLine": "B1_M0_OOB_MUX_CTRL0"
+                    }
+                ],
                 "Name": "BootSPI_1",
+                "Programmer": "linux_spi",
                 "TargetFirmware": "FW_CPU_1",
                 "Type": "SPI"
             }
@@ -39,8 +53,15 @@
             {
                 "ChipSelect": 1,
                 "Device": "ProcessorModule_SMA_0",
-                "MuxGpio": "OOB_MUX_CTRL1-O",
+                "Gpio": [
+                    {
+                        "ActiveValue": "high",
+                        "DeactiveValue": "low",
+                        "GpioLine": "B0_M0_OOB_MUX_CTRL1"
+                    }
+                ],
                 "Name": "RWSPI_0",
+                "Programmer": "linux_spi",
                 "Type": "SPI"
             }
         ],
@@ -59,8 +80,15 @@
             {
                 "ChipSelect": 1,
                 "Device": "ProcessorModule_SMA_1",
-                "MuxGpio": "SEC_OOB_MUX_CTRL1-O",
+                "Gpio": [
+                    {
+                        "ActiveValue": "high",
+                        "DeactiveValue": "low",
+                        "GpioLine": "B1_M0_OOB_MUX_CTRL1"
+                    }
+                ],
                 "Name": "RWSPI_1",
+                "Programmer": "linux_spi",
                 "Type": "SPI"
             }
         ],
