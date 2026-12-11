@@ -5,10 +5,10 @@
     "PlatformExposes": [
         {
             "Board": "HPM_BMC_VRCMX",
-            "Cpu0Port": "1.3.3",
+            "Cpu0Port": "1.2.3.3",
             "Instance": 0,
             "Name": "ProcessorModule_0",
-            "SmaPort": "1.3.1",
+            "SmaPort": "1.2.3.1",
             "Type": "NvBoard",
             "UsbRootHubPath": "/sys/devices/platform/ahb/1e6a3000.usb"
         },
@@ -22,7 +22,7 @@
             "Board": "OSFP_Board_VRCMX",
             "Cx0RecoveryI2cAddress": 72,
             "Cx0RecoveryI2cBus": 133,
-            "Cx1RecoveryI2cAddress": 74,
+            "Cx1RecoveryI2cAddress": 72,
             "Cx1RecoveryI2cBus": 134,
             "Instance": 0,
             "Name": "OSFP_Board_0",
@@ -35,7 +35,7 @@
             "Instance": 0,
             "Name": "StorageBackplane_0",
             "Type": "NvBoard",
-            "UsbHubPath": "1.2.3",
+            "UsbHubPath": "1.1",
             "UsbRootHubPath": "/sys/devices/platform/ahb/1e6a3000.usb"
         },
         {

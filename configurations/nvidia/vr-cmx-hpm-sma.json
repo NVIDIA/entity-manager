@@ -47,7 +47,32 @@
             "LeakDetectorChassis": "Chassis_0",
             "LocationContext": "$LocationContext",
             "Name": "NSM_Telemetry",
-            "ParameterOverrides": {},
+            "ParameterOverrides": {
+                "CPU_0_Die_0_Temp_0": {
+                    "MaxValue": 125.0,
+                    "MinValue": -40.0
+                },
+                "CPU_0_SocTemp_0": {
+                    "MaxValue": 125.0,
+                    "MinValue": -40.0
+                },
+                "External_SMA_0_Temp_0": {
+                    "MaxValue": 125.0,
+                    "MinValue": -40.0
+                },
+                "PCB_Temp_0": {
+                    "MaxValue": 125.0,
+                    "MinValue": -40.0
+                },
+                "PCB_Temp_1": {
+                    "MaxValue": 125.0,
+                    "MinValue": -40.0
+                },
+                "Temp_0": {
+                    "MaxValue": 125.0,
+                    "MinValue": -40.0
+                }
+            },
             "ParentChassis": "$ParentChassis",
             "PlatformPrefix": "$Platform.NamePrefix",
             "ProcessorModuleName": "$ParentChassis",

@@ -24,9 +24,25 @@
             "EID": "$EID",
             "InstanceNumber": "$Instance",
             "Kind": "storage_backplane_sma",
+            "LeakDetectorChassis": "$LeakDetectorChassis",
             "LocationContext": "$LocationContext",
             "Name": "NSM_Telemetry",
-            "ParameterOverrides": {},
+            "ParameterOverrides": {
+                "Temp_0": {
+                    "ChassisAssociationPaths": [
+                        "$ParentChassis"
+                    ],
+                    "MaxValue": 125.0,
+                    "MinValue": -40.0,
+                    "Name": "StorageBackplane_0_BusBar_Temp_$Instance",
+                    "PhysicalContext": "DCBus",
+                    "SensorId": 19,
+                    "ThresholdsEnabled": true,
+                    "UpperCaution": 100.0,
+                    "UpperCritical": 107.0,
+                    "UpperFatal": 110.0
+                }
+            },
             "ParentChassis": "$ParentChassis",
             "PlatformPrefix": "$Platform.NamePrefix",
             "Type": "NSM_Telemetry"

@@ -17,6 +17,49 @@
                 "Bus": "$bus",
                 "Name": "$bus StorageBackplane_FRU",
                 "Type": "EEPROM_24C128"
+            },
+            {
+                "CriticalReactionType": "None",
+                "LeakDetectorName": "StorageBackplane_0_LeakDetector_0",
+                "Name": "StorageBackplane_0_LeakDetector_0_Policy",
+                "ReactionDelaySeconds": 0,
+                "Type": "LeakDetectionPolicy"
+            },
+            {
+                "Address": "0x47",
+                "Bus": 9,
+                "IpmiName1": "SSDHSC_VoltIn",
+                "IpmiName2": "SSDHSC_VoltOut",
+                "IpmiName3": "SSDHSC_CurOut",
+                "IpmiName4": "SSDHSC_PowerIn",
+                "IpmiName5": "SSDHSC_Temp",
+                "Labels": [
+                    "vin",
+                    "vout1",
+                    "iout1",
+                    "pin",
+                    "temp1"
+                ],
+                "Name": "StorageBackplane_0_HSC_0",
+                "Name1": "StorageBackplane_0_HSC_0_Volt_In_0",
+                "Name2": "StorageBackplane_0_HSC_0_Volt_Out_0",
+                "Name3": "StorageBackplane_0_HSC_0_Cur_Out_0",
+                "Name4": "StorageBackplane_0_HSC_0_Pwr_0",
+                "Name5": "StorageBackplane_0_HSC_0_Temp_0",
+                "Type": "XDP720",
+                "iout1_Max": 20,
+                "iout1_Name": "StorageBackplane_0_HSC_0_Cur_Out_0",
+                "iout1_Scale": 1370,
+                "pin_Max": 1100,
+                "pin_Name": "StorageBackplane_0_HSC_0_Pwr_0",
+                "pin_Scale": 1370000,
+                "temp1_Max": 145,
+                "temp1_Min": -128,
+                "temp1_Name": "StorageBackplane_0_HSC_0_Temp_0",
+                "vin_Max": 100,
+                "vin_Name": "StorageBackplane_0_HSC_0_Volt_In_0",
+                "vout1_Max": 100,
+                "vout1_Name": "StorageBackplane_0_HSC_0_Volt_Out_0"
             }
         ],
         "Name": "StorageBackplane_0",
@@ -106,9 +149,18 @@
                 "Generation": "vr",
                 "Instance": 0,
                 "Kind": "cmx_storage_backplane_sma",
+                "LeakDetectorChassis": "StorageBackplane_0",
                 "LocationContext": "Chassis_0",
                 "Name": "StorageBackplane_SMA_0",
                 "ParentChassis": "board/StorageBackplane_0",
+                "Recovery": {
+                    "ChassisName": "StorageBackplane_SMA_0",
+                    "RecoveryGpio": "SSD_MCU0_RECOVERY_L-O",
+                    "RecoveryType": "MCU",
+                    "ResetGpio": "SSD_MCU0_RST_L-O",
+                    "SoftwareName": "FW_StorageBackplane_SMA_0",
+                    "Target": "MIDP"
+                },
                 "Transport": {
                     "Medium": "usb",
                     "PoolEndEID": "98",
@@ -123,9 +175,18 @@
                 "Generation": "vr",
                 "Instance": 1,
                 "Kind": "cmx_storage_backplane_sma",
+                "LeakDetectorChassis": "StorageBackplane_0",
                 "LocationContext": "Chassis_0",
                 "Name": "StorageBackplane_SMA_1",
                 "ParentChassis": "board/StorageBackplane_0",
+                "Recovery": {
+                    "ChassisName": "StorageBackplane_SMA_1",
+                    "RecoveryGpio": "SSD_MCU1_RECOVERY_L-O",
+                    "RecoveryType": "MCU",
+                    "ResetGpio": "SSD_MCU1_RST_L-O",
+                    "SoftwareName": "FW_StorageBackplane_SMA_1",
+                    "Target": "MIDP"
+                },
                 "Transport": {
                     "Medium": "usb",
                     "PoolEndEID": "114",

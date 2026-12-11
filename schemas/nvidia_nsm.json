@@ -1283,7 +1283,14 @@
                     "type": "array"
                 },
                 "DeviceInstance": {
-                    "oneOf": [{ "type": "integer" }, { "type": "string" }]
+                    "oneOf": [
+                        {
+                            "type": "integer"
+                        },
+                        {
+                            "type": "string"
+                        }
+                    ]
                 },
                 "InventoryObjPath": {
                     "type": "string"
@@ -1957,12 +1964,13 @@
                 "nvlink_mgmt_nic",
                 "nvswitch",
                 "nvswitch_sma",
-                "sxm_sma"
+                "sxm_sma",
+                "storage_backplane_sma"
             ]
         },
         "NsmKindPending": {
             "description": "Device kinds whose entity file publishes an NSM_Telemetry item although nsmd has no entry for the kind in its device table yet; nsmd skips the item until it has one.",
-            "enum": ["cpu_erot", "cpu_erot_i2c", "storage_backplane_sma"]
+            "enum": ["cpu_erot", "cpu_erot_i2c"]
         },
         "NsmFeatureSettings": {
             "description": "One feature's settings, published as a{sv}: Enabled enables or disables the feature, every other key sets that feature parameter.",

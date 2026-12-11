@@ -2184,6 +2184,137 @@
                         }
                     },
                     "offByDefault": ["LeakDetection"]
+                },
+                "storage_backplane_sma": {
+                    "templateValues": {
+                        "LocationCode": "optional",
+                        "LocationContext": "optional"
+                    },
+                    "features": {
+                        "Chassis": {
+                            "does": "Creates the device's chassis identity: its UUID and MCTP UUID, used by Redfish and by other services to match the device. Needed for every device that has a chassis.",
+                            "params": ["Name:string"]
+                        },
+                        "ChassisAttributes": {
+                            "does": "Fills in the chassis inventory properties (asset info, location, field-replaceable, chassis type, SKU, health) and optional chassis functions such as power limit, dimensions, write protect and reset metrics. Each optional function is a Supported flag param.",
+                            "params": [
+                                "AssetInformationAvailable:bool",
+                                "ChassisType:string",
+                                "DeviceDiagnosticsSupported:bool",
+                                "ErrorInjectionSupported:bool",
+                                "FieldReplaceable:bool",
+                                "LocationCode:string",
+                                "LocationContext:string",
+                                "LocationType:string",
+                                "Name:string",
+                                "ResetMetricsSupported:bool"
+                            ]
+                        },
+                        "ChassisIRoTResponder": {
+                            "does": "Code in development: the IRoT responder (SPDM) object of the device's chassis."
+                        },
+                        "ChassisParentAssociation": {
+                            "does": "Links this device's chassis to its parent board or chassis (parent_chassis) so Redfish shows the containment. The ParentChassisAssociationPath param picks board/ or chassis/ as the parent category.",
+                            "params": [
+                                "Name:string",
+                                "ParentChassisAssociationPath:string"
+                            ]
+                        },
+                        "DebugToken": {
+                            "does": "Enables debug-token handling for the device: install and status for a unified token, or a token object for NICs. Only built when the debug-token compile option is on.",
+                            "params": [
+                                "ChassisName:string",
+                                "DebugTokenDeviceType:string",
+                                "DebugTokenType:string[]"
+                            ]
+                        },
+                        "FWComponentType": {
+                            "does": "Placeholder: records the firmware component type but creates nothing; no nsmd consumer exists (code says open question).",
+                            "params": ["ComponentType:string", "Name:string"]
+                        },
+                        "IRoTAsset": {
+                            "does": "Publishes the IRoT's asset data (manufacturer, part and serial number, optional display name) on its chassis.",
+                            "params": ["AssetName:string", "Name:string"]
+                        },
+                        "IRoTAssociations": {
+                            "does": "Builds the IRoT's links: parent chassis, the components it protects (RoT inventory) and its chassis. Which links exist is set by the Enabled flags and path params.",
+                            "params": [
+                                "InventoryChassisAssociationsEnabled:bool",
+                                "Name:string",
+                                "ParentChassisAssociationsEnabled:bool",
+                                "RoTInventoryAssociationsEnabled:bool"
+                            ]
+                        },
+                        "IRoTChassisType": {
+                            "does": "Sets the IRoT chassis type (for example Component) shown in Redfish. Skipped if no ChassisType param is given.",
+                            "params": ["ChassisType:string", "Name:string"]
+                        },
+                        "IRoTFieldReplaceable": {
+                            "does": "Marks the IRoT as field replaceable or not in inventory. Skipped if the param is absent.",
+                            "params": ["FieldReplaceable:bool", "Name:string"]
+                        },
+                        "IRoTHealth": {
+                            "does": "Adds a Health status to the IRoT chassis in Redfish.",
+                            "params": ["Name:string"]
+                        },
+                        "IRoTLocationCode": {
+                            "does": "Sets the IRoT's location code (for example IRoT_0) in inventory. Skipped if no LocationCode param.",
+                            "params": ["LocationCode:string", "Name:string"]
+                        },
+                        "IRoTLocationContext": {
+                            "does": "Sets the IRoT's location context path (where it sits in the chassis hierarchy) in inventory. Skipped if absent.",
+                            "params": ["LocationContext:string", "Name:string"]
+                        },
+                        "IRoTLocationType": {
+                            "does": "Sets the IRoT's location type (for example Embedded) in inventory. Skipped if absent.",
+                            "params": ["LocationType:string", "Name:string"]
+                        },
+                        "IRoTSPDMResponder": {
+                            "does": "Publishes the IRoT's UUID (and optionally MCTP UUID) so the SPDM service can find and attest it. MctpUuidEnabled adds the MCTP UUID; HGXR disables it.",
+                            "params": ["Name:string"]
+                        },
+                        "LeakDetection": {
+                            "does": "Publishes leak detector sensors read through the SMA, with optional settable thresholds, under a board or chassis in Redfish. Sensor ids, names and limits come from params.",
+                            "params": [
+                                "BoardName:string",
+                                "MaxValue:double",
+                                "MinValue:double",
+                                "Name:string",
+                                "SensorIdMap:uint64[]",
+                                "SensorNameMap:string[]"
+                            ]
+                        },
+                        "RoT": {
+                            "does": "Creates the Root of Trust firmware model: slots (active and inactive AP and EC), key management, minimum security version, build type, optional image copy, update and failover policies. Slot arrays in params define it.",
+                            "params": [
+                                "ImageCopyEnabled:bool",
+                                "Name:string",
+                                "SlotChassisName:string[]",
+                                "SlotComponentClassification:uint64[]",
+                                "SlotComponentIdentifier:uint64[]",
+                                "SlotComponentIndex:uint64[]",
+                                "SlotFirmwareType:string[]",
+                                "SlotSoftwareName:string[]",
+                                "SlotType:string[]"
+                            ]
+                        },
+                        "Temp_0": {
+                            "does": "Polls the CMX midplane busbar temperature using sensor ID 19.",
+                            "params": [
+                                "Name:string",
+                                "SensorId:uint64",
+                                "MinValue:double",
+                                "MaxValue:double",
+                                "UpperFatal:double",
+                                "UpperCritical:double",
+                                "UpperCaution:double",
+                                "ThresholdsEnabled:bool",
+                                "PhysicalContext:string",
+                                "ChassisAssociationPaths:string[]"
+                            ]
+                        }
+                    },
+                    "offByDefault": ["LeakDetection"]
                 }
             }
         }
