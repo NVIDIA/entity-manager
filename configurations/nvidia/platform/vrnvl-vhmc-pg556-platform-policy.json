@@ -10,7 +10,10 @@
                         "ChassisPCIeDeviceLTSSMState": {
                             "Enabled": false
                         },
-                        "Devices": []
+                        "Devices": [],
+                        "Power_0": {
+                            "MaxAllowableOperatingValue": 4200.0
+                        }
                     }
                 ],
                 "Type": "NSM_Policy"
