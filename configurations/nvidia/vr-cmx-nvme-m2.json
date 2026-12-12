@@ -1,6 +1,9 @@
 {
     "Associations": {
-        "chassis": "board/ProcessorModule_0"
+        "chassis": [
+            "board/ProcessorModule_0",
+            "chassis/ProcessorModule_0"
+        ]
     },
     "Exposes": [
         {
