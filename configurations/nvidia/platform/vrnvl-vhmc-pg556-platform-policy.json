@@ -62,9 +62,27 @@
                         ]
                     },
                     {
+                        "CPU_0_Die_0_Temp_0": {
+                            "Name": "HGX_ProcessorModule_0_CPU_1_Die_0_Temp_0"
+                        },
+                        "CPU_0_SocTemp_0": {
+                            "Name": "HGX_ProcessorModule_0_CPU_1_SocTemp_0"
+                        },
                         "Devices": [
                             "HGX_ProcessorModule_SMA_1"
                         ],
+                        "External_SMA_0_Temp_0": {
+                            "Name": "HGX_ProcessorModule_0_External_SMA_1_Temp_0"
+                        },
+                        "GPU_VR_Temp_0": {
+                            "Name": "HGX_ProcessorModule_0_GPU_VR_Temp_1"
+                        },
+                        "ProcessorModuleChassis": {
+                            "Enabled": false
+                        },
+                        "ProcessorModuleChassisAttributes": {
+                            "Enabled": false
+                        },
                         "TotalGpuPower": {
                             "Enabled": false
                         }
