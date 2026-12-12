@@ -190,6 +190,12 @@
                     "PoolIndex": 3
                 },
                 "Type": "NvDevice"
+            },
+            {
+                "GpioLine": "BF4_GLOBAL_WP",
+                "Name": "BAY_C_GLOBAL_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
             }
         ],
         "Name": "BF4_BayC",

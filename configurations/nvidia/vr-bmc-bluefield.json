@@ -23,12 +23,6 @@
                 "PlatformPrefix": "$Platform.NamePrefix",
                 "PortCount": 2,
                 "Type": "NSM_Telemetry"
-            },
-            {
-                "GpioLine": "BF4_GLOBAL_WP",
-                "Name": "BAY_C_GLOBAL_WP",
-                "Polarity": "active_high",
-                "Type": "WriteProtect"
             }
         ],
         "Name": "$Name",
