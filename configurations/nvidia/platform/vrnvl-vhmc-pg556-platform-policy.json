@@ -75,7 +75,8 @@
                             "HGX_ProcessorModule_SMA_1"
                         ],
                         "External_SMA_0_Temp_0": {
-                            "Name": "HGX_ProcessorModule_0_External_SMA_1_Temp_0"
+                            "Name": "HGX_ProcessorModule_0_External_SMA_1_Temp_0",
+                            "PrimaryTemperatureAssociationEnabled": false
                         },
                         "GPU_VR_Temp_0": {
                             "Name": "HGX_ProcessorModule_0_GPU_VR_Temp_1"
