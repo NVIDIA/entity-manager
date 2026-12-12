@@ -14,6 +14,18 @@
                 "EID": 56,
                 "Name": "BlueField_0",
                 "Type": "MctpEndpointAssociation"
+            },
+            {
+                "GpioLine": "BF4_IO_GLOBAL_QSPI_WP_L-O",
+                "Name": "BAY_C_QSPI_WP",
+                "Polarity": "active_low",
+                "Type": "WriteProtect"
+            },
+            {
+                "GpioLine": "BF4_IO_WP_FRU_L-O",
+                "Name": "BAY_C_FRU_WP",
+                "Polarity": "active_low",
+                "Type": "WriteProtect"
             }
         ],
         "Name": "BlueField_0",
