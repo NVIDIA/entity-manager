@@ -114,8 +114,8 @@
                 "LocalAddress": "169.254.1.1",
                 "Name": "SwitchLink_sw0",
                 "Path": {
-                    "Lstp": "/dev/ttySmaSw1",
-                    "LstpChannel": 3
+                    "Lstp": "/dev/ttySmaSw2",
+                    "LstpChannel": 4
                 },
                 "PeerAddress": "169.254.1.2",
                 "Type": "SwitchLink"
@@ -128,8 +128,8 @@
                 "LocalAddress": "169.254.1.5",
                 "Name": "SwitchLink_sw1",
                 "Path": {
-                    "Lstp": "/dev/ttySmaSw2",
-                    "LstpChannel": 4
+                    "Lstp": "/dev/ttySmaSw1",
+                    "LstpChannel": 3
                 },
                 "PeerAddress": "169.254.1.6",
                 "Type": "SwitchLink"
