@@ -2,8 +2,9 @@
     {
         "Associations": {
             "assembly": [
-                "assembly/StorageBackplane_Board_FRU_Assembly0",
-                "assembly/StorageBackplane_Product_FRU_Assembly1"
+                "assembly/StorageBackplane_Chassis_FRU_Assembly0",
+                "assembly/StorageBackplane_Board_FRU_Assembly1",
+                "assembly/StorageBackplane_Product_FRU_Assembly2"
             ],
             "parent_chassis": "chassis/Chassis_0"
         },
@@ -88,56 +89,6 @@
             "Type": "xyz.openbmc_project.Inventory.Item.Chassis.ChassisType.Module"
         },
         "xyz.openbmc_project.Inventory.Item.ManagementService": {},
-        "xyz.openbmc_project.State.Decorator.Health": {
-            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
-        }
-    },
-    {
-        "Exposes": [],
-        "Name": "StorageBackplane Board FRU Assembly0",
-        "Probe": [
-            "xyz.openbmc_project.FruDevice({'BUS': 135, 'ADDRESS': 84})",
-            "AND",
-            "FOUND('NVIDIA CMX Platform')"
-        ],
-        "Type": "Assembly",
-        "xyz.openbmc_project.Inventory.Decorator.Asset": {
-            "BuildDate": "$BOARD_MANUFACTURE_DATE",
-            "Manufacturer": "$BOARD_MANUFACTURER",
-            "Model": "$BOARD_PRODUCT_NAME",
-            "PartNumber": "$BOARD_PART_NUMBER",
-            "SerialNumber": "$BOARD_SERIAL_NUMBER"
-        },
-        "xyz.openbmc_project.Inventory.Decorator.Location": {
-            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
-        },
-        "xyz.openbmc_project.Inventory.Item.Assembly": {},
-        "xyz.openbmc_project.State.Decorator.Health": {
-            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
-        }
-    },
-    {
-        "Exposes": [],
-        "Name": "StorageBackplane Product FRU Assembly1",
-        "Probe": [
-            "xyz.openbmc_project.FruDevice({'BUS': 135, 'ADDRESS': 84})",
-            "AND",
-            "FOUND('NVIDIA CMX Platform')"
-        ],
-        "Type": "Assembly",
-        "xyz.openbmc_project.Inventory.Decorator.Asset": {
-            "Manufacturer": "$PRODUCT_MANUFACTURER",
-            "Model": "$PRODUCT_PRODUCT_NAME",
-            "PartNumber": "$PRODUCT_PART_NUMBER",
-            "SerialNumber": "$PRODUCT_SERIAL_NUMBER"
-        },
-        "xyz.openbmc_project.Inventory.Decorator.Location": {
-            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
-        },
-        "xyz.openbmc_project.Inventory.Decorator.Revision": {
-            "Version": "$PRODUCT_VERSION"
-        },
-        "xyz.openbmc_project.Inventory.Item.Assembly": {},
         "xyz.openbmc_project.State.Decorator.Health": {
             "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
         }
@@ -416,5 +367,77 @@
         "Name": "CMX_StorageBackplane_Devices_$Instance",
         "Probe": "xyz.openbmc_project.Configuration.NvBoard({'Board': '^Storage_Backplane_VRCMX$'})",
         "Type": "NvDevice"
+    },
+    {
+        "Exposes": [],
+        "Name": "StorageBackplane Chassis FRU Assembly0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 135, 'ADDRESS': 84})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Assembly",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "NVIDIA",
+            "Model": "MGX CMX",
+            "PartNumber": "$CHASSIS_PART_NUMBER",
+            "SerialNumber": "$CHASSIS_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "StorageBackplane Board FRU Assembly1",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 135, 'ADDRESS': 84})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Assembly",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "BuildDate": "$BOARD_MANUFACTURE_DATE",
+            "Manufacturer": "$BOARD_MANUFACTURER",
+            "Model": "$BOARD_PRODUCT_NAME",
+            "PartNumber": "$BOARD_PART_NUMBER",
+            "SerialNumber": "$BOARD_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Item.Assembly": {},
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
+    },
+    {
+        "Exposes": [],
+        "Name": "StorageBackplane Product FRU Assembly2",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 135, 'ADDRESS': 84})",
+            "AND",
+            "FOUND('NVIDIA CMX Platform')"
+        ],
+        "Type": "Assembly",
+        "xyz.openbmc_project.Inventory.Decorator.Asset": {
+            "Manufacturer": "$PRODUCT_MANUFACTURER",
+            "Model": "$PRODUCT_PRODUCT_NAME",
+            "PartNumber": "$PRODUCT_PART_NUMBER",
+            "SerialNumber": "$PRODUCT_SERIAL_NUMBER"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Location": {
+            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
+        },
+        "xyz.openbmc_project.Inventory.Decorator.Revision": {
+            "Version": "$PRODUCT_VERSION"
+        },
+        "xyz.openbmc_project.Inventory.Item.Assembly": {},
+        "xyz.openbmc_project.State.Decorator.Health": {
+            "Health": "xyz.openbmc_project.State.Decorator.Health.HealthType.OK"
+        }
     }
 ]
