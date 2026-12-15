@@ -424,6 +424,7 @@ configs = [
     'nvidia/platform/vrunvl-hmc-platform-topology.json',
     'nvidia/platform/vrurmna-bmc-evb-platform-topology.json',
     'nvidia/platform/vrurmna-bmc-platform-topology.json',
+    'nvidia/platform/vrurmna-platform-policy.json',
     'nvidia/recovery_erot.json',
     'nvidia/rtx6000_pro.json',
     'nvidia/sxm_sma.json',

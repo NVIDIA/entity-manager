@@ -1,0 +1,60 @@
+{
+    "Name": "Nvidia VRU RMNA Firmware Policy",
+    "PlatformExposes": [
+        {
+            "Components": [
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/chassis/SMA_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 65282,
+                    "Manufacturer": "NVIDIA",
+                    "Name": "FW_NVSwitch_SMA_0"
+                },
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/chassis/SwitchModule_0"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 320,
+                    "Manufacturer": "Realtek",
+                    "Name": "SwitchModule_0"
+                },
+                {
+                    "AssociationBackward": [
+                        "activation"
+                    ],
+                    "AssociationEndpoint": [
+                        "/xyz/openbmc_project/inventory/system/chassis/SwitchModule_1"
+                    ],
+                    "AssociationForward": [
+                        "inventory"
+                    ],
+                    "ComponentIdentifier": 321,
+                    "Manufacturer": "Realtek",
+                    "Name": "SwitchModule_1"
+                }
+            ],
+            "MCTPTargetName": "SMA_0",
+            "Name": "SMA_0_Firmware",
+            "Type": "PLDMFirmwareDevice"
+        }
+    ],
+    "Probe": [
+        "FOUND('Nvidia VRU RMNA BMC')",
+        "OR",
+        "FOUND('Nvidia VRU RMNA BMC EVB')"
+    ],
+    "Type": "PlatformPolicy"
+}
