@@ -425,7 +425,7 @@
                 "EID": 20,
                 "Generation": "vr",
                 "Instance": 0,
-                "Kind": "bmc_hpm_sma",
+                "Kind": "mgx_hpm_sma",
                 "Name": "ProcessorModule_SMA_0",
                 "Recovery": {
                     "RecoveryGpio": "B0_M1_MCU_RECOVERY_L-O",

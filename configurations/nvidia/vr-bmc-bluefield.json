@@ -162,7 +162,7 @@
             {
                 "Address": "$Address",
                 "Bus": "$Bus",
-                "Name": "MCTPI2C_$Bus",
+                "Name": "$Name",
                 "PollingInterval": "5",
                 "StaticEndpointID": "$EID",
                 "Type": "MCTPI2CTarget"

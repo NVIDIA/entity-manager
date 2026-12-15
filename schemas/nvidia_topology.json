@@ -122,6 +122,7 @@
                 "hmc_bridge_hpm_sma",
                 "hmc_hpm_sma",
                 "irot",
+                "mgx_hpm_sma",
                 "ns_sma",
                 "nvlink_mgmt_nic",
                 "nvme_e1s",

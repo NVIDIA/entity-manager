@@ -4,7 +4,7 @@
             {
                 "Configuration": 1,
                 "InterfaceNum": 0,
-                "Name": "StorageSMA_$Instance",
+                "Name": "$Name",
                 "PollingInterval": "5",
                 "Port": "$Port",
                 "RootHubPath": "$RootHubPath",
@@ -19,6 +19,13 @@
                 "Name": "NSM_Telemetry",
                 "ParameterOverrides": {},
                 "Type": "NSM_Telemetry"
+            },
+            {
+                "Name": "$Name_PLDM",
+                "Type": "PLDMDevice",
+                "UpdateableComponents": {
+                    "FW_$Name": 65282
+                }
             }
         ],
         "Name": "$Name",

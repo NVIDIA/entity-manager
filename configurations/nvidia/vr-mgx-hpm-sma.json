@@ -1,0 +1,49 @@
+[
+    {
+        "Exposes": [
+            {
+                "BridgePoolStartEID": "$PoolStartEID",
+                "Configuration": 1,
+                "IgnoreMessageTypes": "5",
+                "InterfaceNum": 0,
+                "Name": "$Name",
+                "PollingInterval": "5",
+                "Port": "$Port",
+                "RootHubPath": "$RootHubPath",
+                "StaticEndpointID": "$EID",
+                "Type": "MCTPUSBDevice"
+            },
+            {
+                "Disable": [],
+                "EID": "$EID",
+                "InstanceNumber": "$Instance",
+                "Kind": "bmc_hpm_sma",
+                "LeakDetectorChassis": "Chassis_0",
+                "Name": "NSM_Telemetry",
+                "ParameterOverrides": {},
+                "PlatformPrefix": "$Platform.NamePrefix",
+                "Type": "NSM_Telemetry"
+            },
+            {
+                "Name": "$Name_PLDM",
+                "Type": "PLDMDevice",
+                "UpdateableComponents": {
+                    "FW_$Name": 65282,
+                    "FW_CPLD_$Instance": 65283
+                }
+            },
+            {
+                "ConnectsToName": "$Platform.BmcName",
+                "DeviceAddress": "MCTP:$EID",
+                "DeviceType": "MCTPBridge",
+                "Name": "$Name",
+                "PhysicalInterface": "usb:0x0955:0xcf11:$Port",
+                "RootHubPath": "$RootHubPath",
+                "Type": "PlatformDevice"
+            }
+        ],
+        "Name": "$Name",
+        "Probe": "xyz.openbmc_project.Configuration.NvDevice({'Kind': '^mgx_hpm_sma$', 'Generation': 'vr'})",
+        "Type": "NvDevice"
+    }
+]

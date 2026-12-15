@@ -1,0 +1,22 @@
+[
+    {
+        "Name": "Nvidia VR-C1 and VR-C2 BMC Policy",
+        "PlatformExposes": [
+            {
+                "ExcludedInventory": [
+                    "BlueField_0",
+                    "CX_0",
+                    "CX_1"
+                ],
+                "Name": "Platform_FwUpdate_Exclusion",
+                "Type": "PLDMExclusion"
+            }
+        ],
+        "Probe": [
+            "FOUND('Nvidia VR-C2 BMC')",
+            "OR",
+            "FOUND('Nvidia VR-C1 BMC')"
+        ],
+        "Type": "PlatformPolicy"
+    }
+]
