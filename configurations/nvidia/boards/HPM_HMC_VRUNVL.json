@@ -167,6 +167,24 @@
         "Associations": {
             "parent_chassis": "board/HGX_ProcessorModule_$SlotNumber"
         },
+        "Exposes": [
+            {
+                "Name": "HGX_CPLD_$SlotNumber",
+                "Pages": [
+                    {
+                        "Bus": "$bus",
+                        "Idx": "Page1",
+                        "RegAddr": "0x00",
+                        "Size": 256,
+                        "SlaveAddr": "0x0b"
+                    }
+                ],
+                "SupportedDumps": [
+                    "CPLD"
+                ],
+                "Type": "Dump"
+            }
+        ],
         "Name": "HGX_CPLD_$SlotNumber",
         "Probe": "xyz.openbmc_project.FruDevice({'BOARD_PRODUCT_NAME': '.?PG568.?'})",
         "Type": "Component",
