@@ -104,6 +104,21 @@
         "Type": "Assembly"
     },
     {
+        "Exposes": [
+            {
+                "GpioLine": "GLOBAL_WP-O",
+                "Name": "GLOBAL_WP",
+                "Polarity": "active_high",
+                "Type": "WriteProtect"
+            }
+        ],
+        "Name": "Chassis_0",
+        "Probe": [
+            "xyz.openbmc_project.FruDevice({'BUS': 14, 'ADDRESS': 80})"
+        ],
+        "Type": "Chassis"
+    },
+    {
         "Associations": {
             "parent_chassis": "chassis/Baseboard_0"
         },
