@@ -51,6 +51,8 @@
                 "ParentChassis": "Chassis_0",
                 "Transport": {
                     "Medium": "usb",
+                    "PoolEndEID": "72",
+                    "PoolStartEID": "72",
                     "Port": "$UsbPort",
                     "RootHubPath": "$UsbRootHubPath"
                 },
