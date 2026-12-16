@@ -10,17 +10,8 @@
         "xyz.openbmc_project.Inventory.Decorator.Instance": {
             "InstanceNumber": "$Instance"
         },
-        "xyz.openbmc_project.Inventory.Decorator.Location": {
-            "LocationType": "xyz.openbmc_project.Inventory.Decorator.Location.LocationTypes.Embedded"
-        },
-        "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
-            "LocationContext": "$LocationContext"
-        },
         "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal": {
             "LocationOrdinalValue": "$Instance"
-        },
-        "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
-            "FieldReplaceable": false
         },
         "xyz.openbmc_project.Inventory.Item.Board": {},
         "xyz.openbmc_project.State.Decorator.Health": {
@@ -49,9 +40,10 @@
                 "FabricName": "$FabricName",
                 "InstanceNumber": "$Instance",
                 "Kind": "cx9_io",
-                "LocationCode": "$Name",
+                "LocationCode": "$LocationCode",
                 "LocationContext": "$LocationContext",
                 "Name": "NSM_Telemetry",
+                "NetworkAdapterName": "$Platform.NetworkAdapterNamePrefix$Instance",
                 "ParameterOverrides": {},
                 "PlatformPrefix": "$Platform.NamePrefix",
                 "PortLocationCodeMap": [

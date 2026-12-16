@@ -3,6 +3,7 @@
         "BmcName": "HGX_BMC_0",
         "Name": "Nvidia HGX-R HMC",
         "NamePrefix": "HGX_",
+        "NetworkAdapterNamePrefix": "ConnectX_NIC_",
         "PlatformExposes": [
             {
                 "Name": "DevicePrefix",

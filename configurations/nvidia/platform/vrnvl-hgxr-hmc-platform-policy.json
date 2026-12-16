@@ -22,6 +22,12 @@
                 "Name": "NSM_Policy_GPU",
                 "Policy": [
                     {
+                        "ChassisAssemblyBoard": {
+                            "Enabled": false
+                        },
+                        "ChassisAttributes": {
+                            "ReplaceableEnabled": false
+                        },
                         "Devices": [],
                         "GPMMetrics": {
                             "AggregatedMetricsBitfield": [
@@ -30,12 +36,43 @@
                                 223,
                                 15
                             ]
+                        },
+                        "IRoTFieldReplaceable": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationCode": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationContext": {
+                            "Enabled": false
+                        },
+                        "Power_0": {
+                            "MaxAllowableOperatingValue": 2300.0
+                        },
+                        "ProcessorAttributes": {
+                            "EGMModeSupported": false,
+                            "GPUCopyCPUPowerLimitSupported": false,
+                            "GPUCopySwitchPowerLimitSupported": false,
+                            "MNNVLTopologySupported": false,
+                            "ReplaceableEnabled": false
+                        },
+                        "ReconfigPermissions": {
+                            "DisabledKnobs": [
+                                "EGMMode",
+                                "InfoROMFileSystemRecreate",
+                                "AdaptiveTGPMode"
+                            ]
+                        },
+                        "Temp_0": {
+                            "ThresholdsEnabled": false
+                        },
+                        "Temp_1": {
+                            "LowerCautionParameterId": 4,
+                            "LowerCriticalParameterId": 1,
+                            "LowerFatalParameterId": 2
                         }
                     },
                     {
-                        "ChassisParentAssociation": {
-                            "ParentChassisAssociationPath": "chassis/{parentChassis}"
-                        },
                         "Devices": [],
                         "IRoTSPDMResponder": {
                             "MctpUuidEnabled": false
@@ -49,12 +86,79 @@
                 "Name": "NSM_Policy_CX_SMA",
                 "Policy": [
                     {
-                        "ChassisIRoTResponder": {
+                        "Devices": [],
+                        "IRoTFieldReplaceable": {
                             "Enabled": false
                         },
-                        "Devices": [],
+                        "IRoTLocationCode": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationContext": {
+                            "Enabled": false
+                        },
                         "LeakDetection": {
                             "Enabled": false
+                        },
+                        "RoT": {
+                            "ImageCopyStateEnabled": true,
+                            "SlotReportSkuWithNsm": [
+                                1,
+                                0
+                            ],
+                            "SlotSkuInventoryPath": [
+                                "chassis/{device}",
+                                ""
+                            ]
+                        },
+                        "Temp_0": {
+                            "ThresholdsEnabled": true,
+                            "UpperFatal": 100.0
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
+            },
+            {
+                "Kind": "cx9_io",
+                "Name": "NSM_Policy_CX9_IO",
+                "Policy": [
+                    {
+                        "ChassisDebugToken": {
+                            "Enabled": true
+                        },
+                        "Devices": [],
+                        "FabricsZone": {
+                            "Enabled": true
+                        },
+                        "IRoTFieldReplaceable": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationCode": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationContext": {
+                            "Enabled": false
+                        },
+                        "NVLinkMgmtNicChassisAttributes": {
+                            "ReplaceableEnabled": false
+                        },
+                        "NetworkAdapter": {
+                            "DeviceModesSupported": [
+                                -1,
+                                -1,
+                                -1,
+                                -1,
+                                2
+                            ]
+                        },
+                        "Port": {
+                            "OpticalModuleResetSupported": false,
+                            "OpticalModuleTelemetrySupported": false,
+                            "PortLocationEnabled": false,
+                            "SupportFECHistogram": false
+                        },
+                        "TemplateValues": {
+                            "PortCount": 1
                         }
                     }
                 ],
@@ -104,6 +208,28 @@
                             "LogicalPortNumberMap": [
                                 73
                             ]
+                        }
+                    }
+                ],
+                "Type": "NSM_Policy"
+            },
+            {
+                "Kind": "hmc_erot",
+                "Name": "NSM_Policy_HMC_ERoT",
+                "Policy": [
+                    {
+                        "Devices": [],
+                        "IRoTFieldReplaceable": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationCode": {
+                            "Enabled": false
+                        },
+                        "IRoTLocationContext": {
+                            "Enabled": false
+                        },
+                        "RoT": {
+                            "ImageCopyStateEnabled": true
                         }
                     }
                 ],

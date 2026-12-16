@@ -419,6 +419,10 @@
                     "type": "string",
                     "pattern": "^([A-Z][A-Za-z0-9]*_)?$"
                 },
+                "NetworkAdapterNamePrefix": {
+                    "description": "$Platform.NetworkAdapterNamePrefix: prefix of the network adapter names of the platform's ConnectX devices; the device instance follows it (e.g. ConnectX_NIC_ gives ConnectX_NIC_0). A platform that does not define it gets the adapter name from the NSM_Policy TemplateValues.",
+                    "type": "string"
+                },
                 "SmmLocationContext": {
                     "description": "$Platform.SmmLocationContext: LocationContext of the SMM.",
                     "type": "string"

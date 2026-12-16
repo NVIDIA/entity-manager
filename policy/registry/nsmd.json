@@ -602,6 +602,7 @@
                     "templateValues": {
                         "NetworkAdapterName": "required",
                         "PortCount": "required",
+                        "FabricName": "required",
                         "SwitchName": "required",
                         "BridgeName": "optional",
                         "IRoTLocationCode": "optional",
@@ -645,6 +646,13 @@
                         "ChassisPCIeDeviceUUID": {
                             "does": "Publishes the PCIeDevice's UUID, read from the device over MCTP, for Redfish and for matching devices.",
                             "params": ["Name:string"]
+                        },
+                        "ChassisDebugToken": {
+                            "does": "NIC debug token object on the device chassis (Redfish chassis Oem/Nvidia/DebugToken). Off by default; a platform enables it through policy. Only built when the debug-token compile option is on.",
+                            "params": [
+                                "ChassisName:string",
+                                "DebugTokenType:string[]"
+                            ]
                         },
                         "DebugToken": {
                             "does": "Enables debug-token handling for the device: install and status for a unified token, or a token object for NICs. Only built when the debug-token compile option is on.",
@@ -748,7 +756,8 @@
                                 "LocationCode:string",
                                 "LocationContext:string",
                                 "LocationType:string",
-                                "Name:string"
+                                "Name:string",
+                                "ReplaceableEnabled:bool"
                             ]
                         },
                         "NetworkAdapter": {
@@ -782,6 +791,7 @@
                                 "ParentObjPath:string",
                                 "PortLocationCodeMap:unknown",
                                 "PortLocationContext:string",
+                                "PortLocationEnabled:bool",
                                 "PortLocationReference:string",
                                 "PortNameMap:unknown",
                                 "Priority:bool",
@@ -802,7 +812,7 @@
                             ]
                         }
                     },
-                    "offByDefault": ["FabricsZone"]
+                    "offByDefault": ["ChassisDebugToken", "FabricsZone"]
                 },
                 "cx9_nic": {
                     "templateValues": {
@@ -1080,12 +1090,15 @@
                             "does": "Creates the Root of Trust firmware model: slots (active and inactive AP and EC), key management, minimum security version, build type, optional image copy, update and failover policies. Slot arrays in params define it.",
                             "params": [
                                 "ImageCopyEnabled:bool",
+                                "ImageCopyStateEnabled:bool",
                                 "Name:string",
                                 "SlotChassisName:string[]",
                                 "SlotComponentClassification:uint64[]",
                                 "SlotComponentIdentifier:uint64[]",
                                 "SlotComponentIndex:uint64[]",
                                 "SlotFirmwareType:string[]",
+                                "SlotReportSkuWithNsm:uint64[]",
+                                "SlotSkuInventoryPath:string[]",
                                 "SlotSoftwareName:string[]",
                                 "SlotType:string[]"
                             ]
@@ -1101,7 +1114,9 @@
                                 "PhysicalContext:string",
                                 "Priority:bool",
                                 "SelfChassisAssociationsEnabled:bool",
-                                "SensorId:uint64"
+                                "SensorId:uint64",
+                                "ThresholdsEnabled:bool",
+                                "UpperFatal:double"
                             ]
                         }
                     }
@@ -1150,7 +1165,8 @@
                                 "Name:string",
                                 "PowerLimitSupported:bool",
                                 "PrettyNameForChassis:string",
-                                "Priority:bool"
+                                "Priority:bool",
+                                "ReplaceableEnabled:bool"
                             ]
                         },
                         "ChassisPCIeDeviceAsset": {
@@ -1480,6 +1496,7 @@
                                 "Name:string",
                                 "PortDisableFutureSupported:bool",
                                 "PowerSmoothingSupported:bool",
+                                "ReplaceableEnabled:bool",
                                 "SoCPowerSmoothingSupported:bool",
                                 "TotalNvLinksCountSupported:bool"
                             ]
@@ -1565,14 +1582,17 @@
                             ]
                         },
                         "Temp_1": {
-                            "does": "Publishes the GPU's thermal-limit headroom sensor (distance to first throttle point) with lower thresholds.",
+                            "does": "Publishes the GPU's thermal-limit headroom sensor (distance to first throttle point) with lower thresholds. A tier is static by default; setting its <Tier>ParameterId reads that tier from the device instead and takes precedence over the static value.",
                             "params": [
                                 "Aggregated:bool",
                                 "Description:string",
                                 "Implementation:string",
                                 "LowerCaution:unknown",
+                                "LowerCautionParameterId:uint64",
                                 "LowerCritical:unknown",
+                                "LowerCriticalParameterId:uint64",
                                 "LowerFatal:unknown",
+                                "LowerFatalParameterId:uint64",
                                 "Name:string",
                                 "PhysicalContext:string",
                                 "Priority:bool",
@@ -1898,6 +1918,7 @@
                             "params": [
                                 "ImageCopyEnabled:bool",
                                 "ImageCopyPolicyEnabled:bool",
+                                "ImageCopyStateEnabled:bool",
                                 "Name:string",
                                 "SlotChassisName:string[]",
                                 "SlotComponentClassification:uint64[]",
