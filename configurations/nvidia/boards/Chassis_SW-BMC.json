@@ -13,6 +13,11 @@
                     "computer_system",
                     "",
                     "/xyz/openbmc_project/inventory/system/chassis/Chassis_0"
+                ],
+                [
+                    "all_chassis",
+                    "parent_chassis",
+                    "/xyz/openbmc_project/inventory/system/board/CPLD_0"
                 ]
             ]
         },
