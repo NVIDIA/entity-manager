@@ -26,7 +26,7 @@
             "Kind": "storage_backplane_sma",
             "LeakDetectorChassis": "$LeakDetectorChassis",
             "LocationContext": "$LocationContext",
-            "Name": "NSM_Telemetry",
+            "Name": "$Name",
             "ParameterOverrides": {
                 "Temp_0": {
                     "ChassisAssociationPaths": [

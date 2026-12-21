@@ -30,7 +30,7 @@
                 "InstanceNumber": "$Instance",
                 "Kind": "baseboard_sma",
                 "LeakDetectorChassis": "$LeakDetectorChassis",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "ParentChassis": "$ParentChassis",
                 "PlatformPrefix": "$Platform.NamePrefix",

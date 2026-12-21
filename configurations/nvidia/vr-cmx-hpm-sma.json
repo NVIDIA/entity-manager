@@ -46,7 +46,7 @@
             "Kind": "cmx_hpm_sma",
             "LeakDetectorChassis": "Chassis_0",
             "LocationContext": "$LocationContext",
-            "Name": "NSM_Telemetry",
+            "Name": "$Name",
             "ParameterOverrides": {
                 "CPU_0_Die_0_Temp_0": {
                     "MaxValue": 125.0,

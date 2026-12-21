@@ -21,7 +21,7 @@
                 "EID": "$EID",
                 "InstanceNumber": "$Instance",
                 "Kind": "cpu_erot",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "Type": "NSM_Telemetry"
             },

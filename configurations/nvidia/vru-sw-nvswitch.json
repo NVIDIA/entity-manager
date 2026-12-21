@@ -12,7 +12,7 @@
                 "EID": "$EID",
                 "InstanceNumber": "$Instance",
                 "Kind": "nvswitch",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "Type": "NSM_Telemetry"
             }

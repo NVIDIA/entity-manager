@@ -549,6 +549,16 @@ def check_graph(g, records, repo):
         return name in repo["device_names"] or any(
             p.fullmatch(name) for p in repo["device_patterns"])
 
+    # a link peer may also be a switch object path,
+    # fabrics/<Topology record>/Switches/<device name without its prefix>
+    def is_switch_path(name):
+        parts = name.split("/")
+        if len(parts) != 4 or parts[0] != "fabrics" or parts[2] != "Switches":
+            return False
+        return parts[1] in repo["fabrics"] and any(
+            d == parts[3] or d.endswith("_" + parts[3])
+            for d in repo["device_names"])
+
     for dev in g.objects.get("NvDevice", []):
         where = dev.inst.record.where()
         for p in dev.props.get("BridgedProcessors", []) or []:
@@ -571,7 +581,8 @@ def check_graph(g, records, repo):
                     if e.get("Name") == obj.name:
                         names += [l.get("PeerDevice") for l in e.get("Links", [])]
             for n in names:
-                if isinstance(n, str) and "$" not in n and not is_device(n):
+                if isinstance(n, str) and "$" not in n and not (
+                        is_device(n) or is_switch_path(n)):
                     err(obj.inst.record.where(), "%s %r names %r, not an NvDevice"
                         % (typ, obj.name, n))
 
@@ -655,12 +666,15 @@ def main():
 
     # what the whole repository declares, independent of the install lists
     repo = {"device_names": set(), "device_patterns": [], "kinds": set(),
-            "platform_vars_used": set()}
+            "platform_vars_used": set(), "fabrics": set()}
     loaded = set()
     for g in graphs:
         repo["device_names"].update(o.name for o in g.objects.get("NvDevice", []))
         loaded.update(id(i.record) for i in g.instances)
     for r in records:
+        # fabric names: the Topology records
+        if r.data.get("Type") == "Topology" and isinstance(r.data.get("Name"), str):
+            repo["fabrics"].add(r.data["Name"])
         repo["platform_vars_used"].update(
             m.lower() for m in re.findall(r"\$Platform\.([A-Za-z0-9_]+)",
                                          json.dumps(r.data), re.I))

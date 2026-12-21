@@ -6,7 +6,7 @@
                 "InstanceNumber": "$Instance",
                 "Kind": "gpu_sxm",
                 "LocationCode": "$LocationCode",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "ParentChassis": "$ParentChassis",
                 "PlatformPrefix": "$Platform.NamePrefix",

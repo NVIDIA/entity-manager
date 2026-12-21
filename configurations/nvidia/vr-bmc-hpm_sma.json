@@ -19,7 +19,7 @@
                 "InstanceNumber": "$Instance",
                 "Kind": "bmc_hpm_sma",
                 "LeakDetectorChassis": "Chassis_0",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "PlatformPrefix": "$Platform.NamePrefix",
                 "Type": "NSM_Telemetry"

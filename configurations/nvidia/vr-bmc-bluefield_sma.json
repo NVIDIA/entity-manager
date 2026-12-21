@@ -50,7 +50,7 @@
                 "LeakDetectorChassis": "$LeakDetectorChassis",
                 "LocationCode": "SMA_0",
                 "LocationContext": "$LocationContext",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "ParentChassis": "$ParentChassis",
                 "PlatformPrefix": "$Platform.NamePrefix",

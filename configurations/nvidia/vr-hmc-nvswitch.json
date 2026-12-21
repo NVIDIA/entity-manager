@@ -24,7 +24,7 @@
                 "InterswitchPortCount": "$InterswitchPortCount",
                 "Kind": "nvswitch",
                 "NVLinkManagementPortCount": "$NVLinkManagementPortCount",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "NvLinkCount": 72,
                 "ParameterOverrides": {},
                 "ParentChassis": "$ParentChassis",

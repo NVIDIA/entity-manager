@@ -20,7 +20,7 @@
                 "EID": "$EID",
                 "InstanceNumber": "$Instance",
                 "Kind": "cpu_erot",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "PlatformPrefix": "$Platform.NamePrefix",
                 "Type": "NSM_Telemetry"

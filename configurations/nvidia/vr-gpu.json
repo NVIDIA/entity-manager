@@ -25,7 +25,7 @@
                 "LocationCode": "$LocationCode",
                 "LocationContext": "$LocationContext",
                 "MemoryLocationCode": "$LocationCode_DRAM_0",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "NvLinkCount": 36,
                 "ParameterOverrides": {},
                 "ParentChassis": "$ParentChassis",

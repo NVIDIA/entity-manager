@@ -21,7 +21,7 @@
                 "EID": "$EID",
                 "InstanceNumber": "$Instance",
                 "Kind": "nvlink_mgmt_nic",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "NetworkAdapterName": "NVLinkManagementNIC_$Instance",
                 "ParameterOverrides": {},
                 "ParentChassis": "$ParentChassis",

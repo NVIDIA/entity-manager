@@ -16,7 +16,7 @@
                 "InstanceNumber": "$Instance",
                 "Kind": "cx9_nic",
                 "LocationContext": "$LocationContext",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "PlatformPrefix": "$Platform.NamePrefix",
                 "PortLocationReference": "$PortLocationReference",
                 "SwitchName": "$SwitchName",

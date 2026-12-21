@@ -16,7 +16,7 @@
                 "EID": "$EID",
                 "InstanceNumber": "$Instance",
                 "Kind": "storage_backplane_sma",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "Type": "NSM_Telemetry"
             },

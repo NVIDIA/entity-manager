@@ -29,7 +29,7 @@
                 "Kind": "gpu_sma",
                 "LocationCode": "$LocationCode",
                 "LocationContext": "$LocationContext",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "ParentChassis": "$ParentChassis",
                 "PlatformPrefix": "$Platform.NamePrefix",

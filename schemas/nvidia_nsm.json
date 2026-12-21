@@ -2001,7 +2001,7 @@
             "additionalProperties": false,
             "properties": {
                 "Name": {
-                    "description": "Record name; nsmd takes the device name from the entity.",
+                    "description": "Device name: set to \"$Name\" so EM fills in the entity Name; nsmd takes the device name from this property.",
                     "type": "string"
                 },
                 "Type": {

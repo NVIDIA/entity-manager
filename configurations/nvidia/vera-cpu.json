@@ -26,7 +26,7 @@
                 "Kind": "cpu",
                 "LocationCode": "$LocationCode",
                 "LocationContext": "$LocationContext",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "PlatformPrefix": "$Platform.NamePrefix",
                 "Type": "NSM_Telemetry"

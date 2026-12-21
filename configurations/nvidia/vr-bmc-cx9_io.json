@@ -42,7 +42,7 @@
                 "Kind": "cx9_io",
                 "LocationCode": "$LocationCode",
                 "LocationContext": "$LocationContext",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "NetworkAdapterName": "$Platform.NetworkAdapterNamePrefix$Instance",
                 "ParameterOverrides": {},
                 "PlatformPrefix": "$Platform.NamePrefix",

@@ -17,7 +17,7 @@
                 "InstanceNumber": "$Instance",
                 "Kind": "bluefield_nic",
                 "LocationCode": "$LocationCode",
-                "Name": "NSM_Telemetry",
+                "Name": "$Name",
                 "ParameterOverrides": {},
                 "ParentChassis": "$Platform.TopChassis",
                 "PlatformPrefix": "$Platform.NamePrefix",
