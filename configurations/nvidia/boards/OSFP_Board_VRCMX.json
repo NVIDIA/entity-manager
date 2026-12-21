@@ -236,7 +236,7 @@
                 "Type": "NvDevice"
             },
             {
-                "ConnectXPackageUUID": "C248ACFF10EA43C28793989C5C0FE840",
+                "ConnectXPackageUUID": "2300b5521c5c11f183c4f17d6af7ec36",
                 "Name": "RecoveryPackages",
                 "Type": "RecoveryPackages"
             }

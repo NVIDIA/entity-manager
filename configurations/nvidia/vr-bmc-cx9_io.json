@@ -16,6 +16,9 @@
         "xyz.openbmc_project.Inventory.Decorator.LocationContext": {
             "LocationContext": "$LocationContext"
         },
+        "xyz.openbmc_project.Inventory.Decorator.LocationOrdinal": {
+            "LocationOrdinalValue": "$Instance"
+        },
         "xyz.openbmc_project.Inventory.Decorator.Replaceable": {
             "FieldReplaceable": false
         },
