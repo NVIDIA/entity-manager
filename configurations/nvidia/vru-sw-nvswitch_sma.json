@@ -2,6 +2,13 @@
     {
         "Exposes": [
             {
+                "Name": "$Name",
+                "SupportedDumps": [
+                    "SMA"
+                ],
+                "Type": "Dump"
+            },
+            {
                 "BridgePoolEndEID": "$PoolEndEID",
                 "BridgePoolStartEID": "$PoolStartEID",
                 "Configuration": 1,
